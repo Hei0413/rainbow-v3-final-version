@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>港式經典遊樂場 — 掟彩虹（剛體防重疊碰撞 + 自訂代幣 + 4.8x文字偵測）</title>
+  <title>港式經典遊樂場 — 掟彩虹（V3全功能 + V2經典版面與彈力整合版）</title>
   <style>
     * {
       box-sizing: border-box;
@@ -887,7 +887,7 @@
 <div class="modal-overlay" id="lobbyModal">
   <div class="modal-card">
     <div class="modal-title" id="lobbyMainTitle">🌈 港式經典遊樂場 — 掟彩虹</div>
-    <div class="modal-sub" id="lobbyMainSub">剛體防重疊物理碰撞 · 全房裝置100%相同版面 · 輕滑即跌坑</div>
+    <div class="modal-sub" id="lobbyMainSub">V2經典彈力與版面 · 剛體防重疊物理碰撞 · 全房100%同步</div>
 
     <div class="conn-bar">
       <div>
@@ -1428,7 +1428,7 @@
       btnOpenAdmin: "⚙️ 管理",
       btnExitToHome: "🚪 退出",
       lobbyMainTitle: "🌈 港式經典遊樂場 — 掟彩虹",
-      lobbyMainSub: "剛體防重疊物理碰撞 · 全房裝置100%相同版面 · 輕滑即跌坑",
+      lobbyMainSub: "V2經典彈力與版面 · 剛體防重疊物理碰撞 · 全房100%同步",
       lobbyAccountTitle: "👤 玩家身份（自動記憶免重複登入）",
       btnGoogleLoginText: "使用 Google 帳號登入（一次登入永久保存）",
       btnGoogleLogout: "登出",
@@ -1446,11 +1446,11 @@
       btnJoinRoom: "加入房間",
       roomErrorBox: "找不到房間！請確認房號是否正確或店員是否已開房。",
       rulesModalTitle: "📜 冒險樂園 — 掟彩虹遊戲規則",
-      rulesSub: "請先細閱以下規則（代幣具備剛體碰撞絕不重疊，最輕力會直接跌入坑槽）",
+      rulesSub: "請先細閱以下規則（整合 V2 經典手感彈力與版面 + 剛體防重疊碰撞）",
       btnCloseRules: "✅ 我已閱讀並明白規則（進入遊樂場）",
-      defaultBottomHintFmt: "向上滑動拋出「{coin}」（剛體碰撞絕不重疊）；最輕力會直接跌入坑槽",
+      defaultBottomHintFmt: "向上滑動拋出「{coin}」（V2經典手感彈力 · 剛體碰撞絕不重疊）",
       noCoinsToastFmt: "不足！請點擊右上角「+{coin}」補充",
-      gutterToastFmt: "🕳️ 力道太輕或偏出！{coin}已直接跌入坑槽",
+      gutterToastFmt: "🕳️ 跌落坑槽！{coin}已自動回收",
       bingoTitle: "🧲 九宮格磁石板",
       bingoReset: "重置",
       bingoCollapse: "收起",
@@ -1468,7 +1468,6 @@
       presetGreenFmt: "🟢 綠色 {n}票",
       presetYellowFmt: "🟡 黃色 {n}票",
       presetRedFmt: "🔴 紅色 {n}票",
-      // 4.8x 偵測文字多語言
       detCircleWinFmt: "✅ 中獎：完全在圓形「{icon}」內（{n}票 + 磁石）",
       detCircleTouchFmt: "❌ 無獎：壓到圓形「{icon}」黑色外框",
       detPurpleWinFmt: "✅ 中獎：完全在紫色 PURPLE 內（紫獎券 或 {n}票）",
@@ -1573,9 +1572,9 @@
       alarmStatusWaiting: "目前覆核結論：等待確認中...",
       alarmAgreeBtn: "✅ 玩家同意目前判決結果並解除警報繼續",
       alarmWaitMsg: "⏳ 正在等待玩家本人點擊「同意並解除警報」才可繼續遊戲...",
-      rulesBody: `1. 剛體防重疊物理碰撞與坑槽規則：
-   • 向上滑動拋出代幣，代幣之間具備真實物理彈性碰撞，絕不會互相重疊，撞擊會將已停定代幣推開甚至推入坑槽。
-   • 若最輕力滑動或力道不足／偏出，代幣會直接跌入坑槽回收。
+      rulesBody: `1. V2 經典版面與代幣彈性物理規則：
+   • 向上滑動拋出代幣，代幣採用 V2 經典拋射彈力與滑動摩擦手感，並具備剛體防重疊碰撞，撞擊會將已停定代幣彈開甚至推入坑槽。
+   • 力道過輕或偏出機台邊界時，代幣會跌入落坑回收槽。
 
 2. 嚴格不壓線原則（TOUCH THE BLACK LINE LOSES）：
    • 代幣停定後必須完全處於彩帶色塊或圓形圖案內部，凡觸碰或壓過任何黑色邊界線均作無獎論。
@@ -1621,7 +1620,7 @@
       btnOpenAdmin: "⚙️ 管理",
       btnExitToHome: "🚪 退出",
       lobbyMainTitle: "🌈 港式经典游乐场 — 掷彩虹",
-      lobbyMainSub: "刚体防重叠物理碰撞 · 全房设备100%相同版面 · 轻滑即跌坑",
+      lobbyMainSub: "V2经典弹力与版面 · 刚体防重叠物理碰撞 · 全房100%同步",
       lobbyAccountTitle: "👤 玩家身份（自动记忆免重复登录）",
       btnGoogleLoginText: "使用 Google 账号登录（一次登录永久保存）",
       btnGoogleLogout: "退出登录",
@@ -1639,11 +1638,11 @@
       btnJoinRoom: "加入房间",
       roomErrorBox: "找不到房间！请确认房号是否正确或店员是否已开房。",
       rulesModalTitle: "📜 冒险乐园 — 掷彩虹游戏规则",
-      rulesSub: "请先细阅规则（代币具备刚体碰撞绝不重叠，最轻力会直接跌入坑槽）",
+      rulesSub: "请先细阅规则（整合 V2 经典手感弹力与版面 + 刚体防重叠碰撞）",
       btnCloseRules: "✅ 我已阅读并明白规则（进入游乐场）",
-      defaultBottomHintFmt: "向上滑动抛出「{coin}」（刚体碰撞绝不重叠）；最轻力会直接跌入坑槽",
+      defaultBottomHintFmt: "向上滑动抛出「{coin}」（V2经典手感弹力 · 刚体碰撞绝不重叠）",
       noCoinsToastFmt: "不足！请点击右上角「+{coin}」补充",
-      gutterToastFmt: "🕳️ 力度太轻或偏出！{coin}已直接跌入坑槽",
+      gutterToastFmt: "🕳️ 跌落坑槽！{coin}已自动回收",
       bingoTitle: "🧲 九宫格磁石板",
       bingoReset: "重置",
       bingoCollapse: "收起",
@@ -1765,9 +1764,9 @@
       alarmStatusWaiting: "目前复核结论：等待确认中...",
       alarmAgreeBtn: "✅ 玩家同意目前判决结果并解除警报继续",
       alarmWaitMsg: "⏳ 正在等待玩家本人点击「同意并解除警报」才可继续游戏...",
-      rulesBody: `1. 刚体防重叠物理碰撞与坑槽规则：
-   • 向上滑动抛出代币，代币之间具备真实物理弹性碰撞，绝不会互相重叠，撞击会将已停定代币推开甚至推入坑槽。
-   • 若最轻力滑动或力度不足／偏出，代币会直接跌入坑槽回收。
+      rulesBody: `1. V2 经典版面与代币弹性物理规则：
+   • 向上滑动抛出代币，采用 V2 经典抛射弹力与滑动摩擦手感，并具备刚体防重叠碰撞，撞击会将已停定代币弹开甚至推入坑槽。
+   • 力度过轻或偏出机台边界时，代币会跌入落坑回收槽。
 
 2. 严格不压线原则（TOUCH THE BLACK LINE LOSES）：
    • 代币停定后必须完全处于彩带色块或圆形图案内部，触碰或压过黑线均作无奖论。
@@ -1811,7 +1810,7 @@
       btnOpenAdmin: "⚙️ Admin",
       btnExitToHome: "🚪 Exit",
       lobbyMainTitle: "🌈 Classic HK Arcade — Rainbow Toss",
-      lobbyMainSub: "Non-Overlapping Rigid Physics · 100% Synced Board · Lightest Toss Drops into Gutter",
+      lobbyMainSub: "V2 Classic Bounce & Board · Rigid Non-Overlapping Physics · 100% Synced",
       lobbyAccountTitle: "👤 Player Profile (Auto-Saved)",
       btnGoogleLoginText: "Sign in with Google (Saved Permanently)",
       btnGoogleLogout: "Sign Out",
@@ -1829,11 +1828,11 @@
       btnJoinRoom: "Join Room",
       roomErrorBox: "Room not found! Check the 4-digit code or whether staff has opened the room.",
       rulesModalTitle: "📜 Arcade — Rainbow Toss Rules",
-      rulesSub: "Coins feature non-overlapping rigid collision physics; lightest swipe drops straight into the gutter",
+      rulesSub: "Integrated V2 classic bounce & board layout with non-overlapping rigid collision",
       btnCloseRules: "✅ I Understand the Rules (Enter Arcade)",
-      defaultBottomHintFmt: "Swipe up to toss {coin} (rigid collision prevents overlap); lightest swipe drops into gutter",
+      defaultBottomHintFmt: "Swipe up to toss {coin} (V2 classic bounce & rigid collision)",
       noCoinsToastFmt: "Out of {coin}! Tap '+{coin}' at top right",
-      gutterToastFmt: "🕳️ Too light or off-target! {coin} dropped into the gutter",
+      gutterToastFmt: "🕳️ Dropped into gutter! {coin} recycled",
       bingoTitle: "🧲 3x3 Magnet Grid",
       bingoReset: "Reset",
       bingoCollapse: "Hide",
@@ -1955,9 +1954,9 @@
       alarmStatusWaiting: "Current Review Status: Awaiting confirmation...",
       alarmAgreeBtn: "✅ Player Agrees with Ruling & Clears Alarm",
       alarmWaitMsg: "⏳ Waiting for the player to tap Agree before resuming...",
-      rulesBody: `1. Rigid Non-Overlapping Physics & Gutter Rule:
-   • Coins feature elastic rigid-body collision and never overlap; colliding coins push settled coins across the board or into the gutter.
-   • Lightest swipes or weak/off-line tosses drop directly into the gutter.
+      rulesBody: `1. V2 Classic Bounce & Board + Rigid Non-Overlapping Physics:
+   • Coins use V2 classic throw bounce and sliding friction while featuring rigid-body collision that never overlaps.
+   • Weak or off-target tosses drop into the gutter.
 
 2. No Black Line Touch Rule (TOUCH THE BLACK LINE LOSES):
    • A coin must stay strictly inside a color band or circle without touching black borders to win.
@@ -2002,7 +2001,7 @@
   }
 
   // =========================================================
-  // 🪙 自訂代幣名稱與樣貌設定（永久儲存 + 雲端同步）
+  // 🪙 自訂代幣名稱與樣貌設定
   // =========================================================
   const DEFAULT_COIN_STYLE = {
     customName: "",
@@ -3219,7 +3218,6 @@
     return { status: "outside", circle: null };
   }
 
-  // 全機台精準文字偵測：圓形 + 彩虹五色 + 壓黑線 + 白底空白區
   function evaluateFullBoardDetection(coinObj) {
     if (!coinObj || !layout.canonical) return { category: "white", status: "outside" };
     const { coinNormR, rainbows } = layout.canonical;
@@ -3228,7 +3226,6 @@
     const coinR = coinNormR * CANONICAL_W;
     const lineTol = 1.05;
 
-    // 1. 先檢查圓形區域
     const circEval = evaluateCircleStrict(coinObj);
     if (circEval.status === "inside" && circEval.circle) {
       return { category: "circle", status: "win", circle: circEval.circle };
@@ -3237,15 +3234,12 @@
       return { category: "circle", status: "touching", circle: circEval.circle };
     }
 
-    // 2. 再檢查彩虹半圓色帶與黑線
     for (const rb of rainbows) {
       const d = Math.hypot(cx - rb.cx, cy - rb.cy);
-      // 檢查是否與此彩虹的半圓或底邊相交
       const withinHorizontal = Math.abs(cx - rb.cx) <= rb.rRed + coinR + lineTol;
       const withinVertical = cy - coinR <= rb.cy + lineTol && cy + coinR >= rb.cy - rb.rRed - lineTol;
       if (!withinHorizontal || !withinVertical) continue;
 
-      // 底部水平黑線檢查
       if (cy + coinR >= rb.cy - lineTol && cy - coinR <= rb.cy + lineTol && Math.abs(cx - rb.cx) <= rb.rRed + coinR) {
         return { category: "rainbow", status: "touching_line" };
       }
@@ -3776,7 +3770,7 @@
   });
 
   // =========================================================
-  // 單機模式三大玩法
+  // 單機模式三大玩法（結合 V2 經典拋幣力道參數）
   // =========================================================
   function startSoloMode(mode) {
     cleanupCurrentSession(false);
@@ -3812,13 +3806,16 @@
         const { boardX, boardW, boardY, boardH, backGutterH, launchH } = layout;
         const launchY = boardY + boardH + backGutterH;
         const speedFactor = boardH / 470;
+        // 採用 V2 經典 AI 拋幣速度與彈力參數
+        const vy = -(9.2 + Math.random() * 7.2) * speedFactor;
+        const vx = (Math.random() - 0.5) * 3.6 * speedFactor;
         sfxThrow();
         state.flyingCoins.push({
           id: "ai_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-          x: boardX + boardW * (0.15 + Math.random() * 0.7),
+          x: boardX + boardW * (0.2 + Math.random() * 0.6),
           y: launchY + launchH * 0.55,
-          vx: (Math.random() - 0.5) * 4.2 * speedFactor,
-          vy: -(9.5 + Math.random() * 11.5) * speedFactor,
+          vx,
+          vy,
           z: 14,
           vz: 3.6,
           angle: Math.random() * Math.PI * 2,
@@ -4586,7 +4583,7 @@
   document.getElementById("btnRetryCloud").addEventListener("click", connectFirebase);
 
   // =========================================================
-  // 標準化邏輯座標空間（1000 × 650）
+  // V2 經典版面佈局與標準化邏輯座標空間（1000 × 650）
   // =========================================================
   const CANONICAL_W = 1000;
   const CANONICAL_H = 650;
@@ -4623,6 +4620,7 @@
     };
   }
 
+  // 完全採用 V2 的經典彩虹排列與圓形分佈版面
   function buildCanonicalBoard(seed) {
     const coinR = 13.5;
     const rBlue = coinR * 2.35;
@@ -4667,11 +4665,13 @@
 
     const rng = createSeededRng(seed);
     const circles = [];
+    const maxAttempts = 2800;
     let typeCursor = 0;
 
-    for (let attempt = 0; attempt < 2800; attempt++) {
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
       const cType = CIRCLE_TYPES[typeCursor % CIRCLE_TYPES.length];
       const cr = coinR * cType.radiusMult;
+
       const margin = cr + 3;
       const x = margin + rng() * (CANONICAL_W - margin * 2);
       const y = margin + rng() * (CANONICAL_H - margin * 2);
@@ -4680,17 +4680,31 @@
       for (const rb of rainbows) {
         const dx = x - rb.cx;
         const dy = y - rb.cy;
-        if (dy <= cr + 3 && Math.hypot(dx, dy) < rb.rRed + cr + 3) { invalid = true; break; }
-        if (dy > 0 && dy < cr + 4 && Math.abs(dx) < rb.rRed + cr + 2) { invalid = true; break; }
+        const dist = Math.hypot(dx, dy);
+        if (dy <= cr + 3 && dist < rb.rRed + cr + 3) {
+          invalid = true;
+          break;
+        }
+        if (dy > 0 && dy < cr + 4 && Math.abs(dx) < rb.rRed + cr + 2) {
+          invalid = true;
+          break;
+        }
       }
       if (invalid) continue;
 
       for (const existing of circles) {
         const dx = Math.abs(x - existing.x);
         const dy = Math.abs(y - existing.y);
+        const dist = Math.hypot(dx, dy);
         const minGap = cr + existing.r + 3.5;
-        if (Math.hypot(dx, dy) < minGap) { invalid = true; break; }
-        if (Math.hypot(dx, dy) < minGap * 1.4 && (dx < cr * 0.42 || dy < cr * 0.42)) { invalid = true; break; }
+        if (dist < minGap) {
+          invalid = true;
+          break;
+        }
+        if (dist < minGap * 1.4 && (dx < cr * 0.42 || dy < cr * 0.42)) {
+          invalid = true;
+          break;
+        }
       }
       if (invalid) continue;
 
@@ -4700,15 +4714,22 @@
         r: cr,
         typeId: cType.id,
         icon: cType.icon,
-        imageUrl: cType.imageUrl || "",
         name: cType.name,
         bg: cType.bg,
-        isSpecial1175: !!cType.isSpecial1175
+        isSpecial1175: !!cType.isSpecial1175,
+        imageUrl: cType.imageUrl || ""
       });
       typeCursor++;
     }
 
-    return { w: CANONICAL_W, h: CANONICAL_H, coinR, coinNormR: coinR / CANONICAL_W, rainbows, circles };
+    return {
+      w: CANONICAL_W,
+      h: CANONICAL_H,
+      coinR,
+      coinNormR: coinR / CANONICAL_W,
+      rainbows,
+      circles
+    };
   }
 
   function computeLayout() {
@@ -4720,10 +4741,12 @@
 
     const W = rect.width;
     const H = rect.height;
+
     const topWallH = 8;
     const minSideGutter = 12;
     const backGutterH = Math.max(16, Math.min(22, H * 0.03));
     const launchH = Math.max(66, Math.min(86, H * 0.135));
+
     const maxAvailW = W - minSideGutter * 2;
     const maxAvailH = H - topWallH - backGutterH - launchH;
 
@@ -4738,14 +4761,44 @@
     const boardX = gutterW;
     const boardY = topWallH + (maxAvailH - boardH) / 2;
 
-    if (!state.canonicalBoard) state.canonicalBoard = buildCanonicalBoard(state.boardSeed);
+    if (!state.canonicalBoard) {
+      state.canonicalBoard = buildCanonicalBoard(state.boardSeed);
+    }
     const canon = state.canonicalBoard;
     const scale = boardW / CANONICAL_W;
+    const coinR = canon.coinR * scale;
+
+    const rainbows = canon.rainbows.map(rb => ({
+      cx: boardX + rb.cx * scale,
+      cy: boardY + rb.cy * scale,
+      rBlue: rb.rBlue * scale,
+      rGreen: rb.rGreen * scale,
+      rYellow: rb.rYellow * scale,
+      rRed: rb.rRed * scale,
+      isPurple: rb.isPurple,
+      centerLabel: rb.centerLabel,
+      centerColor: rb.centerColor
+    }));
+
+    const circles = canon.circles.map(c => {
+      const liveCt = CIRCLE_TYPES[c.typeId];
+      return {
+        x: boardX + c.x * scale,
+        y: boardY + c.y * scale,
+        r: c.r * scale,
+        typeId: c.typeId,
+        icon: liveCt ? liveCt.icon : c.icon,
+        name: liveCt ? liveCt.name : c.name,
+        bg: c.bg,
+        isSpecial1175: c.isSpecial1175,
+        imageUrl: liveCt ? (liveCt.imageUrl || "") : (c.imageUrl || "")
+      };
+    });
 
     layout = {
       w: W,
       h: H,
-      coinR: canon.coinR * scale,
+      coinR,
       gutterW,
       launchH,
       backGutterH,
@@ -4755,71 +4808,40 @@
       boardH,
       scale,
       canonical: canon,
-      rainbows: canon.rainbows.map(rb => ({
-        cx: boardX + rb.cx * scale,
-        cy: boardY + rb.cy * scale,
-        rBlue: rb.rBlue * scale,
-        rGreen: rb.rGreen * scale,
-        rYellow: rb.rYellow * scale,
-        rRed: rb.rRed * scale,
-        isPurple: rb.isPurple,
-        centerLabel: rb.centerLabel,
-        centerColor: rb.centerColor
-      })),
-      circles: canon.circles.map(c => ({
-        x: boardX + c.x * scale,
-        y: boardY + c.y * scale,
-        r: c.r * scale,
-        typeId: c.typeId,
-        icon: c.icon,
-        imageUrl: c.imageUrl || "",
-        name: c.name,
-        bg: c.bg,
-        isSpecial1175: c.isSpecial1175
-      }))
+      rainbows,
+      circles
     };
-
-    if (state.alarmState && state.alarmState.active) renderVerticalAlarmView();
   }
 
   window.addEventListener("resize", computeLayout);
 
-  // =========================================================
-  // 繪製遊戲舞台、自訂代幣樣貌與 4.8x 店員放大鏡文字偵測
-  // =========================================================
-  function drawCurvedArcText(targetCtx, text, cx, cy, radius, maxSpanRad, fontSize, color = "#000000") {
-    if (!text) return;
+  function drawCurvedRainbowText(targetCtx, text, cx, cy, radius, fontPx, color = "#090d16") {
     targetCtx.save();
-    targetCtx.font = `400 ${fontSize}px sans-serif`;
+    targetCtx.font = `900 ${fontPx}px Arial, sans-serif`;
     targetCtx.fillStyle = color;
     targetCtx.textAlign = "center";
     targetCtx.textBaseline = "middle";
 
-    const chars = Array.from(text);
-    const charWidths = chars.map(ch => Math.max(fontSize * 0.35, targetCtx.measureText(ch).width));
-    const totalArcLen = charWidths.reduce((a, b) => a + b, 0);
-    let totalAngle = totalArcLen / Math.max(1, radius);
+    const chars = text.split("");
+    const charWidths = chars.map(ch => targetCtx.measureText(ch).width);
+    const totalWidth = charWidths.reduce((a, b) => a + b, 0);
+    const maxArcAngle = Math.PI * 0.84;
+    const rawAngle = totalWidth / radius;
+    const scaleFactor = rawAngle > maxArcAngle ? (maxArcAngle / rawAngle) : 1;
+    const totalAngle = rawAngle * scaleFactor;
 
-    if (totalAngle > maxSpanRad) {
-      const scale = maxSpanRad / totalAngle;
-      targetCtx.font = `400 ${Math.max(3, fontSize * scale)}px sans-serif`;
-      for (let i = 0; i < chars.length; i++) {
-        charWidths[i] = Math.max(fontSize * scale * 0.35, targetCtx.measureText(chars[i]).width);
-      }
-      totalAngle = charWidths.reduce((a, b) => a + b, 0) / Math.max(1, radius);
-    }
-
-    // Top of semicircle is -Math.PI / 2; left-to-right increases angle clockwise
     let currentAngle = -Math.PI / 2 - totalAngle / 2;
+
     for (let i = 0; i < chars.length; i++) {
-      const charAngle = charWidths[i] / Math.max(1, radius);
+      const charAngle = (charWidths[i] / radius) * scaleFactor;
       const midAngle = currentAngle + charAngle / 2;
-      const tx = cx + radius * Math.cos(midAngle);
-      const ty = cy + radius * Math.sin(midAngle);
 
       targetCtx.save();
-      targetCtx.translate(tx, ty);
+      targetCtx.translate(cx + Math.cos(midAngle) * radius, cy + Math.sin(midAngle) * radius);
       targetCtx.rotate(midAngle + Math.PI / 2);
+      if (scaleFactor < 1) {
+        targetCtx.scale(scaleFactor, 1);
+      }
       targetCtx.fillText(chars[i], 0, 0);
       targetCtx.restore();
 
@@ -4828,679 +4850,451 @@
     targetCtx.restore();
   }
 
-  function drawScene(targetCtx, transform = { tx: 0, ty: 0, scale: 1 }, isOrthographicAlarm = false) {
-    const { w, h, boardX, boardY, boardW, boardH, coinR, rainbows, circles, backGutterH, launchH } = layout;
+  function drawScene(targetCtx, viewTransform = null, flatOrthographic = false) {
+    const { w, h, gutterW, launchH, backGutterH, boardX, boardY, boardW, boardH, rainbows, circles, coinR } = layout;
     targetCtx.save();
-    targetCtx.translate(transform.tx, transform.ty);
-    targetCtx.scale(transform.scale, transform.scale);
+    if (viewTransform) {
+      targetCtx.translate(viewTransform.tx, viewTransform.ty);
+      targetCtx.scale(viewTransform.scale, viewTransform.scale);
+    }
 
-    targetCtx.fillStyle = "#0f172a";
+    targetCtx.fillStyle = "#141923";
     targetCtx.fillRect(0, 0, w, h);
 
-    targetCtx.fillStyle = "#1e293b";
-    targetCtx.fillRect(boardX, 0, boardW, boardY);
+    const topGrad = targetCtx.createLinearGradient(0, 0, 0, boardY);
+    topGrad.addColorStop(0, "#94a3b8");
+    topGrad.addColorStop(0.5, "#e2e8f0");
+    topGrad.addColorStop(1, "#475569");
+    targetCtx.fillStyle = topGrad;
+    targetCtx.fillRect(0, 0, w, boardY);
+
+    targetCtx.fillStyle = "#0b0f17";
+    targetCtx.fillRect(0, boardY, gutterW, boardH + backGutterH);
+    targetCtx.fillRect(w - gutterW, boardY, gutterW, boardH + backGutterH);
+    targetCtx.fillRect(0, boardY + boardH, w, backGutterH);
+
+    targetCtx.fillStyle = "rgba(148, 163, 184, 0.42)";
+    targetCtx.font = "bold 9.5px sans-serif";
+    targetCtx.textAlign = "center";
+    targetCtx.fillText("▼ 落坑回收槽（力道過輕或偏出即跌落坑） ▼", w / 2, boardY + boardH + backGutterH * 0.68);
+
+    const launchY = boardY + boardH + backGutterH;
+    const feltGrad = targetCtx.createLinearGradient(0, launchY, 0, h);
+    feltGrad.addColorStop(0, "#065f46");
+    feltGrad.addColorStop(1, "#022c22");
+    targetCtx.fillStyle = feltGrad;
+    targetCtx.fillRect(0, launchY, w, launchH);
+
+    targetCtx.fillStyle = "#cbd5e1";
+    targetCtx.fillRect(0, launchY, w, 2.5);
 
     targetCtx.fillStyle = "#ffffff";
     targetCtx.fillRect(boardX, boardY, boardW, boardH);
 
-    // 1. 繪製半圓彩虹（含彎曲弧形黑色細字標示）
+    targetCtx.strokeStyle = "#475569";
+    targetCtx.lineWidth = 2;
+    targetCtx.strokeRect(boardX, boardY, boardW, boardH);
+
+    for (const c of circles) {
+      targetCtx.beginPath();
+      targetCtx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+      targetCtx.fillStyle = c.bg;
+      targetCtx.fill();
+
+      const customImg = customCircleImages[c.typeId];
+      if (customImg && customImg.complete && customImg.naturalWidth > 0) {
+        targetCtx.save();
+        targetCtx.beginPath();
+        targetCtx.arc(c.x, c.y, c.r * 0.92, 0, Math.PI * 2);
+        targetCtx.clip();
+        targetCtx.drawImage(customImg, c.x - c.r * 0.92, c.y - c.r * 0.92, c.r * 1.84, c.r * 1.84);
+        targetCtx.restore();
+      } else {
+        targetCtx.font = `${Math.floor(c.r * 1.18)}px sans-serif`;
+        targetCtx.textAlign = "center";
+        targetCtx.textBaseline = "middle";
+        targetCtx.fillText(c.icon, c.x, c.y + 0.5);
+      }
+
+      targetCtx.beginPath();
+      targetCtx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+      targetCtx.lineWidth = flatOrthographic ? 0.5 : (c.isSpecial1175 ? 1.8 : 1.35);
+      targetCtx.strokeStyle = c.isSpecial1175 ? "#0369a1" : "#090d16";
+      targetCtx.stroke();
+    }
+
     for (const rb of rainbows) {
-      const bands = [
+      const layers = [
         { r: rb.rRed, color: "#ef4444" },
         { r: rb.rYellow, color: "#facc15" },
         { r: rb.rGreen, color: "#22c55e" },
         { r: rb.rBlue, color: rb.centerColor }
       ];
-      for (const b of bands) {
+
+      for (const layer of layers) {
         targetCtx.beginPath();
-        targetCtx.arc(rb.cx, rb.cy, b.r, Math.PI, 0, false);
+        targetCtx.arc(rb.cx, rb.cy, layer.r, Math.PI, 0, false);
         targetCtx.closePath();
-        targetCtx.fillStyle = b.color;
+        targetCtx.fillStyle = layer.color;
         targetCtx.fill();
-        targetCtx.lineWidth = Math.max(1.2, coinR * 0.13);
-        targetCtx.strokeStyle = "#000000";
+        targetCtx.lineWidth = flatOrthographic ? 0.5 : 1.5;
+        targetCtx.strokeStyle = "#090d16";
         targetCtx.stroke();
       }
 
-      // 🔵 藍色 / 🟣 紫色中心半圓（交替顯示 CHOICE 藍底或 PURPLE 紫底，黑色細字）
-      targetCtx.fillStyle = "#000000";
-      targetCtx.font = `400 ${Math.max(4.5, rb.rBlue * 0.35)}px sans-serif`;
-      targetCtx.textAlign = "center";
-      targetCtx.textBaseline = "middle";
-      targetCtx.fillText(rb.centerLabel, rb.cx, rb.cy - rb.rBlue * 0.42);
+      if (!flatOrthographic) {
+        const redBandW = rb.rRed - rb.rYellow;
+        const yellowBandW = rb.rYellow - rb.rGreen;
+        const greenBandW = rb.rGreen - rb.rBlue;
 
-      // 🟢 綠色弧帶：標示 LARGE
-      const greenBandW = rb.rGreen - rb.rBlue;
-      const rGreenMid = (rb.rBlue + rb.rGreen) / 2;
-      drawCurvedArcText(
-        targetCtx,
-        "LARGE",
-        rb.cx,
-        rb.cy,
-        rGreenMid,
-        Math.PI * 0.72,
-        Math.max(4, greenBandW * 0.36),
-        "#000000"
-      );
+        const redTopFont = Math.max(4.6, redBandW * 0.25);
+        const redBotFont = Math.max(4.6, redBandW * 0.26);
+        const yelTopFont = Math.max(4.4, yellowBandW * 0.23);
+        const yelBotFont = Math.max(4.6, yellowBandW * 0.26);
+        const grnBotFont = Math.max(4.8, greenBandW * 0.28);
+        const centerFont = Math.max(5.0, rb.rBlue * 0.26);
 
-      // 🟡 黃色弧帶：弧頂標示 TOUCH THE BLACK LINE LOSES，內側標示 MEDIUM
-      const yellowBandW = rb.rYellow - rb.rGreen;
-      const rYellowTop = rb.rGreen + yellowBandW * 0.68;
-      const rYellowInner = rb.rGreen + yellowBandW * 0.28;
-      drawCurvedArcText(
-        targetCtx,
-        "TOUCH THE BLACK LINE LOSES",
-        rb.cx,
-        rb.cy,
-        rYellowTop,
-        Math.PI * 0.86,
-        Math.max(3.6, yellowBandW * 0.27),
-        "#000000"
-      );
-      drawCurvedArcText(
-        targetCtx,
-        "MEDIUM",
-        rb.cx,
-        rb.cy,
-        rYellowInner,
-        Math.PI * 0.68,
-        Math.max(3.6, yellowBandW * 0.28),
-        "#000000"
-      );
+        drawCurvedRainbowText(targetCtx, "RAINBOW OF HAPPINESS", rb.cx, rb.cy, rb.rRed - redTopFont * 0.68, redTopFont);
+        drawCurvedRainbowText(targetCtx, "SMALL", rb.cx, rb.cy, rb.rYellow + redBotFont * 0.68, redBotFont);
+        drawCurvedRainbowText(targetCtx, "TOUCH THE BLACK LINE LOSES", rb.cx, rb.cy, rb.rYellow - yelTopFont * 0.68, yelTopFont);
+        drawCurvedRainbowText(targetCtx, "MEDIUM", rb.cx, rb.cy, rb.rGreen + yelBotFont * 0.68, yelBotFont);
+        drawCurvedRainbowText(targetCtx, "LARGE", rb.cx, rb.cy, rb.rBlue + grnBotFont * 0.72, grnBotFont);
 
-      // 🔴 紅色弧帶：弧頂標示 RAINBOW OF HAPPINESS，內側標示 SMALL
-      const redBandW = rb.rRed - rb.rYellow;
-      const rRedTop = rb.rYellow + redBandW * 0.68;
-      const rRedInner = rb.rYellow + redBandW * 0.28;
-      drawCurvedArcText(
-        targetCtx,
-        "RAINBOW OF HAPPINESS",
-        rb.cx,
-        rb.cy,
-        rRedTop,
-        Math.PI * 0.86,
-        Math.max(3.6, redBandW * 0.27),
-        "#000000"
-      );
-      drawCurvedArcText(
-        targetCtx,
-        "SMALL",
-        rb.cx,
-        rb.cy,
-        rRedInner,
-        Math.PI * 0.65,
-        Math.max(3.6, redBandW * 0.28),
-        "#000000"
-      );
+        targetCtx.save();
+        targetCtx.fillStyle = "#090d16";
+        targetCtx.textAlign = "center";
+        targetCtx.textBaseline = "bottom";
+        targetCtx.font = `900 ${centerFont}px Arial, sans-serif`;
+        targetCtx.fillText(rb.centerLabel, rb.cx, rb.cy - 2.2);
+        targetCtx.restore();
+      }
     }
 
-    // 2. 繪製獨立圓形圖案（支援管理員自訂圖片或表情符號）
-    for (const c of circles) {
-      targetCtx.save();
-      targetCtx.beginPath();
-      targetCtx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-      targetCtx.fillStyle = c.bg;
-      targetCtx.fill();
-      targetCtx.lineWidth = Math.max(1.2, coinR * 0.13);
-      targetCtx.strokeStyle = "#000000";
-      targetCtx.stroke();
+    for (const bc of state.boardCoins) {
+      const px = boardX + bc.nx * boardW;
+      const py = boardY + bc.ny * boardH;
+      const isSelected = bc.id === state.selectedCoinId;
+      drawArcadeToken(targetCtx, px, py, coinR, bc.angle || 0, isSelected, 0, flatOrthographic);
+    }
 
-      const customImg = customCircleImages[c.typeId];
-      if (c.imageUrl && customImg && customImg.complete && customImg.naturalWidth > 0) {
-        targetCtx.clip();
-        targetCtx.drawImage(customImg, c.x - c.r, c.y - c.r, c.r * 2, c.r * 2);
-      } else {
-        targetCtx.font = `${Math.max(7, c.r * 1.15)}px sans-serif`;
-        targetCtx.textAlign = "center";
-        targetCtx.textBaseline = "middle";
-        targetCtx.fillText(c.icon, c.x, c.y + 0.5);
+    if (flatOrthographic && state.alarmState && state.alarmState.coin) {
+      const ac = state.alarmState.coin;
+      if (!state.boardCoins.find(c => c.id === ac.id)) {
+        const px = boardX + ac.nx * boardW;
+        const py = boardY + ac.ny * boardH;
+        drawArcadeToken(targetCtx, px, py, coinR, ac.angle || 0, true, 0, true);
       }
+    }
+
+    for (const fc of state.flyingCoins) {
+      const scaleZ = 1 + (fc.z || 0) * 0.012;
+      drawArcadeToken(targetCtx, fc.x, fc.y, coinR * scaleZ, fc.angle || 0, false, fc.z || 0, flatOrthographic);
+    }
+
+    if (canThrowCoins() && !dragState.active) {
+      const readyX = w / 2;
+      const readyY = launchY + launchH * 0.52;
+      drawArcadeToken(targetCtx, readyX, readyY, coinR * 1.25, 0, false, 0, flatOrthographic);
+    } else if (canThrowCoins() && dragState.active && dragState.mode === "throw") {
+      drawArcadeToken(targetCtx, dragState.currX, dragState.currY, coinR * 1.25, 0, false, 0, flatOrthographic);
+    }
+
+    for (let i = state.sweepEffects.length - 1; i >= 0; i--) {
+      const ef = state.sweepEffects[i];
+      ef.life -= 0.05;
+      ef.x += ef.vx;
+      ef.y += ef.vy;
+      if (ef.life <= 0) {
+        state.sweepEffects.splice(i, 1);
+        continue;
+      }
+      targetCtx.save();
+      targetCtx.globalAlpha = ef.life;
+      drawArcadeToken(targetCtx, ef.x, ef.y, coinR, ef.life * 8, false, 0, flatOrthographic);
       targetCtx.restore();
     }
-
-    // 3. 坑槽與發射台
-    const launchY = boardY + boardH + backGutterH;
-    targetCtx.fillStyle = "#060911";
-    targetCtx.fillRect(0, boardY + boardH, w, backGutterH);
-    targetCtx.strokeStyle = "#334155";
-    targetCtx.lineWidth = 1;
-    targetCtx.strokeRect(boardX, boardY + boardH, boardW, backGutterH);
-
-    targetCtx.fillStyle = "#1e293b";
-    targetCtx.fillRect(0, launchY, w, launchH);
-    targetCtx.strokeStyle = "#f59e0b";
-    targetCtx.lineWidth = 2;
-    targetCtx.beginPath();
-    targetCtx.moveTo(0, launchY);
-    targetCtx.lineTo(w, launchY);
-    targetCtx.stroke();
-
-    // 4. 繪製已停定代幣（剛體防重疊 + 自訂名稱樣貌）
-    for (const coin of state.boardCoins) {
-      const px = boardX + coin.nx * boardW;
-      const py = boardY + coin.ny * boardH;
-      const isSelected = coin.id === state.selectedCoinId || (state.alarmState?.active && state.alarmState.coin?.id === coin.id);
-      drawCoinSprite(targetCtx, px, py, coinR, coin.angle || 0, isSelected, 0, isOrthographicAlarm);
-    }
-
-    // 5. 繪製飛行中的代幣
-    for (const fc of state.flyingCoins) {
-      const scaleZ = 1 + (fc.z || 0) / 170;
-      drawCoinSprite(targetCtx, fc.x, fc.y - (fc.z || 0) * 0.42, coinR * scaleZ, fc.angle || 0, false, fc.z || 0, false);
-    }
-
-    // 6. 掃走特效
-    for (let i = state.sweepEffects.length - 1; i >= 0; i--) {
-      const se = state.sweepEffects[i];
-      drawCoinSprite(targetCtx, se.x, se.y, coinR, se.life * 8, false, 0, false);
-      se.x += se.vx;
-      se.y += se.vy;
-      se.life -= 0.06;
-      if (se.life <= 0) state.sweepEffects.splice(i, 1);
-    }
-
-
 
     targetCtx.restore();
   }
 
-  function drawCoinSprite(targetCtx, x, y, r, angle, isSelected, zHeight = 0, isOrthographic = false) {
-    targetCtx.save();
-    if (!isOrthographic) {
-      targetCtx.beginPath();
-      targetCtx.arc(x + 1.5, y + 2 + zHeight * 0.25, r, 0, Math.PI * 2);
-      targetCtx.fillStyle = "rgba(0,0,0,0.35)";
-      targetCtx.fill();
+  function drawArcadeToken(c, x, y, r, angle = 0, highlighted = false, zHeight = 0, flatOrthographic = false) {
+    c.save();
+    if (!flatOrthographic) {
+      c.beginPath();
+      c.arc(x + 1.5 + zHeight * 0.25, y + 2 + zHeight * 0.35, r, 0, Math.PI * 2);
+      c.fillStyle = "rgba(0, 0, 0, 0.32)";
+      c.fill();
     }
 
-    targetCtx.translate(x, y);
-    if (isSelected) {
-      targetCtx.beginPath();
-      targetCtx.arc(0, 0, r * 1.4, 0, Math.PI * 2);
-      targetCtx.strokeStyle = "#ef4444";
-      targetCtx.lineWidth = Math.max(1.5, r * 0.2);
-      targetCtx.stroke();
+    c.translate(x, y);
+    c.rotate(angle);
+
+    if (highlighted) {
+      c.beginPath();
+      c.arc(0, 0, r * 1.38, 0, Math.PI * 2);
+      c.strokeStyle = "#f59e0b";
+      c.lineWidth = flatOrthographic ? 0.6 : 2;
+      c.stroke();
     }
 
-    targetCtx.rotate(angle);
-    const grad = targetCtx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
+    if (customCoinImgObj && customCoinImgObj.complete && customCoinImgObj.naturalWidth > 0) {
+      c.save();
+      c.beginPath();
+      c.arc(0, 0, r, 0, Math.PI * 2);
+      c.clip();
+      c.drawImage(customCoinImgObj, -r, -r, r * 2, r * 2);
+      c.restore();
+
+      c.beginPath();
+      c.arc(0, 0, r, 0, Math.PI * 2);
+      c.lineWidth = flatOrthographic ? 0.45 : 1.1;
+      c.strokeStyle = "#713f12";
+      c.stroke();
+      c.restore();
+      return;
+    }
+
+    const grad = c.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
     grad.addColorStop(0, "#fef08a");
-    grad.addColorStop(0.65, "#eab308");
+    grad.addColorStop(0.55, "#eab308");
     grad.addColorStop(1, "#a16207");
+    c.beginPath();
+    c.arc(0, 0, r, 0, Math.PI * 2);
+    c.fillStyle = grad;
+    c.fill();
+    c.lineWidth = flatOrthographic ? 0.45 : 1;
+    c.strokeStyle = "#713f12";
+    c.stroke();
 
-    targetCtx.beginPath();
-    targetCtx.arc(0, 0, r, 0, Math.PI * 2);
-    targetCtx.fillStyle = grad;
-    targetCtx.fill();
-    targetCtx.lineWidth = Math.max(1, r * 0.12);
-    targetCtx.strokeStyle = "#713f12";
-    targetCtx.stroke();
+    c.beginPath();
+    c.arc(0, 0, r * 0.76, 0, Math.PI * 2);
+    c.strokeStyle = "rgba(113, 63, 18, 0.65)";
+    c.lineWidth = flatOrthographic ? 0.35 : 0.85;
+    c.stroke();
 
-    // 若管理員有上載自訂代幣圖片，直接繪製圓形圖片
-    const style = state.coinStyle || DEFAULT_COIN_STYLE;
-    if (style.imageUrl && customCoinImgObj && customCoinImgObj.complete && customCoinImgObj.naturalWidth > 0) {
-      targetCtx.save();
-      targetCtx.beginPath();
-      targetCtx.arc(0, 0, r * 0.84, 0, Math.PI * 2);
-      targetCtx.clip();
-      targetCtx.drawImage(customCoinImgObj, -r * 0.84, -r * 0.84, r * 1.68, r * 1.68);
-      targetCtx.restore();
-    } else if (style.shape === "crown") {
-      targetCtx.fillStyle = "#fffbeb";
-      targetCtx.beginPath();
-      targetCtx.moveTo(-r * 0.48, r * 0.32);
-      targetCtx.lineTo(-r * 0.55, -r * 0.25);
-      targetCtx.lineTo(-r * 0.22, r * 0.05);
-      targetCtx.lineTo(0, -r * 0.42);
-      targetCtx.lineTo(r * 0.22, r * 0.05);
-      targetCtx.lineTo(r * 0.55, -r * 0.25);
-      targetCtx.lineTo(r * 0.48, r * 0.32);
-      targetCtx.closePath();
-      targetCtx.fill();
-    } else if (style.shape === "diamond") {
-      targetCtx.fillStyle = "#e0f2fe";
-      targetCtx.beginPath();
-      targetCtx.moveTo(0, -r * 0.55);
-      targetCtx.lineTo(r * 0.46, 0);
-      targetCtx.lineTo(0, r * 0.55);
-      targetCtx.lineTo(-r * 0.46, 0);
-      targetCtx.closePath();
-      targetCtx.fill();
-    } else if (style.shape === "emoji") {
-      targetCtx.font = `${Math.max(8, r * 1.15)}px sans-serif`;
-      targetCtx.textAlign = "center";
-      targetCtx.textBaseline = "middle";
-      targetCtx.fillText(style.emoji || "⭐", 0, 0.5);
+    const shape = state.coinStyle?.shape || "star";
+    if (shape === "emoji") {
+      c.font = `${Math.floor(r * 1.15)}px sans-serif`;
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillText(state.coinStyle.emoji || "⭐", 0, 0.5);
+    } else if (shape === "diamond") {
+      c.fillStyle = "#fef9c3";
+      c.beginPath();
+      c.moveTo(0, -r * 0.46);
+      c.lineTo(r * 0.4, 0);
+      c.lineTo(0, r * 0.46);
+      c.lineTo(-r * 0.4, 0);
+      c.closePath();
+      c.fill();
+    } else if (shape === "crown") {
+      c.fillStyle = "#fef9c3";
+      c.beginPath();
+      c.moveTo(-r * 0.4, r * 0.25);
+      c.lineTo(-r * 0.42, -r * 0.22);
+      c.lineTo(-r * 0.16, 0);
+      c.lineTo(0, -r * 0.32);
+      c.lineTo(r * 0.16, 0);
+      c.lineTo(r * 0.42, -r * 0.22);
+      c.lineTo(r * 0.4, r * 0.25);
+      c.closePath();
+      c.fill();
     } else {
-      // 預設經典五角星
-      targetCtx.fillStyle = "#fffbeb";
-      targetCtx.beginPath();
+      c.fillStyle = "#fef9c3";
+      c.beginPath();
       for (let i = 0; i < 5; i++) {
-        const a1 = (i * 4 * Math.PI) / 5 - Math.PI / 2;
-        const a2 = a1 + (2 * Math.PI) / 5;
-        if (i === 0) targetCtx.moveTo(Math.cos(a1) * r * 0.54, Math.sin(a1) * r * 0.54);
-        else targetCtx.lineTo(Math.cos(a1) * r * 0.54, Math.sin(a1) * r * 0.54);
-        targetCtx.lineTo(Math.cos(a2) * r * 0.23, Math.sin(a2) * r * 0.23);
+        const a1 = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+        const a2 = a1 + Math.PI / 5;
+        const rOut = r * 0.46;
+        const rIn = r * 0.2;
+        if (i === 0) c.moveTo(Math.cos(a1) * rOut, Math.sin(a1) * rOut);
+        else c.lineTo(Math.cos(a1) * rOut, Math.sin(a1) * rOut);
+        c.lineTo(Math.cos(a2) * rIn, Math.sin(a2) * rIn);
       }
-      targetCtx.closePath();
-      targetCtx.fill();
+      c.closePath();
+      c.fill();
     }
 
-    targetCtx.restore();
+    c.restore();
   }
 
   function updateMagnifierDetectedCircle(coin) {
-    const detBadge = document.getElementById("magDetectedCircleText");
+    const badge = document.getElementById("magDetectedCircleText");
+    badge.classList.remove("win", "touching", "neutral");
     const dict = getLangDict(state.lang);
-    const ct = state.colorTickets;
     const det = evaluateFullBoardDetection(coin);
 
-    detBadge.className = "mag-detected-badge";
-    if (det.category === "circle" && det.status === "win" && det.circle) {
-      const cType = CIRCLE_TYPES[det.circle.typeId] || CIRCLE_TYPES[0];
-      detBadge.classList.add("win");
-      detBadge.textContent = fmtStr(dict.detCircleWinFmt, { icon: cType.icon, n: cType.baseTickets });
-    } else if (det.category === "circle" && det.status === "touching" && det.circle) {
-      const cType = CIRCLE_TYPES[det.circle.typeId] || CIRCLE_TYPES[0];
-      detBadge.classList.add("touching");
-      detBadge.textContent = fmtStr(dict.detCircleTouchFmt, { icon: cType.icon });
+    if (det.category === "circle" && det.status === "win") {
+      const ct = CIRCLE_TYPES[det.circle.typeId];
+      badge.classList.add("win");
+      badge.textContent = fmtStr(dict.detCircleWinFmt, { icon: ct.icon, n: ct.baseTickets });
+    } else if (det.category === "circle" && det.status === "touching") {
+      const ct = CIRCLE_TYPES[det.circle.typeId];
+      badge.classList.add("touching");
+      badge.textContent = fmtStr(dict.detCircleTouchFmt, { icon: ct.icon });
     } else if (det.category === "rainbow" && det.status === "win") {
-      detBadge.classList.add("win");
+      badge.classList.add("win");
       if (det.band === "purple") {
-        detBadge.textContent = fmtStr(dict.detPurpleWinFmt, { n: ct.purple });
+        badge.textContent = fmtStr(dict.detPurpleWinFmt, { n: state.colorTickets.purple });
       } else if (det.band === "blue") {
-        detBadge.textContent = fmtStr(dict.detBlueWinFmt, { n: ct.blue });
+        badge.textContent = fmtStr(dict.detBlueWinFmt, { n: state.colorTickets.blue });
       } else if (det.band === "green") {
-        detBadge.textContent = fmtStr(dict.detGreenWinFmt, { n: ct.green });
+        badge.textContent = fmtStr(dict.detGreenWinFmt, { n: state.colorTickets.green });
       } else if (det.band === "yellow") {
-        detBadge.textContent = fmtStr(dict.detYellowWinFmt, { n: ct.yellow });
+        badge.textContent = fmtStr(dict.detYellowWinFmt, { n: state.colorTickets.yellow });
       } else {
-        detBadge.textContent = fmtStr(dict.detRedWinFmt, { n: ct.red });
+        badge.textContent = fmtStr(dict.detRedWinFmt, { n: state.colorTickets.red });
       }
     } else if (det.category === "rainbow" && det.status === "touching_line") {
-      detBadge.classList.add("touching");
-      detBadge.textContent = dict.detBlackLineFmt;
+      badge.classList.add("touching");
+      badge.textContent = dict.detBlackLineFmt;
     } else {
-      detBadge.classList.add("neutral");
-      detBadge.textContent = dict.detWhiteBoardFmt;
+      badge.classList.add("neutral");
+      badge.textContent = dict.detWhiteBoardFmt;
     }
-  }
-
-  function renderMagnifier() {
-    if (!state.selectedCoinId) return;
-    const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (!coin) { closeMagnifier(); return; }
-    const px = layout.boardX + coin.nx * layout.boardW;
-    const py = layout.boardY + coin.ny * layout.boardH;
-    const zoom = 4.8;
-    magCtx.clearRect(0, 0, 160, 160);
-    drawScene(magCtx, { tx: 80 - px * zoom, ty: 80 - py * zoom, scale: zoom }, false);
   }
 
   function openMagnifierForCoinId(coinId) {
     const coin = state.boardCoins.find(c => c.id === coinId);
     if (!coin) return;
+    const dict = getLangDict(state.lang);
     state.selectedCoinId = coinId;
     document.getElementById("magnifierBox").classList.add("active");
-    document.getElementById("magOwnerText").textContent = `${getLangDict(state.lang).magOwnerPrefix}${coin.ownerName || "Player"}`;
+    document.getElementById("magOwnerText").textContent = `${dict.magOwnerPrefix}${coin.ownerName || "Player"}`;
     updateMagnifierDetectedCircle(coin);
-    if (canStaffJudge()) document.getElementById("staffJudgeControls").classList.add("active");
-    else document.getElementById("staffJudgeControls").classList.remove("active");
+
+    const staffCtrl = document.getElementById("staffJudgeControls");
+    if (canStaffJudge()) staffCtrl.classList.add("active");
+    else staffCtrl.classList.remove("active");
   }
 
   function closeMagnifier() {
     state.selectedCoinId = null;
     document.getElementById("magnifierBox").classList.remove("active");
-    document.getElementById("staffJudgeControls").classList.remove("active");
   }
 
-  document.getElementById("btnCloseMag").addEventListener("click", async () => {
+  function renderMagnifier() {
+    if (!state.selectedCoinId) return;
+    const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
+    if (!coin) return;
+    const px = layout.boardX + coin.nx * layout.boardW;
+    const py = layout.boardY + coin.ny * layout.boardH;
+    const zoom = 4.8;
+
+    magCtx.clearRect(0, 0, 160, 160);
+    drawScene(magCtx, { tx: 80 - px * zoom, ty: 80 - py * zoom, scale: zoom }, false);
+  }
+
+  document.getElementById("btnCloseMag").addEventListener("click", () => {
     closeMagnifier();
-    if (canStaffJudge() && isOnlineMode()) await syncSetInspectCoin(null);
+    if (canStaffJudge()) syncSetInspectCoin(null);
   });
 
-  document.getElementById("btnAwardCircleMatch").addEventListener("click", async () => {
+  document.getElementById("btnAwardCircleMatch").addEventListener("click", () => {
     const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (coin) await staffAwardCircleAndSweep(coin);
+    staffAwardCircleAndSweep(coin);
   });
-  document.getElementById("btnAwardBluePlush").addEventListener("click", async () => {
+
+  document.getElementById("btnAwardBluePlush").addEventListener("click", () => {
     const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (coin) await staffAwardBluePlushAndSweep(coin);
+    staffAwardBluePlushAndSweep(coin);
   });
-  document.getElementById("btnAwardPurplePlush").addEventListener("click", async () => {
+
+  document.getElementById("btnAwardPurplePlush").addEventListener("click", () => {
     const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (coin) await staffAwardPurplePlushAndSweep(coin);
+    staffAwardPurplePlushAndSweep(coin);
   });
-  document.getElementById("btnPresetPurple").addEventListener("click", async () => {
+
+  document.getElementById("btnPresetPurple").addEventListener("click", () => {
     const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (coin) await staffAwardAndSweep(coin, state.colorTickets.purple);
+    staffAwardAndSweep(coin, state.colorTickets.purple);
   });
-  document.getElementById("btnPresetBlue").addEventListener("click", async () => {
+  document.getElementById("btnPresetBlue").addEventListener("click", () => {
     const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (coin) await staffAwardAndSweep(coin, state.colorTickets.blue);
+    staffAwardAndSweep(coin, state.colorTickets.blue);
   });
-  document.getElementById("btnPresetGreen").addEventListener("click", async () => {
+  document.getElementById("btnPresetGreen").addEventListener("click", () => {
     const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (coin) await staffAwardAndSweep(coin, state.colorTickets.green);
+    staffAwardAndSweep(coin, state.colorTickets.green);
   });
-  document.getElementById("btnPresetYellow").addEventListener("click", async () => {
+  document.getElementById("btnPresetYellow").addEventListener("click", () => {
     const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (coin) await staffAwardAndSweep(coin, state.colorTickets.yellow);
+    staffAwardAndSweep(coin, state.colorTickets.yellow);
   });
-  document.getElementById("btnPresetRed").addEventListener("click", async () => {
+  document.getElementById("btnPresetRed").addEventListener("click", () => {
     const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (coin) await staffAwardAndSweep(coin, state.colorTickets.red);
+    staffAwardAndSweep(coin, state.colorTickets.red);
   });
-  document.getElementById("btnJudgeLose").addEventListener("click", async () => {
+
+  document.getElementById("btnJudgeLose").addEventListener("click", () => {
     const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (coin) await staffAwardAndSweep(coin, 0);
+    staffAwardAndSweep(coin, 0);
   });
 
   // =========================================================
-  // 觸控／滑鼠拋代幣與店員掃走手勢
+  // 物理模擬：V2 經典彈力手感 + 剛體防重疊碰撞解析（絕不重疊）
   // =========================================================
-  const dragState = { active: false, startX: 0, startY: 0, currX: 0, currY: 0, startTime: 0, mode: null, lastSweepX: 0, lastSweepY: 0 };
-
-  function getPointerPos(e) {
-    const rect = canvas.getBoundingClientRect();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    return { x: clientX - rect.left, y: clientY - rect.top };
-  }
-
-  function findBoardCoinAt(x, y, extraHitRadius = 10) {
+  function resolveNonOverlappingRigidBodies(movedIdsSet) {
     const { boardX, boardY, boardW, boardH, coinR } = layout;
-    for (let i = state.boardCoins.length - 1; i >= 0; i--) {
-      const c = state.boardCoins[i];
-      const px = boardX + c.nx * boardW;
-      const py = boardY + c.ny * boardH;
-      if (Math.hypot(x - px, y - py) <= coinR + extraHitRadius) return c;
-    }
-    return null;
-  }
+    const minDist = coinR * 2;
+    const n = state.boardCoins.length;
+    if (n <= 1) return;
 
-  function launchCoinFromSwipe(startX, startY, endX, endY, startTime) {
-    if (state.alarmState && state.alarmState.active) return false;
-    if (state.coins <= 0) {
-      showToast(fmtStr(getLangDict(state.lang).noCoinsToastFmt, { coin: getCoinDisplayName() }));
-      return false;
-    }
-    const dx = endX - startX;
-    const dy = endY - startY;
-    const dist = Math.hypot(dx, dy);
-    if (dist <= 4 || dy >= -2) return false;
+    const pos = state.boardCoins.map(bc => ({
+      x: boardX + bc.nx * boardW,
+      y: boardY + bc.ny * boardH,
+      fallen: false
+    }));
 
-    const dt = Math.max(20, Math.min(380, performance.now() - startTime));
-    const speedFactor = layout.boardH / 470;
-    // 力度平滑分級：
-    // - 最小力 (rawPower ~ 1.5 - 3.5)：剛過發射線便停下直接跌入後方坑槽
-    // - 中等力 (rawPower ~ 4.0 - 16.5)：直接飛向機台後方、中央或前方彩虹/圓圈
-    // - 較大力 (rawPower ~ 17.0 - 25.0)：撞擊前方擋板後適度反彈，可停在機台中段或後方彩虹/圓圈
-    // - 極限最大力 (rawPower >= 25.5)：猛力撞擊前方擋板並大幅反彈滑回後方坑槽
-    const rawPower = Math.min(34, (dist / dt) * 14.2 + dist * 0.044) * speedFactor;
-    const isMaxPower = rawPower >= 25.5 * speedFactor;
-    const angle = Math.atan2(dy, dx);
+    const iterations = 6;
+    for (let iter = 0; iter < iterations; iter++) {
+      let anyOverlap = false;
+      for (let i = 0; i < n; i++) {
+        if (pos[i].fallen) continue;
+        for (let j = i + 1; j < n; j++) {
+          if (pos[j].fallen) continue;
+          let dx = pos[j].x - pos[i].x;
+          let dy = pos[j].y - pos[i].y;
+          let dist = Math.hypot(dx, dy);
 
-    // 1. 立即扣減代幣並生成飛行代幣，零網絡或儲存等待延遲
-    state.coins -= 1;
-    state.totalCoinsPlayed += 1;
-    updateHUD();
-    sfxThrow();
-
-    state.flyingCoins.push({
-      id: "coin_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-      x: startX,
-      y: startY,
-      vx: Math.cos(angle) * rawPower * 0.72,
-      vy: Math.sin(angle) * rawPower,
-      z: Math.max(4, Math.min(14, rawPower * 0.85)),
-      vz: Math.min(5.2, 0.9 + rawPower * 0.12),
-      isMaxPower,
-      angle: Math.random() * Math.PI * 2,
-      spin: (dx * 0.008) || 0.12,
-      ownerId: state.userId,
-      ownerName: state.username
-    });
-
-    // 2. 背景非同步存檔，絕不阻塞拋幣動作
-    saveUserProfile().catch(() => {});
-    return true;
-  }
-
-  canvas.addEventListener("pointerdown", (e) => {
-    if (!state.gameMode) return;
-    if (state.alarmState && state.alarmState.active) return;
-
-    const pos = getPointerPos(e);
-    const launchY = layout.boardY + layout.boardH + layout.backGutterH;
-    const clickedCoin = findBoardCoinAt(pos.x, pos.y, 8);
-
-    if (canThrowCoins() && pos.y >= launchY - 24) {
-      if (state.coins <= 0) {
-        showToast(fmtStr(getLangDict(state.lang).noCoinsToastFmt, { coin: getCoinDisplayName() }));
-        return;
-      }
-      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
-      dragState.active = true;
-      dragState.mode = "throw";
-      dragState.pointerId = e.pointerId;
-      dragState.startX = pos.x;
-      dragState.startY = Math.max(pos.y, launchY + 12);
-      dragState.currX = pos.x;
-      dragState.currY = dragState.startY;
-      dragState.startTime = performance.now();
-      return;
-    }
-
-    if (clickedCoin) {
-      openMagnifierForCoinId(clickedCoin.id);
-      if (canStaffJudge() && isOnlineMode()) syncSetInspectCoin(clickedCoin.id);
-      if (canStaffJudge()) {
-        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
-        dragState.active = true;
-        dragState.mode = "sweep";
-        dragState.pointerId = e.pointerId;
-        dragState.lastSweepX = pos.x;
-        dragState.lastSweepY = pos.y;
-      }
-      return;
-    }
-
-    if (canStaffJudge() && pos.y < launchY - 24) {
-      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
-      dragState.active = true;
-      dragState.mode = "sweep";
-      dragState.pointerId = e.pointerId;
-      dragState.lastSweepX = pos.x;
-      dragState.lastSweepY = pos.y;
-    }
-  });
-
-  canvas.addEventListener("pointermove", (e) => {
-    if (!dragState.active) return;
-    if (state.alarmState && state.alarmState.active) { dragState.active = false; return; }
-    const pos = getPointerPos(e);
-    if (dragState.mode === "throw") {
-      dragState.currX = pos.x;
-      dragState.currY = pos.y;
-      // 手指一滑過發射線進入機台區域即刻飛出，無需等鬆手
-      const launchY = layout.boardY + layout.boardH + layout.backGutterH;
-      if (pos.y <= launchY - 4 && dragState.startY - pos.y >= 16) {
-        launchCoinFromSwipe(dragState.startX, dragState.startY, pos.x, pos.y, dragState.startTime);
-        dragState.active = false;
-        dragState.mode = null;
-      }
-    } else if (dragState.mode === "sweep" && canStaffJudge()) {
-      const moveDist = Math.hypot(pos.x - dragState.lastSweepX, pos.y - dragState.lastSweepY);
-      if (moveDist > 8) {
-        const hitCoin = findBoardCoinAt(pos.x, pos.y, 6);
-        if (hitCoin) {
-          sfxSweep();
-          const px = layout.boardX + hitCoin.nx * layout.boardW;
-          const py = layout.boardY + hitCoin.ny * layout.boardH;
-          state.sweepEffects.push({ x: px, y: py, vx: (pos.x - dragState.lastSweepX) * 0.4, vy: (pos.y - dragState.lastSweepY) * 0.4 + 4, life: 1 });
-          if (state.selectedCoinId === hitCoin.id) closeMagnifier();
-          syncRemoveBoardCoin(hitCoin.id);
-        }
-      }
-      dragState.lastSweepX = pos.x;
-      dragState.lastSweepY = pos.y;
-    }
-  });
-
-  function finishPointerGesture(e) {
-    if (!dragState.active) return;
-    if (dragState.mode === "throw") {
-      const pos = e && e.clientX !== undefined ? getPointerPos(e) : { x: dragState.currX, y: dragState.currY };
-      launchCoinFromSwipe(dragState.startX, dragState.startY, pos.x, pos.y, dragState.startTime);
-    }
-    dragState.active = false;
-    dragState.mode = null;
-  }
-
-  canvas.addEventListener("pointerup", finishPointerGesture);
-  canvas.addEventListener("pointercancel", finishPointerGesture);
-
-  // =========================================================
-  // 物理引擎：剛體硬幣碰撞（絕不重疊 + 撞飛已停定硬幣）與坑槽判定
-  // =========================================================
-  function resolveCoinToCoinCollisions() {
-    const { boardX, boardY, boardW, boardH, coinR } = layout;
-    const minDist = coinR * 2.02; // 嚴格大於直徑 2R，確保代幣永遠不重疊
-    const restitution = 0.76;     // 金屬硬幣彈性恢復係數
-
-    // 1. 檢查飛行中代幣（低空滑行或剛著陸時）與已停定代幣的碰撞
-    for (let i = 0; i < state.flyingCoins.length; i++) {
-      const fc = state.flyingCoins[i];
-      if ((fc.z || 0) > coinR * 0.85) continue; // 還在半空飛越不碰撞
-
-      for (let j = state.boardCoins.length - 1; j >= 0; j--) {
-        const bc = state.boardCoins[j];
-        const bx = boardX + bc.nx * boardW;
-        const by = boardY + bc.ny * boardH;
-        const dx = bx - fc.x;
-        const dy = by - fc.y;
-        const dist = Math.hypot(dx, dy);
-
-        if (dist < minDist) {
-          const nx = dist > 0.001 ? dx / dist : (Math.random() - 0.5);
-          const ny = dist > 0.001 ? dy / dist : -1;
-          const overlap = minDist - dist;
-
-          // 立即推開位置避免任何重疊
-          fc.x -= nx * overlap * 0.55;
-          fc.y -= ny * overlap * 0.55;
-          const newBx = bx + nx * overlap * 0.55;
-          const newBy = by + ny * overlap * 0.55;
-
-          // 動量交換：將原本靜止的代幣撞成動態滑行代幣！
-          const relVn = fc.vx * nx + fc.vy * ny;
-          if (relVn > 0) {
-            sfxClink();
-            const impulse = (1 + restitution) * relVn * 0.5;
-            fc.vx -= impulse * nx;
-            fc.vy -= impulse * ny;
-
-            // 被撞到的靜止代幣轉為動態滑行中，繼續參與物理碰撞與邊界跌坑判定
-            state.boardCoins.splice(j, 1);
-            if (state.selectedCoinId === bc.id) closeMagnifier();
-            syncRemoveBoardCoin(bc.id);
-
-            state.flyingCoins.push({
-              id: bc.id,
-              x: newBx,
-              y: newBy,
-              vx: impulse * nx * 1.05,
-              vy: impulse * ny * 1.05,
-              z: 0,
-              vz: 0,
-              angle: bc.angle || 0,
-              spin: (Math.random() - 0.5) * 0.18,
-              ownerId: bc.ownerId,
-              ownerName: bc.ownerName,
-              wasBumped: true
-            });
-          } else {
-            bc.nx = (newBx - boardX) / boardW;
-            bc.ny = (newBy - boardY) / boardH;
-          }
-        }
-      }
-    }
-
-    // 2. 飛行中代幣彼此之間的碰撞
-    for (let i = 0; i < state.flyingCoins.length; i++) {
-      const a = state.flyingCoins[i];
-      for (let j = i + 1; j < state.flyingCoins.length; j++) {
-        const b = state.flyingCoins[j];
-        if (Math.abs((a.z || 0) - (b.z || 0)) > coinR * 0.9) continue;
-        const dx = b.x - a.x;
-        const dy = b.y - a.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < minDist) {
-          const nx = dist > 0.001 ? dx / dist : 1;
-          const ny = dist > 0.001 ? dy / dist : 0;
-          const overlap = minDist - dist;
-          a.x -= nx * overlap * 0.5;
-          a.y -= ny * overlap * 0.5;
-          b.x += nx * overlap * 0.5;
-          b.y += ny * overlap * 0.5;
-
-          const rvx = b.vx - a.vx;
-          const rvy = b.vy - a.vy;
-          const velAlongNormal = rvx * nx + rvy * ny;
-          if (velAlongNormal < 0) {
-            sfxClink();
-            const imp = -(1 + restitution) * velAlongNormal * 0.5;
-            a.vx -= imp * nx;
-            a.vy -= imp * ny;
-            b.vx += imp * nx;
-            b.vy += imp * ny;
-          }
-        }
-      }
-    }
-
-    // 3. 多輪位置排斥求解器（確保所有已停定代幣與邊界之間 100% 絕不重疊）
-    for (let iter = 0; iter < 3; iter++) {
-      for (let i = 0; i < state.boardCoins.length; i++) {
-        const a = state.boardCoins[i];
-        let ax = boardX + a.nx * boardW;
-        let ay = boardY + a.ny * boardH;
-
-        for (let j = i + 1; j < state.boardCoins.length; j++) {
-          const b = state.boardCoins[j];
-          let bx = boardX + b.nx * boardW;
-          let by = boardY + b.ny * boardH;
-          const dx = bx - ax;
-          const dy = by - ay;
-          const dist = Math.hypot(dx, dy);
-          if (dist < minDist) {
-            const nx = dist > 0.001 ? dx / dist : Math.cos(i + j);
-            const ny = dist > 0.001 ? dy / dist : Math.sin(i + j);
+          if (dist < minDist - 0.01) {
+            anyOverlap = true;
+            if (dist < 0.001) {
+              const ang = (i * 1.7 + j * 2.3) % (Math.PI * 2);
+              dx = Math.cos(ang);
+              dy = Math.sin(ang);
+              dist = 1;
+            }
+            const nx = dx / dist;
+            const ny = dy / dist;
             const push = (minDist - dist) * 0.52;
-            ax -= nx * push;
-            ay -= ny * push;
-            bx += nx * push;
-            by += ny * push;
-            b.nx = (bx - boardX) / boardW;
-            b.ny = (by - boardY) / boardH;
+
+            pos[i].x -= nx * push;
+            pos[i].y -= ny * push;
+            pos[j].x += nx * push;
+            pos[j].y += ny * push;
+
+            if (pos[i].y - coinR < boardY) pos[i].y = boardY + coinR;
+            if (pos[j].y - coinR < boardY) pos[j].y = boardY + coinR;
+
+            movedIdsSet.add(state.boardCoins[i].id);
+            movedIdsSet.add(state.boardCoins[j].id);
           }
         }
-        a.nx = (ax - boardX) / boardW;
-        a.ny = (ay - boardY) / boardH;
       }
+      if (!anyOverlap) break;
     }
 
-    // 4. 檢查被擠出邊界的靜止代幣是否跌入坑槽
-    for (let i = state.boardCoins.length - 1; i >= 0; i--) {
-      const c = state.boardCoins[i];
-      const px = boardX + c.nx * boardW;
-      const py = boardY + c.ny * boardH;
-      if (px - coinR * 0.7 < boardX || px + coinR * 0.7 > boardX + boardW || py + coinR * 0.7 > boardY + boardH) {
+    for (let i = n - 1; i >= 0; i--) {
+      const bc = state.boardCoins[i];
+      const p = pos[i];
+      if (p.x - coinR < boardX || p.x + coinR > boardX + boardW || p.y + coinR > boardY + boardH) {
         sfxGutter();
-        if (state.selectedCoinId === c.id) closeMagnifier();
-        syncRemoveBoardCoin(c.id);
+        state.sweepEffects.push({ x: p.x, y: p.y, vx: 0, vy: 5, life: 1 });
+        syncRemoveBoardCoin(bc.id);
+      } else if (movedIdsSet.has(bc.id)) {
+        bc.nx = (p.x - boardX) / boardW;
+        bc.ny = (p.y - boardY) / boardH;
       }
     }
   }
@@ -5509,73 +5303,99 @@
     if (state.alarmState && state.alarmState.active) return;
 
     const { boardX, boardY, boardW, boardH, coinR } = layout;
+    const movedCoinsToSync = new Map();
+    const movedIds = new Set();
 
+    // 1. 飛行中代幣物理更新（採用 V2 經典重力、彈力與滑動摩擦）
     for (let i = state.flyingCoins.length - 1; i >= 0; i--) {
       const fc = state.flyingCoins[i];
       fc.x += fc.vx;
       fc.y += fc.vy;
       fc.angle += fc.spin;
 
+      // V2 經典垂直彈力參數
       if (fc.z > 0 || fc.vz > 0) {
         fc.z += fc.vz;
-        fc.vz -= 0.34;
+        fc.vz -= 0.42;
         if (fc.z <= 0) {
           fc.z = 0;
           fc.vz = 0;
-          const landKeep = fc.reboundedTop ? 0.94 : (fc.isMaxPower ? 0.88 : 0.65);
-          fc.vx *= landKeep;
-          fc.vy *= landKeep;
+          sfxClink();
         }
-      } else {
-        // 反彈後保有漸進滑行手感，依據撞擊力度停在後方彩虹/圓圈或滑入後方坑槽
-        const slideFriction = fc.reboundedTop ? 0.958 : 0.87;
-        fc.vx *= slideFriction;
-        fc.vy *= slideFriction;
       }
 
+      // V2 經典桌布滑動與空中阻力
+      if (fc.z === 0) {
+        fc.vx *= 0.91;
+        fc.vy *= 0.91;
+      } else {
+        fc.vx *= 0.985;
+        fc.vy *= 0.985;
+      }
+
+      // 上方擋板彈力（V2 經典 0.55 彈性反彈）
       if (fc.y - coinR < boardY) {
         fc.y = boardY + coinR;
-        const impactSpeed = Math.abs(fc.vy);
-        const speedFactor = boardH / 470;
+        fc.vy = Math.abs(fc.vy) * 0.55;
         sfxClink();
-        fc.reboundedTop = true;
-        fc.z = 0;
-        fc.vz = 0;
+      }
 
-        if (fc.isMaxPower || impactSpeed >= 15.5 * speedFactor) {
-          // 極限最大力：猛力反彈並滑回後方坑槽
-          const fullReboundVy = Math.max(17.5 * speedFactor, impactSpeed * 0.92);
-          fc.vy = fullReboundVy;
-          fc.vx *= 0.80;
-        } else {
-          // 中偏大力：適度反彈向後滑行，依力度停在前方、中央或後方的圓圈／彩虹上
-          fc.vy = Math.max(2.2 * speedFactor, impactSpeed * 0.78);
-          fc.vx *= 0.78;
+      // 落地後與檯面已停定代幣的剛體彈性碰撞（V2 經典撞擊轉移 + 絕不重疊）
+      if (fc.z <= 2) {
+        for (let j = state.boardCoins.length - 1; j >= 0; j--) {
+          const bc = state.boardCoins[j];
+          const bx = boardX + bc.nx * boardW;
+          const by = boardY + bc.ny * boardH;
+          const dx = bx - fc.x;
+          const dy = by - fc.y;
+          const dist = Math.hypot(dx, dy);
+          const minDist = coinR * 2;
+
+          if (dist < minDist) {
+            sfxClink();
+            const nx = dist > 0.001 ? dx / dist : 0;
+            const ny = dist > 0.001 ? dy / dist : -1;
+            const overlap = minDist - dist;
+
+            // 剛體完全分離（確保兩幣圓心距離 >= 2 * coinR，絕不重疊）
+            fc.x -= nx * (overlap * 0.55 + 0.5);
+            fc.y -= ny * (overlap * 0.55 + 0.5);
+
+            const impactSpeed = Math.hypot(fc.vx, fc.vy);
+            // V2 經典動量傳遞（撞開已停定代幣）
+            const pushImpulse = Math.max(overlap * 0.85, impactSpeed * 0.72);
+            const newBx = bx + nx * pushImpulse;
+            const newBy = by + ny * pushImpulse;
+
+            fc.vx = fc.vx * 0.25 - nx * impactSpeed * 0.38;
+            fc.vy = fc.vy * 0.25 - ny * impactSpeed * 0.38;
+
+            if (newBx - coinR < boardX || newBx + coinR > boardX + boardW || newBy + coinR > boardY + boardH) {
+              sfxGutter();
+              state.sweepEffects.push({ x: newBx, y: newBy, vx: nx * 3, vy: 5, life: 1 });
+              syncRemoveBoardCoin(bc.id);
+            } else {
+              bc.nx = (newBx - boardX) / boardW;
+              bc.ny = (Math.max(boardY + coinR, newBy) - boardY) / boardH;
+              movedCoinsToSync.set(bc.id, bc);
+              movedIds.add(bc.id);
+            }
+          }
         }
       }
 
-      const speed = Math.hypot(fc.vx, fc.vy);
-      if (fc.z === 0 && speed < 0.25) {
-        const inLeftGutter = fc.x - coinR * 0.65 < boardX;
-        const inRightGutter = fc.x + coinR * 0.65 > boardX + boardW;
-        const inBackGutter = fc.y + coinR * 0.65 > boardY + boardH;
-
-        if (inLeftGutter || inRightGutter || inBackGutter) {
+      // 邊界檢查：掉出左右或底部回收坑槽
+      if (fc.x - coinR < boardX || fc.x + coinR > boardX + boardW || fc.y + coinR > boardY + boardH) {
+        if (fc.y <= boardY + boardH + coinR) {
           sfxGutter();
-          if (fc.reboundedTop && inBackGutter) {
-            const msg = state.lang === "en"
-              ? `💥 Too hard! ${getCoinDisplayName()} bounced off the front wall into the back gutter!`
-              : state.lang === "zh-CN"
-                ? `💥 用力过猛！${getCoinDisplayName()}撞击前方挡板后反弹跌入后方坑槽！`
-                : `💥 用力過猛！${getCoinDisplayName()}撞擊前方擋板後反彈跌入後方坑槽！`;
-            showToast(msg);
-          } else {
-            showToast(fmtStr(getLangDict(state.lang).gutterToastFmt, { coin: getCoinDisplayName() }));
-          }
-          state.flyingCoins.splice(i, 1);
-          continue;
+          showToast(fmtStr(getLangDict(state.lang).gutterToastFmt, { coin: getCoinDisplayName() }));
         }
+        state.flyingCoins.splice(i, 1);
+        continue;
+      }
 
+      // 停定判定（V2 經典停定速度閾值 0.14）
+      if (fc.z === 0 && Math.hypot(fc.vx, fc.vy) < 0.14) {
         const settledCoin = {
           id: fc.id,
           nx: (fc.x - boardX) / boardW,
@@ -5585,50 +5405,212 @@
           angle: fc.angle
         };
         state.flyingCoins.splice(i, 1);
-
-        // 停定前立即執行防重疊分離，確保與任何現有硬幣保持 >= 2R 距離
         state.boardCoins.push(settledCoin);
-        resolveCoinToCoinCollisions();
+        movedIds.add(settledCoin.id);
 
-        // 若未因碰撞被推入坑槽，則同步並觸發判症
-        const finalCoin = state.boardCoins.find(c => c.id === settledCoin.id);
-        if (finalCoin) {
-          syncAddOrUpdateBoardCoin(finalCoin);
-          if (state.gameMode === "solo_ai_staff" && !fc.wasBumped) {
-            triggerAiStaffInspection(finalCoin);
+        // 先執行全場剛體無重疊迭代，確保停定瞬間與周圍所有代幣保持安全距離
+        resolveNonOverlappingRigidBodies(movedIds);
+        const finalSettled = state.boardCoins.find(c => c.id === settledCoin.id);
+        if (finalSettled) {
+          movedCoinsToSync.set(finalSettled.id, finalSettled);
+          if (state.gameMode === "solo_ai_staff") {
+            triggerAiStaffInspection(finalSettled);
           }
         }
       }
     }
 
-    resolveCoinToCoinCollisions();
+    // 2. 確保檯面上任何代幣在任何情況下都保持剛體防重疊分離
+    if (state.boardCoins.length > 1) {
+      resolveNonOverlappingRigidBodies(movedIds);
+      for (const id of movedIds) {
+        const c = state.boardCoins.find(item => item.id === id);
+        if (c) movedCoinsToSync.set(c.id, c);
+      }
+    }
+
+    for (const movedCoin of movedCoinsToSync.values()) {
+      syncAddOrUpdateBoardCoin(movedCoin);
+    }
   }
+
+  // =========================================================
+  // 觸控與滑鼠互動（採用 V2 經典拋射初速與觸控手感）
+  // =========================================================
+  const dragState = { active: false, mode: null, startX: 0, startY: 0, currX: 0, currY: 0, startTime: 0 };
+
+  function getCanvasPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: clientX - rect.left, y: clientY - rect.top };
+  }
+
+  function findBoardCoinAt(x, y, radiusMultiplier = 1.6) {
+    const { boardX, boardY, boardW, boardH, coinR } = layout;
+    for (let i = state.boardCoins.length - 1; i >= 0; i--) {
+      const bc = state.boardCoins[i];
+      const px = boardX + bc.nx * boardW;
+      const py = boardY + bc.ny * boardH;
+      if (Math.hypot(x - px, y - py) <= coinR * radiusMultiplier) return bc;
+    }
+    return null;
+  }
+
+  function sweepCoinsAlongLine(x1, y1, x2, y2) {
+    if (!canStaffJudge()) return;
+    if (state.alarmState && state.alarmState.active) return;
+
+    const { boardX, boardY, boardW, boardH, coinR } = layout;
+    const hitRadius = coinR * 2.2;
+    let sweptCount = 0;
+
+    for (let i = state.boardCoins.length - 1; i >= 0; i--) {
+      const bc = state.boardCoins[i];
+      const px = boardX + bc.nx * boardW;
+      const py = boardY + bc.ny * boardH;
+
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const lenSq = dx * dx + dy * dy;
+      let t = lenSq > 0 ? ((px - x1) * dx + (py - y1) * dy) / lenSq : 0;
+      t = Math.max(0, Math.min(1, t));
+      const projX = x1 + t * dx;
+      const projY = y1 + t * dy;
+
+      if (Math.hypot(px - projX, py - projY) <= hitRadius) {
+        sweptCount++;
+        state.sweepEffects.push({ x: px, y: py, vx: (x2 - x1) * 0.15, vy: 5, life: 1 });
+        if (state.selectedCoinId === bc.id) {
+          closeMagnifier();
+          syncSetInspectCoin(null);
+        }
+        syncRemoveBoardCoin(bc.id);
+      }
+    }
+
+    if (sweptCount > 0) sfxSweep();
+  }
+
+  function handlePointerDown(e) {
+    if (!state.gameMode) return;
+    if (state.alarmState && state.alarmState.active) return;
+
+    const pos = getCanvasPos(e);
+    const launchY = layout.boardY + layout.boardH + layout.backGutterH;
+    dragState.active = true;
+    dragState.startX = pos.x;
+    dragState.startY = pos.y;
+    dragState.currX = pos.x;
+    dragState.currY = pos.y;
+    dragState.startTime = performance.now();
+
+    if (canThrowCoins() && pos.y >= launchY - 12) {
+      dragState.mode = "throw";
+    } else if (canStaffJudge()) {
+      dragState.mode = "staff_board";
+    } else {
+      dragState.mode = null;
+    }
+  }
+
+  function handlePointerMove(e) {
+    if (!dragState.active) return;
+    if (e.cancelable) e.preventDefault();
+    const pos = getCanvasPos(e);
+    if (dragState.mode === "staff_board") {
+      if (Math.hypot(pos.x - dragState.startX, pos.y - dragState.startY) > 16) {
+        sweepCoinsAlongLine(dragState.currX, dragState.currY, pos.x, pos.y);
+      }
+    }
+    dragState.currX = pos.x;
+    dragState.currY = pos.y;
+  }
+
+  function handlePointerUp() {
+    if (!dragState.active) return;
+    const dx = dragState.currX - dragState.startX;
+    const dy = dragState.currY - dragState.startY;
+    const dist = Math.hypot(dx, dy);
+    const dt = Math.max(16, performance.now() - dragState.startTime);
+
+    if (dragState.mode === "throw" && canThrowCoins()) {
+      if (dy < -18) {
+        if (state.coins <= 0) {
+          showToast(fmtStr(getLangDict(state.lang).noCoinsToastFmt, { coin: getCoinDisplayName() }));
+        } else {
+          state.coins -= 1;
+          state.totalCoinsPlayed += 1;
+          saveUserProfile();
+          sfxThrow();
+
+          // 採用 V2 經典拋幣力道計算公式（完全保留 V2 彈力手感）
+          const rawSpeed = dist / (dt * 0.055);
+          const clampedPower = Math.max(6.2, Math.min(20.5, rawSpeed));
+          const speedFactor = layout.boardH / 470;
+          const finalSpeed = clampedPower * speedFactor;
+
+          const angle = Math.atan2(dy, dx);
+          state.flyingCoins.push({
+            id: "c_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            x: dragState.currX,
+            y: dragState.currY,
+            vx: Math.cos(angle) * finalSpeed * 0.78,
+            vy: Math.sin(angle) * finalSpeed,
+            z: 14,
+            vz: 3.6,
+            angle: 0,
+            spin: (Math.random() - 0.5) * 0.3,
+            ownerId: state.userId,
+            ownerName: state.username
+          });
+        }
+      }
+    } else if (dragState.mode === "staff_board" && canStaffJudge()) {
+      if (dist <= 16) {
+        const tappedCoin = findBoardCoinAt(dragState.currX, dragState.currY, 1.8);
+        if (tappedCoin) {
+          openMagnifierForCoinId(tappedCoin.id);
+          syncSetInspectCoin(tappedCoin.id);
+        }
+      }
+    }
+
+    dragState.active = false;
+    dragState.mode = null;
+  }
+
+  canvas.addEventListener("mousedown", handlePointerDown);
+  window.addEventListener("mousemove", handlePointerMove);
+  window.addEventListener("mouseup", handlePointerUp);
+  canvas.addEventListener("touchstart", handlePointerDown, { passive: false });
+  window.addEventListener("touchmove", handlePointerMove, { passive: false });
+  window.addEventListener("touchend", handlePointerUp);
 
   function gameLoop() {
     updatePhysics();
-    drawScene(ctx);
+    drawScene(ctx, null, false);
     renderMagnifier();
+    if (state.alarmState && state.alarmState.active) renderVerticalAlarmView();
     requestAnimationFrame(gameLoop);
   }
 
-  // 初始化流程
+  // 初始化載入所有永久設定
   const savedLang = safeStorage.get("hk_rainbow_lang") || "zh-HK";
-  state.lang = I18N[savedLang] ? savedLang : "zh-HK";
   buildWorldLanguagePicker();
-  applyLanguage(state.lang);
-
-  await loadCoinStyleConfig();
-  await loadColorTicketsConfig();
-  await loadCircleTypesConfig();
   restoreCachedIdentity();
   loadLocalLeaderboard();
+  loadAlipayConfig();
+  loadCircleTypesConfig();
+  loadColorTicketsConfig();
+  loadCoinStyleConfig();
+  applyLanguage(savedLang);
   renderBingoGrid();
-  await loadSavedRules();
-  await loadPermanentBgm();
-  await loadAlipayConfig();
+  loadSavedRules();
+  loadPermanentBgm();
   computeLayout();
-  requestAnimationFrame(gameLoop);
   connectFirebase();
+  requestAnimationFrame(gameLoop);
 </script>
 </body>
 </html>
