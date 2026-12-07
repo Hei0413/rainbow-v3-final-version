@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>港式經典遊樂場 — 掟彩虹（V3全功能 + V2經典版面 + 前方反彈擋板物理版）</title>
+  <title>港式經典遊樂場 — 掟彩虹（全房100%同步版面 + 剛體碰撞 + 全自訂後台）</title>
   <style>
     * {
       box-sizing: border-box;
@@ -34,6 +34,7 @@
       overflow: hidden;
     }
 
+    /* 頂部控制列 */
     .topbar {
       height: 44px;
       min-height: 44px;
@@ -153,6 +154,7 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
 
+    /* 主遊戲區 */
     .stage-wrap {
       flex: 1;
       width: 100%;
@@ -171,6 +173,7 @@
       touch-action: none;
     }
 
+    /* 左上角可收放 3x3 九宮格磁石集點板 */
     #bingoGridBox {
       position: absolute;
       top: 8px;
@@ -234,6 +237,7 @@
       font-size: 17px;
       position: relative;
       background: #1e293b;
+      transition: transform 0.15s ease;
       overflow: hidden;
     }
 
@@ -290,6 +294,7 @@
       max-width: 175px;
     }
 
+    /* 4.8x 店員直播判症放大鏡 */
     #magnifierBox {
       position: absolute;
       top: 8px;
@@ -392,6 +397,7 @@
     .btn-tier-blue-tickets { background: #2563eb; }
     .btn-tier-purple-tickets { background: #7e22ce; grid-column: span 2; }
 
+    /* 浮動提示訊息 */
     #toastBanner {
       position: absolute;
       top: 52px;
@@ -433,6 +439,7 @@
       text-overflow: ellipsis;
     }
 
+    /* 彈窗遮罩 */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -677,6 +684,7 @@
       text-align: right;
     }
 
+    /* 規則文字框 */
     .rules-content-box {
       background: #0f172a;
       border: 1.5px solid #334155;
@@ -692,6 +700,7 @@
       -webkit-user-select: text;
     }
 
+    /* 三大排行榜分頁與排名卡片 */
     .lb-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -775,21 +784,21 @@
     </div>
     <div class="topbar-right">
       <span class="badge badge-gold" id="hudCoins">⭐ 星星代幣: 30</span>
-      <span class="badge badge-ticket" id="hudTickets">🎟️ 0</span>
-      <span class="badge badge-blueprize" id="hudBlueVouchers">🧸 藍券:0</span>
-      <span class="badge badge-purpleprize" id="hudPurpleVouchers">👑 紫券:0</span>
-      <select id="langSelect" class="lang-select" title="Language / 語言">
+      <span class="badge badge-ticket" id="hudTickets" title="一般綠色彩票">🎟️ 0</span>
+      <span class="badge badge-blueprize" id="hudBlueVouchers" title="藍色 CHOICE 公仔券">🧸 藍券:0</span>
+      <span class="badge badge-purpleprize" id="hudPurpleVouchers" title="紫色 PURPLE 指定公仔券">👑 紫券:0</span>
+      <select id="langSelect" class="lang-select" title="選擇語言 / Language">
         <option value="zh-HK">🌐 繁體中文</option>
         <option value="zh-CN">🌐 简体中文</option>
         <option value="en">🌐 English</option>
       </select>
-      <button class="btn btn-alipay" id="btnOpenSupport">🩵 支持(AlipayHK)</button>
-      <button class="btn btn-indigo" id="btnOpenLeaderboard">🏆 排行榜</button>
-      <button class="btn btn-blue" id="btnOpenRules">📜 規則</button>
-      <button class="btn btn-gray" id="btnToggleBgm">🎵 音樂:關</button>
-      <button class="btn btn-teal" id="btnOpenFeedback">💬 意見</button>
-      <button class="btn btn-alarm" id="btnTriggerAlarm">🚨 報警</button>
-      <button class="btn btn-amber" id="btnAddCoins">+星星代幣</button>
+      <button class="btn btn-alipay" id="btnOpenSupport" title="支持我們（支付寶香港 AlipayHK）">🩵 支持(AlipayHK)</button>
+      <button class="btn btn-indigo" id="btnOpenLeaderboard" title="查看三大永久排行榜">🏆 排行榜</button>
+      <button class="btn btn-blue" id="btnOpenRules" title="查看遊戲規則">📜 規則</button>
+      <button class="btn btn-gray" id="btnToggleBgm" title="背景音樂開關">🎵 音樂:關</button>
+      <button class="btn btn-teal" id="btnOpenFeedback" title="提交意見（僅管理員可見）">💬 意見</button>
+      <button class="btn btn-alarm" id="btnTriggerAlarm" title="對判症有異議？按此報警凍結機台並垂直俯視檢視！">🚨 報警</button>
+      <button class="btn btn-amber" id="btnAddCoins" title="補充代幣">+星星代幣</button>
       <button class="btn btn-pink" id="btnOpenGifts">🎁 禮物</button>
       <button class="btn btn-gray" id="btnOpenAdmin">⚙️ 管理</button>
       <button class="btn btn-red" id="btnExitToHome">🚪 退出</button>
@@ -805,8 +814,8 @@
       <div class="bingo-title">
         <span id="bingoTitleText">🧲 九宮格磁石板</span>
         <div style="display:flex;align-items:center;gap:6px;">
-          <button id="btnResetBingo" style="background:none;border:none;color:#94a3b8;font-size:10px;cursor:pointer;">重置</button>
-          <button id="btnToggleBingo" style="background:#334155;border:1px solid #64748b;border-radius:5px;padding:1px 5px;color:#fde68a;font-size:10px;font-weight:800;cursor:pointer;">收起</button>
+          <button id="btnResetBingo" style="background:none;border:none;color:#94a3b8;font-size:10px;cursor:pointer;" title="清空重來">重置</button>
+          <button id="btnToggleBingo" style="background:#334155;border:1px solid #64748b;border-radius:5px;padding:1px 5px;color:#fde68a;font-size:10px;font-weight:800;cursor:pointer;" title="收起或展開磁石板">收起</button>
         </div>
       </div>
       <div class="bingo-body">
@@ -828,6 +837,7 @@
       <div class="mag-owner" id="magOwnerText">投幣玩家：--</div>
       <div class="mag-detected-badge neutral" id="magDetectedCircleText">偵測結果：未在色帶或圓形內</div>
 
+      <!-- 店員判症操作面板 -->
       <div id="staffJudgeControls">
         <div id="magSelectPrizeLabel" style="font-size:10.5px;color:#fde68a;text-align:center;font-weight:700;">選擇獎項並掃走代幣：</div>
         <button class="btn btn-purple" id="btnAwardCircleMatch" style="width:100%;padding:5px 4px;font-size:11px;">
@@ -855,9 +865,10 @@
   </div>
 </div>
 
+<!-- 隱藏背景音樂播放器 -->
 <audio id="bgmAudioPlayer" loop preload="auto"></audio>
 
-<!-- -1. 🌍 語言選擇彈窗（繁體中文 / 简体中文 / English） -->
+<!-- -1. 🌍 首次進入語言選擇視窗 -->
 <div class="modal-overlay active" id="langPickerModal">
   <div class="modal-card" style="border-color:#38bdf8;">
     <div class="modal-title" style="color:#7dd3fc;">🌍 Select Language / 請選擇語言 / 请选择语言</div>
@@ -887,7 +898,7 @@
 <div class="modal-overlay" id="lobbyModal">
   <div class="modal-card">
     <div class="modal-title" id="lobbyMainTitle">🌈 港式經典遊樂場 — 掟彩虹</div>
-    <div class="modal-sub" id="lobbyMainSub">V2經典彈力與版面 · 前方反彈擋板 · 剛體撞擊彈開物理 · 全房100%同步</div>
+    <div class="modal-sub" id="lobbyMainSub">剛體防重疊物理碰撞 · 全房裝置100%相同版面 · 輕滑即跌坑</div>
 
     <div class="conn-bar">
       <div>
@@ -897,6 +908,7 @@
       <button class="btn btn-gray" id="btnRetryCloud" style="padding:4px 8px;font-size:11px;">🔄 重試連線</button>
     </div>
 
+    <!-- Google 帳號（一次登入永久記憶） -->
     <div class="card-section">
       <h3>
         <span id="lobbyAccountTitle">👤 玩家身份（自動記憶免重複登入）</span>
@@ -928,6 +940,7 @@
       </div>
     </div>
 
+    <!-- 單機模式 -->
     <div class="card-section">
       <h3 id="lobbySoloTitle">🕹️ 單機模式（免連線即時遊玩）</h3>
       <div class="solo-grid">
@@ -957,6 +970,7 @@
       </div>
     </div>
 
+    <!-- 多人連線房間 -->
     <div class="card-section" style="margin-bottom:0;">
       <h3 id="lobbyRoomTitle">🌐 多人連線房間（全房所有裝置彩虹位置 100% 完全一致）</h3>
       <div style="margin-bottom:8px;">
@@ -983,7 +997,7 @@
       <span id="giftPurpleVoucherLabel">紫獎指定公仔券：</span><strong id="giftModalPurpleVouchers" style="color:#c084fc;">0</strong> 👑
     </div>
     <div id="giftBlueNote" style="font-size:11px;color:#fbbf24;text-align:center;margin-bottom:8px;background:rgba(245,158,11,0.12);padding:5px 8px;border-radius:8px;">
-      ※ 藍色 CHOICE 可換「藍獎公仔券」或指定票數；紫色 PURPLE 可換「紫獎指定公仔券」或指定票數（預設 2000 票）。
+      ※ 藍色 CHOICE 可換「藍獎公仔券」或 1500 票；紫色 PURPLE 可換「紫獎指定公仔券」或 2000 票。
     </div>
     <div class="gift-grid" id="giftGrid"></div>
     <div style="margin-top:12px;">
@@ -1001,13 +1015,13 @@
     <div class="modal-sub" id="lbModalSub">所有戰績與兌換紀錄永久保存 · 即時更新排名</div>
 
     <div class="lb-tabs">
-      <button class="lb-tab active" data-lb-tab="coins" id="lbTabCoins">🪙 投代幣榜</button>
+      <button class="lb-tab active" data-lb-tab="coins" id="lbTabCoins">🪙 投星星代幣榜</button>
       <button class="lb-tab" data-lb-tab="prizes" id="lbTabPrizes">🎁 兌換獎品榜</button>
       <button class="lb-tab" data-lb-tab="winrate" id="lbTabWinrate">🎯 中獎機率榜</button>
     </div>
 
     <div id="lbDescBanner" style="font-size:11px;color:#fde68a;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.35);border-radius:8px;padding:6px 9px;margin-bottom:9px;text-align:center;">
-      依玩家累計投出的代幣總數量由高至低排名
+      依玩家累計投出的星星代幣總數量由高至低排名
     </div>
 
     <div id="leaderboardListBox" style="max-height:52vh;overflow-y:auto;"></div>
@@ -1016,7 +1030,7 @@
   </div>
 </div>
 
-<!-- 4. 💬 意見箱彈窗 -->
+<!-- 4. 💬 意見箱彈窗（僅管理員可見內容，玩家必須填寫 Gmail 或 IG 名） -->
 <div class="modal-overlay" id="feedbackModal">
   <div class="modal-card">
     <div class="modal-title" id="fbModalTitle">💬 冒險樂園私人意見箱</div>
@@ -1132,64 +1146,77 @@
         <div id="adminCircleCustomizerList" style="max-height:200px;overflow-y:auto;"></div>
       </div>
 
-      <!-- 💬 私人意見箱 -->
+      <!-- 0. 僅管理員可見的玩家意見箱 -->
       <div class="card-section" style="border-color:#14b8a6;">
         <h3>
           <span id="adminFeedbackHeading">💬 玩家私人意見箱（僅管理員可見）</span>
-          <span id="adminFeedbackCountBadge" style="font-size:11px;color:#5eead4;">0</span>
+          <span id="adminFeedbackCountBadge" style="font-size:11px;color:#5eead4;">0 則</span>
         </h3>
-        <div id="adminFeedbackListBox" style="max-height:170px;overflow-y:auto;"></div>
+        <div id="adminFeedbackListBox" style="max-height:190px;overflow-y:auto;">
+          <div style="font-size:11px;color:#94a3b8;text-align:center;padding:8px;">暫無玩家提交意見</div>
+        </div>
       </div>
 
-      <!-- 🩵 AlipayHK 收款碼 -->
+      <!-- 專屬管理員：支付寶香港（AlipayHK）收款碼與連結設定 -->
       <div class="card-section" style="border-color:#38bdf8;">
         <h3><span id="adminAlipayHeading">🩵 專屬管理員：上載 AlipayHK 收款碼／連結</span></h3>
+        <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">
+          僅管理員可上載或更新支付寶香港收款碼圖片與付款連結，玩家端僅供掃碼支持。
+        </div>
         <div class="input-row">
-          <input type="text" id="alipayUrlInput" class="input-field" placeholder="https://..." />
+          <input type="text" id="alipayUrlInput" class="input-field" placeholder="貼上 AlipayHK 付款連結或 QR 圖片網址 (https://...)" />
         </div>
         <div class="input-row" style="margin-bottom:0;">
           <input type="file" id="alipayQrFileInput" accept="image/*" class="input-field" style="padding:5px;font-size:11px;" />
-          <button class="btn btn-green" id="btnSaveAlipayConfig" style="white-space:nowrap;">💾 儲存</button>
+          <button class="btn btn-green" id="btnSaveAlipayConfig" style="white-space:nowrap;">💾 儲存收款碼</button>
         </div>
       </div>
 
-      <!-- 📜 Word 規則 -->
+      <!-- A. 上載 Word 檔更新遊戲規則 -->
       <div class="card-section">
         <h3 id="adminRulesHeading">📜 上載 Word 檔（.docx）更新遊戲規則</h3>
+        <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">
+          支援直接選擇 Microsoft Word（.docx）檔案，系統會自動讀取內文並於每次進入網站彈出：
+        </div>
         <div class="input-row" style="margin-bottom:6px;">
           <input type="file" id="rulesWordFileInput" accept=".docx,.doc,.txt" class="input-field" style="padding:5px;font-size:11px;" />
         </div>
-        <textarea id="adminRulesTextarea" class="input-field" rows="3" style="font-size:11.5px;margin-bottom:6px;"></textarea>
-        <button class="btn btn-blue" id="btnSaveRulesManual" style="width:100%;padding:6px;">💾 儲存規則</button>
+        <textarea id="adminRulesTextarea" class="input-field" rows="4" style="font-size:11.5px;margin-bottom:6px;" placeholder="亦可在此直接編輯規則文字..."></textarea>
+        <button class="btn btn-blue" id="btnSaveRulesManual" style="width:100%;padding:6px;">💾 儲存並套用最新規則</button>
       </div>
 
-      <!-- 👥 管理玩家 -->
+      <!-- B. 管理玩家票數與已兌換禮物 -->
       <div class="card-section">
         <h3>
-          <span id="adminPlayersHeading">👥 管理玩家彩票與公仔券</span>
+          <span id="adminPlayersHeading">👥 管理玩家彩票、公仔券與禮物背包</span>
           <button class="btn btn-gray" id="btnRefreshPlayersAdmin" style="padding:3px 7px;font-size:10px;">重新整理</button>
         </h3>
-        <div id="adminPlayersList" style="max-height:200px;overflow-y:auto;"></div>
+        <div id="adminPlayersList" style="max-height:220px;overflow-y:auto;">
+          <div style="font-size:11px;color:#94a3b8;">正在讀取玩家名單...</div>
+        </div>
       </div>
 
-      <!-- 🎵 背景音樂 -->
+      <!-- C. 上載／設定背景音樂（永久保存） -->
       <div class="card-section">
         <h3 id="adminBgmHeading">🎵 上載／設定背景音樂（永久保存）</h3>
+        <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">
+          選擇本機音樂檔案（MP3 / WAV / M4A，自動永久保存）或貼上音訊網址：
+        </div>
         <div class="input-row">
           <input type="file" id="bgmFileInput" accept="audio/*" class="input-field" style="padding:5px;font-size:11px;" />
         </div>
         <div class="input-row" style="margin-bottom:0;">
-          <input type="text" id="bgmUrlInput" class="input-field" placeholder="https://...mp3" />
-          <button class="btn btn-blue" id="btnApplyBgmUrl">套用</button>
+          <input type="text" id="bgmUrlInput" class="input-field" placeholder="或輸入音樂網址 (https://...mp3)" />
+          <button class="btn btn-blue" id="btnApplyBgmUrl">套用永久保存</button>
         </div>
       </div>
 
-      <!-- 🎁 禮物管理 -->
+      <!-- D. 上載定時禮物 / 刪除禮物 -->
       <div class="card-section" style="margin-bottom:0;">
         <h3 id="adminGiftHeading">🎁 上載定時禮物 / 刪除櫃檯禮物</h3>
         <div class="input-row">
           <input type="text" id="newGiftEmoji" class="input-field" style="width:65px;text-align:center;" value="🧸" maxlength="4" />
-          <input type="text" id="newGiftName" class="input-field" placeholder="禮物名稱" />
+          <input type="text" id="newGiftName" class="input-field" placeholder="禮物名稱 (例如：特大彩虹公仔)" />
         </div>
         <div class="input-row">
           <select id="newGiftType" class="input-field" style="width:54%;">
@@ -1197,12 +1224,14 @@
             <option value="blue_exclusive" id="giftTypeBlueOpt">藍獎公仔券限定</option>
             <option value="purple_exclusive" id="giftTypePurpleOpt">紫獎指定公仔券限定</option>
           </select>
-          <input type="number" id="newGiftCost" class="input-field" placeholder="數量" min="1" value="500" />
+          <input type="number" id="newGiftCost" class="input-field" placeholder="所需數量" min="1" value="500" />
         </div>
         <div class="input-row">
-          <input type="number" id="newGiftDelaySec" class="input-field" placeholder="秒數 (0=立即)" min="0" value="0" />
-          <button class="btn btn-green" id="btnUploadGift" style="white-space:nowrap;">上載</button>
+          <input type="number" id="newGiftDelaySec" class="input-field" placeholder="幾秒後自動上架 (0=立即)" min="0" value="0" />
+          <button class="btn btn-green" id="btnUploadGift" style="white-space:nowrap;">上載禮物</button>
         </div>
+
+        <div style="font-size:11px;color:#cbd5e1;font-weight:700;margin:8px 0 4px;">現有禮物清單（點擊可刪除）：</div>
         <div id="adminGiftsList" style="max-height:130px;overflow-y:auto;"></div>
       </div>
     </div>
@@ -1220,7 +1249,7 @@
     <div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:12px;">
       <div id="alarmOrthoTitle" style="font-size:12px;font-weight:800;color:#fde047;">📐 90° 正垂直正上方超清無透視放大鏡 (6.5x)</div>
       <canvas id="verticalAlarmCanvas" width="240" height="240" style="width:220px;height:220px;border-radius:50%;border:4px solid #ef4444;background:#fff;"></canvas>
-      <div id="alarmCoinDetail" style="font-size:12px;color:#e2e8f0;text-align:center;">...</div>
+      <div id="alarmCoinDetail" style="font-size:12px;color:#e2e8f0;text-align:center;">爭議代幣資訊載入中...</div>
     </div>
 
     <div class="card-section" id="alarmStaffResolveBox" style="border-color:#ef4444;">
@@ -1254,7 +1283,7 @@
   </div>
 </div>
 
-<!-- 7. 🩵 支持我們 — 支付寶香港 (AlipayHK) 彈窗 -->
+<!-- 7. 🩵 支持我們 — 支付寶香港 (AlipayHK) 彈窗（僅供玩家掃碼/支持，上載權限限管理員） -->
 <div class="modal-overlay" id="supportModal">
   <div class="modal-card" style="border-color:#38bdf8;">
     <div class="modal-title" id="supportTitleText" style="color:#7dd3fc;">🩵 支持我們 — 支付寶香港（AlipayHK）</div>
@@ -1264,8 +1293,8 @@
       <div id="supportBoxHeading" style="font-size:14px;font-weight:900;color:#e0f2fe;margin-bottom:4px;">
         📱 支付寶香港 AlipayHK 贊助通道
       </div>
-      <div id="supportScanHint" style="font-size:11.5px;color:#baefd6;line-height:1.5;">
-        打開手機 <strong>AlipayHK</strong> App，掃描下方收款二維碼即可支持我們。
+      <div id="supportScanHint" style="font-size:11.5px;color:#bae6fd;line-height:1.5;">
+        打開手機 <strong>AlipayHK</strong> App，掃描下方收款二維碼即可支持我們（$）。
       </div>
 
       <img id="alipayQrPreview" class="alipay-qr-preview" alt="AlipayHK QR Code" />
@@ -1410,12 +1439,11 @@
       hudRoleAiStaff: "🧑‍💼 店員(AI拋幣)",
       hudRoleHybrid: "🎮+🧑‍💼 玩家兼店員",
       hudRoleAiJudge: "🎮 玩家(AI判症)",
-      hudRoleOnlineStaff: "🧑‍💼 本房店員",
+      hudRoleOnlineStaff: "🧑‍💼 房主店員",
       hudRoleOnlinePlayer: "🎮 連線玩家",
       defaultCoinName: "星星代幣",
       blueVoucherPrefix: "🧸 藍券",
       purpleVoucherPrefix: "👑 紫券",
-      ticketsUnit: "票",
       btnOpenSupport: "🩵 支持(AlipayHK)",
       btnOpenLeaderboard: "🏆 排行榜",
       btnOpenRules: "📜 規則",
@@ -1428,7 +1456,7 @@
       btnOpenAdmin: "⚙️ 管理",
       btnExitToHome: "🚪 退出",
       lobbyMainTitle: "🌈 港式經典遊樂場 — 掟彩虹",
-      lobbyMainSub: "V2經典彈力與版面 · 前方反彈擋板 · 剛體撞擊彈開物理 · 全房100%同步",
+      lobbyMainSub: "剛體防重疊物理碰撞 · 全房裝置100%相同版面 · 輕滑即跌坑",
       lobbyAccountTitle: "👤 玩家身份（自動記憶免重複登入）",
       btnGoogleLoginText: "使用 Google 帳號登入（一次登入永久保存）",
       btnGoogleLogout: "登出",
@@ -1446,11 +1474,11 @@
       btnJoinRoom: "加入房間",
       roomErrorBox: "找不到房間！請確認房號是否正確或店員是否已開房。",
       rulesModalTitle: "📜 冒險樂園 — 掟彩虹遊戲規則",
-      rulesSub: "請先細閱以下規則（整合 V2 經典手感彈力與版面 + 前方反彈擋板 + 剛體撞擊彈開物理）",
+      rulesSub: "請先細閱以下規則（代幣具備剛體碰撞絕不重疊，最輕力會直接跌入坑槽）",
       btnCloseRules: "✅ 我已閱讀並明白規則（進入遊樂場）",
-      defaultBottomHintFmt: "向上滑動拋出「{coin}」（可利用前方反彈擋板回彈及撞開停定代幣）",
-      noCoinsToastFmt: "不足！請點擊右上角「+{coin}」補充",
-      gutterToastFmt: "🕳️ 跌落坑槽！{coin}已自動回收",
+      defaultBottomHintFmt: "向上滑動拋出「{coin}」（剛體碰撞絕不重疊）；最輕力會直接跌入坑槽",
+      noCoinsToastFmt: "🪙 {coin}不足！請點擊右上角「+{coin}」補充",
+      gutterToastFmt: "🕳️ 力道太輕或偏出！{coin}已直接跌入坑槽",
       bingoTitle: "🧲 九宮格磁石板",
       bingoReset: "重置",
       bingoCollapse: "收起",
@@ -1535,29 +1563,29 @@
       btnResetCircleIcons: "還原預設",
       adminFeedbackHeading: "💬 玩家私人意見箱（僅管理員可見）",
       adminAlipayHeading: "🩵 專屬管理員：上載 AlipayHK 收款碼／連結",
-      btnSaveAlipayConfig: "💾 儲存",
+      btnSaveAlipayConfig: "💾 儲存收款碼",
       adminRulesHeading: "📜 上載 Word 檔（.docx）更新遊戲規則",
-      btnSaveRulesManual: "💾 儲存規則",
-      adminPlayersHeading: "👥 管理玩家彩票與公仔券",
+      btnSaveRulesManual: "💾 儲存並套用最新規則",
+      adminPlayersHeading: "👥 管理玩家彩票、公仔券與禮物背包",
       btnRefreshPlayersAdmin: "重新整理",
       adminBgmHeading: "🎵 上載／設定背景音樂（永久保存）",
-      btnApplyBgmUrl: "套用",
+      btnApplyBgmUrl: "套用永久保存",
       adminGiftHeading: "🎁 上載定時禮物 / 刪除櫃檯禮物",
       giftTypeTicketsOpt: "一般彩票兌換",
       giftTypeBlueOpt: "藍獎公仔券限定",
       giftTypePurpleOpt: "紫獎指定公仔券限定",
-      newGiftNamePlaceholder: "禮物名稱",
-      btnUploadGift: "上載",
-      btnCloseAdmin: "關閉後台",
+      newGiftNamePlaceholder: "禮物名稱 (例如：特大彩虹公仔)",
+      btnUploadGift: "上載禮物",
+      btnCloseAdmin: "關閉",
       supportTitle: "🩵 支持我們 — 支付寶香港（AlipayHK）",
       supportSub: "感謝你的支持！你的打賞將用於維護伺服器、更新機台與開發新玩法",
       supportBoxHeading: "📱 支付寶香港 AlipayHK 贊助通道",
-      supportScanHint: "打開手機 <strong>AlipayHK</strong> App，掃描下方收款二維碼即可支持我們。",
+      supportScanHint: "打開手機 <strong>AlipayHK</strong> App，掃描下方收款二維碼即可支持我們（$）。",
       btnCopyAlipayInfo: "📋 複製贊助說明",
       supportAdminOnlyNote: "🔒 收款碼上載及修改僅限管理員在「⚙️ 管理」後台操作。",
       btnCloseSupport: "返回遊樂場",
       alarmTitle: "🚨 報警爭議處理中 · 全機台暫停",
-      alarmSub: "已提出判症異議！請檢視 90° 正垂直無透視俯視圖（必須玩家同意才可繼續）",
+      alarmSub: "玩家提出判症異議！請雙方檢視正垂直 90° 俯視圖（必須玩家同意才可繼續）",
       alarmOrthoTitle: "📐 90° 正垂直正上方超清無透視放大鏡 (6.5x)",
       alarmStaffHeading: "🧑‍💼 店員／系統覆核判決（更改或維持結果）：",
       alarmResolveCircleMatch: "🧲 改判完全在圓內不觸框（貼對應磁石+100/300票及連線獎）",
@@ -1572,9 +1600,9 @@
       alarmStatusWaiting: "目前覆核結論：等待確認中...",
       alarmAgreeBtn: "✅ 玩家同意目前判決結果並解除警報繼續",
       alarmWaitMsg: "⏳ 正在等待玩家本人點擊「同意並解除警報」才可繼續遊戲...",
-      rulesBody: `1. V2 經典版面、前方反彈擋板與代幣彈性撞開物理規則：
-   • 向上滑動拋出代幣，採用 V2 經典拋射彈力與滑動摩擦手感；機台前方設有緩衝反彈擋板，代幣撞擊前方擋板會真實反彈回場內（並觸發動量撞擊將其他代幣撞開、連鎖推擠甚至推入兩側或後方坑槽）。
-   • 力道過輕或偏出左、右、後方機台邊界時，代幣會跌入落坑回收槽。
+      rulesBody: `1. 剛體防重疊物理碰撞與坑槽規則：
+   • 向上滑動拋出代幣，代幣之間具備真實物理彈性碰撞，絕不會互相重疊，撞擊會將已停定代幣推開甚至推入坑槽。
+   • 若最輕力滑動或力道不足／偏出，代幣會直接跌入坑槽回收。
 
 2. 嚴格不壓線原則（TOUCH THE BLACK LINE LOSES）：
    • 代幣停定後必須完全處於彩帶色塊或圓形圖案內部，凡觸碰或壓過任何黑色邊界線均作無獎論。
@@ -1602,12 +1630,11 @@
       hudRoleAiStaff: "🧑‍💼 店员(AI抛币)",
       hudRoleHybrid: "🎮+🧑‍💼 玩家兼店员",
       hudRoleAiJudge: "🎮 玩家(AI判症)",
-      hudRoleOnlineStaff: "🧑‍💼 本房店员",
+      hudRoleOnlineStaff: "🧑‍💼 房主店员",
       hudRoleOnlinePlayer: "🎮 连线玩家",
       defaultCoinName: "星星代币",
       blueVoucherPrefix: "🧸 蓝券",
       purpleVoucherPrefix: "👑 紫券",
-      ticketsUnit: "票",
       btnOpenSupport: "🩵 支持(AlipayHK)",
       btnOpenLeaderboard: "🏆 排行榜",
       btnOpenRules: "📜 规则",
@@ -1620,7 +1647,7 @@
       btnOpenAdmin: "⚙️ 管理",
       btnExitToHome: "🚪 退出",
       lobbyMainTitle: "🌈 港式经典游乐场 — 掷彩虹",
-      lobbyMainSub: "V2经典弹力与版面 · 前方反弹挡板 · 刚体撞击弹开物理 · 全房100%同步",
+      lobbyMainSub: "刚体防重叠物理碰撞 · 全房设备100%相同版面 · 轻滑即跌坑",
       lobbyAccountTitle: "👤 玩家身份（自动记忆免重复登录）",
       btnGoogleLoginText: "使用 Google 账号登录（一次登录永久保存）",
       btnGoogleLogout: "退出登录",
@@ -1638,11 +1665,11 @@
       btnJoinRoom: "加入房间",
       roomErrorBox: "找不到房间！请确认房号是否正确或店员是否已开房。",
       rulesModalTitle: "📜 冒险乐园 — 掷彩虹游戏规则",
-      rulesSub: "请先细阅规则（整合 V2 经典手感弹力与版面 + 前方反弹挡板 + 刚体撞击弹开物理）",
+      rulesSub: "请先细阅规则（代币具备刚体碰撞绝不重叠，最轻力会直接跌入坑槽）",
       btnCloseRules: "✅ 我已阅读并明白规则（进入游乐场）",
-      defaultBottomHintFmt: "向上滑动抛出「{coin}」（可利用前方反弹挡板回弹及撞开停定代币）",
-      noCoinsToastFmt: "不足！请点击右上角「+{coin}」补充",
-      gutterToastFmt: "🕳️ 跌落坑槽！{coin}已自动回收",
+      defaultBottomHintFmt: "向上滑动抛出「{coin}」（刚体碰撞绝不重叠）；最轻力会直接跌入坑槽",
+      noCoinsToastFmt: "🪙 {coin}不足！请点击右上角「+{coin}」补充",
+      gutterToastFmt: "🕳️ 力度太轻或偏出！{coin}已直接跌入坑槽",
       bingoTitle: "🧲 九宫格磁石板",
       bingoReset: "重置",
       bingoCollapse: "收起",
@@ -1727,29 +1754,29 @@
       btnResetCircleIcons: "还原默认",
       adminFeedbackHeading: "💬 玩家私人意见箱（仅管理员可见）",
       adminAlipayHeading: "🩵 专属管理员：上传 AlipayHK 收款码／链接",
-      btnSaveAlipayConfig: "💾 保存",
+      btnSaveAlipayConfig: "💾 保存收款码",
       adminRulesHeading: "📜 上传 Word 档（.docx）更新游戏规则",
-      btnSaveRulesManual: "💾 保存规则",
-      adminPlayersHeading: "👥 管理玩家彩票与公仔券",
+      btnSaveRulesManual: "💾 保存并套用最新规则",
+      adminPlayersHeading: "👥 管理玩家彩票、公仔券与礼物背包",
       btnRefreshPlayersAdmin: "刷新",
       adminBgmHeading: "🎵 上传／设置背景音乐（永久保存）",
-      btnApplyBgmUrl: "应用",
+      btnApplyBgmUrl: "套用永久保存",
       adminGiftHeading: "🎁 上传定时礼物 / 删除柜台礼物",
       giftTypeTicketsOpt: "一般彩票兑换",
       giftTypeBlueOpt: "蓝奖公仔券限定",
       giftTypePurpleOpt: "紫奖指定公仔券限定",
-      newGiftNamePlaceholder: "礼物名称",
-      btnUploadGift: "上传",
-      btnCloseAdmin: "关闭后台",
+      newGiftNamePlaceholder: "礼物名称 (例如：特大彩虹公仔)",
+      btnUploadGift: "上传礼物",
+      btnCloseAdmin: "关闭",
       supportTitle: "🩵 支持我们 — 支付宝香港（AlipayHK）",
       supportSub: "感谢你的支持！你的打赏将用于维护服务器、更新机台与开发新玩法",
       supportBoxHeading: "📱 支付宝香港 AlipayHK 赞助通道",
-      supportScanHint: "打开手机 <strong>AlipayHK</strong> App，扫描下方收款二维码即可支持我们。",
+      supportScanHint: "打开手机 <strong>AlipayHK</strong> App，扫描下方收款二维码即可支持我们（$）。",
       btnCopyAlipayInfo: "📋 复制赞助说明",
       supportAdminOnlyNote: "🔒 收款码上传及修改仅限管理员在「⚙️ 管理」后台操作。",
       btnCloseSupport: "返回游乐场",
       alarmTitle: "🚨 报警争议处理中 · 全机台暂停",
-      alarmSub: "已提出判症异议！请检视 90° 正垂直无透视俯视图（必须玩家同意才可继续）",
+      alarmSub: "玩家提出判症异议！请双方检视正垂直 90° 俯视图（必须玩家同意才可继续）",
       alarmOrthoTitle: "📐 90° 正垂直正上方超清无透视放大镜 (6.5x)",
       alarmStaffHeading: "🧑‍💼 店员／系统复核判决（更改或维持结果）：",
       alarmResolveCircleMatch: "🧲 改判完全在圆内不触框（贴对应磁石+100/300票及连线奖）",
@@ -1764,9 +1791,9 @@
       alarmStatusWaiting: "目前复核结论：等待确认中...",
       alarmAgreeBtn: "✅ 玩家同意目前判决结果并解除警报继续",
       alarmWaitMsg: "⏳ 正在等待玩家本人点击「同意并解除警报」才可继续游戏...",
-      rulesBody: `1. V2 经典版面、前方反弹挡板与代币弹性撞开物理规则：
-   • 向上滑动抛出代币，采用 V2 经典抛射弹力与滑动摩擦手感；机台前方设有缓冲反弹挡板，代币撞击前方挡板会真实反弹回场内（并触发动量撞击将其他代币撞开、连锁推挤甚至推入两侧或后方坑槽）。
-   • 力度过轻或偏出左、右、后方机台边界时，代币会跌入落坑回收槽。
+      rulesBody: `1. 刚体防重叠物理碰撞与坑槽规则：
+   • 向上滑动抛出代币，代币之间具备真实物理弹性碰撞，绝不会互相重叠，撞击会将已停定代币推开甚至推入坑槽。
+   • 若最轻力滑动或力度不足／偏出，代币会直接跌入坑槽回收。
 
 2. 严格不压线原则（TOUCH THE BLACK LINE LOSES）：
    • 代币停定后必须完全处于彩带色块或圆形图案内部，触碰或压过黑线均作无奖论。
@@ -1797,7 +1824,6 @@
       defaultCoinName: "Star Coins",
       blueVoucherPrefix: "🧸 Blue V.",
       purpleVoucherPrefix: "👑 Purple V.",
-      ticketsUnit: "Tix",
       btnOpenSupport: "🩵 Support(AlipayHK)",
       btnOpenLeaderboard: "🏆 Ranks",
       btnOpenRules: "📜 Rules",
@@ -1810,7 +1836,7 @@
       btnOpenAdmin: "⚙️ Admin",
       btnExitToHome: "🚪 Exit",
       lobbyMainTitle: "🌈 Classic HK Arcade — Rainbow Toss",
-      lobbyMainSub: "V2 Classic Bounce & Board · Front Rebound Bumper · Rigid Coin Physics · 100% Synced",
+      lobbyMainSub: "Non-Overlapping Rigid Physics · 100% Synced Board · Lightest Toss Drops into Gutter",
       lobbyAccountTitle: "👤 Player Profile (Auto-Saved)",
       btnGoogleLoginText: "Sign in with Google (Saved Permanently)",
       btnGoogleLogout: "Sign Out",
@@ -1828,11 +1854,11 @@
       btnJoinRoom: "Join Room",
       roomErrorBox: "Room not found! Check the 4-digit code or whether staff has opened the room.",
       rulesModalTitle: "📜 Arcade — Rainbow Toss Rules",
-      rulesSub: "Integrated V2 classic bounce & board layout with front rebound bumper & rigid coin collision",
+      rulesSub: "Coins feature non-overlapping rigid collision physics; lightest swipe drops straight into the gutter",
       btnCloseRules: "✅ I Understand the Rules (Enter Arcade)",
-      defaultBottomHintFmt: "Swipe up to toss {coin} (Bank off the front rebound bumper or knock settled coins!)",
-      noCoinsToastFmt: "Out of {coin}! Tap '+{coin}' at top right",
-      gutterToastFmt: "🕳️ Dropped into gutter! {coin} recycled",
+      defaultBottomHintFmt: "Swipe up to toss {coin} (rigid collision prevents overlap); lightest swipe drops into gutter",
+      noCoinsToastFmt: "🪙 Out of {coin}! Tap '+{coin}' at top right",
+      gutterToastFmt: "🕳️ Too light or off-target! {coin} dropped into the gutter",
       bingoTitle: "🧲 3x3 Magnet Grid",
       bingoReset: "Reset",
       bingoCollapse: "Hide",
@@ -1917,20 +1943,20 @@
       btnResetCircleIcons: "Reset Default",
       adminFeedbackHeading: "💬 Private Player Feedback (Admin Only)",
       adminAlipayHeading: "🩵 Admin Only: Upload AlipayHK QR / Link",
-      btnSaveAlipayConfig: "💾 Save",
+      btnSaveAlipayConfig: "💾 Save QR",
       adminRulesHeading: "📜 Upload Word (.docx) to Update Rules",
-      btnSaveRulesManual: "💾 Save Rules",
-      adminPlayersHeading: "👥 Manage Player Tickets & Vouchers",
+      btnSaveRulesManual: "💾 Save & Apply Rules",
+      adminPlayersHeading: "👥 Manage Player Tickets, Vouchers & Inventory",
       btnRefreshPlayersAdmin: "Refresh",
       adminBgmHeading: "🎵 Upload / Set Background Music",
-      btnApplyBgmUrl: "Apply",
+      btnApplyBgmUrl: "Apply & Save",
       adminGiftHeading: "🎁 Upload Timed Prizes / Manage Counter",
       giftTypeTicketsOpt: "General Tickets",
       giftTypeBlueOpt: "Blue Plush Voucher Only",
       giftTypePurpleOpt: "Purple Plush Voucher Only",
       newGiftNamePlaceholder: "Prize Name",
-      btnUploadGift: "Upload",
-      btnCloseAdmin: "Close Admin",
+      btnUploadGift: "Upload Prize",
+      btnCloseAdmin: "Close",
       supportTitle: "🩵 Support Us — AlipayHK",
       supportSub: "Thank you for your support! Tips help maintain servers, machines, and new modes",
       supportBoxHeading: "📱 AlipayHK Donation Channel",
@@ -1954,9 +1980,9 @@
       alarmStatusWaiting: "Current Review Status: Awaiting confirmation...",
       alarmAgreeBtn: "✅ Player Agrees with Ruling & Clears Alarm",
       alarmWaitMsg: "⏳ Waiting for the player to tap Agree before resuming...",
-      rulesBody: `1. V2 Classic Bounce & Board + Front Rebound Bumper + Rigid Coin Physics:
-   • Coins use V2 classic throw bounce and sliding friction. A cushioned front rebound bumper at the far end of the board bounces coins back into play while rigid-body collision knocks settled coins away or into side/rear gutters.
-   • Weak or off-target tosses dropping off the left, right, or rear edges enter the gutter.
+      rulesBody: `1. Rigid Non-Overlapping Physics & Gutter Rule:
+   • Coins feature elastic rigid-body collision and never overlap; colliding coins push settled coins across the board or into the gutter.
+   • Lightest swipes or weak/off-line tosses drop directly into the gutter.
 
 2. No Black Line Touch Rule (TOUCH THE BLACK LINE LOSES):
    • A coin must stay strictly inside a color band or circle without touching black borders to win.
@@ -2001,7 +2027,7 @@
   }
 
   // =========================================================
-  // 🪙 自訂代幣名稱與樣貌設定
+  // 🪙 自訂代幣名稱與樣貌設定（永久儲存 + 雲端同步）
   // =========================================================
   const DEFAULT_COIN_STYLE = {
     customName: "",
@@ -2104,7 +2130,7 @@
         emoji: document.getElementById("cfgCoinEmojiInput").value,
         imageUrl: reader.result
       });
-      showToast("🖼️ 代幣圖片已更新");
+      showToast("🖼️ 自訂代幣圖片已永久保存並套用！");
     };
     reader.readAsDataURL(file);
   });
@@ -2124,13 +2150,425 @@
       emoji: document.getElementById("cfgCoinEmojiInput").value,
       imageUrl: state.coinStyle.imageUrl || ""
     });
-    showToast(`✅ ${getCoinBadgeEmoji()} ${getCoinDisplayName()}`);
+    showToast(`✅ 代幣已更新為「${getCoinBadgeEmoji()} ${getCoinDisplayName()}」`);
   });
 
   document.getElementById("btnResetCoinStyle").addEventListener("click", async () => {
     await saveCoinStyleConfig(DEFAULT_COIN_STYLE);
     showToast("🔄 已還原預設星星代幣");
   });
+
+  // =========================================================
+  // 🌈 管理員可隨時修改：中各顏色有多少票
+  // =========================================================
+  const DEFAULT_COLOR_TICKETS = {
+    purple: 2000,
+    blue: 1500,
+    green: 500,
+    yellow: 100,
+    red: 20
+  };
+
+  function syncColorTicketButtonsUI() {
+    const dict = getLangDict(state.lang);
+    const ct = state.colorTickets;
+
+    document.getElementById("btnPresetPurple").textContent = fmtStr(dict.presetPurpleFmt, { n: ct.purple });
+    document.getElementById("btnPresetBlue").textContent = fmtStr(dict.presetBlueFmt, { n: ct.blue });
+    document.getElementById("btnPresetGreen").textContent = fmtStr(dict.presetGreenFmt, { n: ct.green });
+    document.getElementById("btnPresetYellow").textContent = fmtStr(dict.presetYellowFmt, { n: ct.yellow });
+    document.getElementById("btnPresetRed").textContent = fmtStr(dict.presetRedFmt, { n: ct.red });
+
+    document.getElementById("btnAlarmPurple").textContent = fmtStr(dict.alarmPurpleFmt, { n: ct.purple });
+    document.getElementById("btnAlarmBlue").textContent = fmtStr(dict.alarmBlueFmt, { n: ct.blue });
+    document.getElementById("btnAlarmGreen").textContent = fmtStr(dict.alarmGreenFmt, { n: ct.green });
+    document.getElementById("btnAlarmYellow").textContent = fmtStr(dict.alarmYellowFmt, { n: ct.yellow });
+    document.getElementById("btnAlarmRed").textContent = fmtStr(dict.alarmRedFmt, { n: ct.red });
+
+    document.getElementById("giftBlueNote").textContent = fmtStr(dict.giftBlueNote, {
+      blue: ct.blue,
+      purple: ct.purple
+    });
+
+    const pIn = document.getElementById("cfgTicketPurple");
+    if (pIn) {
+      pIn.value = ct.purple;
+      document.getElementById("cfgTicketBlue").value = ct.blue;
+      document.getElementById("cfgTicketGreen").value = ct.green;
+      document.getElementById("cfgTicketYellow").value = ct.yellow;
+      document.getElementById("cfgTicketRed").value = ct.red;
+    }
+  }
+
+  async function saveColorTicketsConfig(newCfg) {
+    state.colorTickets = {
+      purple: Math.max(0, parseInt(newCfg.purple, 10) || 0),
+      blue: Math.max(0, parseInt(newCfg.blue, 10) || 0),
+      green: Math.max(0, parseInt(newCfg.green, 10) || 0),
+      yellow: Math.max(0, parseInt(newCfg.yellow, 10) || 0),
+      red: Math.max(0, parseInt(newCfg.red, 10) || 0)
+    };
+    safeStorage.set("hk_rainbow_color_tickets", JSON.stringify(state.colorTickets));
+    await idbHelper.set("hk_rainbow_color_tickets_full", state.colorTickets);
+    syncColorTicketButtonsUI();
+    if (state.selectedCoinId) {
+      const selCoin = state.boardCoins.find(c => c.id === state.selectedCoinId);
+      if (selCoin) updateMagnifierDetectedCircle(selCoin);
+    }
+    if (isCloudOnline && db) {
+      try {
+        await setDoc(doc(db, "system", "color_tickets"), { ...state.colorTickets, updatedAt: Date.now() }, { merge: true });
+      } catch (e) {}
+    }
+  }
+
+  async function loadColorTicketsConfig() {
+    const saved = await idbHelper.get("hk_rainbow_color_tickets_full");
+    let raw = saved;
+    if (!raw) {
+      try {
+        const s = safeStorage.get("hk_rainbow_color_tickets");
+        if (s) raw = JSON.parse(s);
+      } catch (e) {}
+    }
+    if (raw && typeof raw === "object") {
+      state.colorTickets = {
+        purple: raw.purple ?? DEFAULT_COLOR_TICKETS.purple,
+        blue: raw.blue ?? DEFAULT_COLOR_TICKETS.blue,
+        green: raw.green ?? DEFAULT_COLOR_TICKETS.green,
+        yellow: raw.yellow ?? DEFAULT_COLOR_TICKETS.yellow,
+        red: raw.red ?? DEFAULT_COLOR_TICKETS.red
+      };
+    }
+    syncColorTicketButtonsUI();
+  }
+
+  function subscribeGlobalColorTickets() {
+    if (!isCloudOnline || !db) return;
+    if (unsubColorTickets) unsubColorTickets();
+    unsubColorTickets = onSnapshot(doc(db, "system", "color_tickets"), (snap) => {
+      if (snap.exists()) {
+        const d = snap.data();
+        state.colorTickets = {
+          purple: d.purple ?? DEFAULT_COLOR_TICKETS.purple,
+          blue: d.blue ?? DEFAULT_COLOR_TICKETS.blue,
+          green: d.green ?? DEFAULT_COLOR_TICKETS.green,
+          yellow: d.yellow ?? DEFAULT_COLOR_TICKETS.yellow,
+          red: d.red ?? DEFAULT_COLOR_TICKETS.red
+        };
+        syncColorTicketButtonsUI();
+      }
+    });
+  }
+
+  document.getElementById("btnSaveColorTickets").addEventListener("click", async () => {
+    await saveColorTicketsConfig({
+      purple: document.getElementById("cfgTicketPurple").value,
+      blue: document.getElementById("cfgTicketBlue").value,
+      green: document.getElementById("cfgTicketGreen").value,
+      yellow: document.getElementById("cfgTicketYellow").value,
+      red: document.getElementById("cfgTicketRed").value
+    });
+    showToast(`🌈 已儲存各顏色票數：🟣${state.colorTickets.purple} / 🔵${state.colorTickets.blue} / 🟢${state.colorTickets.green} / 🟡${state.colorTickets.yellow} / 🔴${state.colorTickets.red}`);
+  });
+
+  document.getElementById("btnResetColorTickets").addEventListener("click", async () => {
+    await saveColorTicketsConfig(DEFAULT_COLOR_TICKETS);
+    showToast("🔄 已還原預設票數 (2000 / 1500 / 500 / 100 / 20)");
+  });
+
+  // =========================================================
+  // 🎨 管理員自訂圓形內圖案
+  // =========================================================
+  const DEFAULT_CIRCLE_TYPES = [
+    { id: 0, icon: "🍄", name: "圓圈 1", radiusMult: 1.25, baseTickets: 100, bg: "#fde047", imageUrl: "" },
+    { id: 1, icon: "🐰", name: "圓圈 2", radiusMult: 1.25, baseTickets: 100, bg: "#86efac", imageUrl: "" },
+    { id: 2, icon: "🦊", name: "圓圈 3", radiusMult: 1.25, baseTickets: 100, bg: "#93c5fd", imageUrl: "" },
+    { id: 3, icon: "🦉", name: "圓圈 4", radiusMult: 1.25, baseTickets: 100, bg: "#f9a8d4", imageUrl: "" },
+    { id: 4, icon: "👑", name: "圓圈 5 (1.175R)", radiusMult: 1.175, baseTickets: 300, bg: "#38bdf8", isSpecial1175: true, imageUrl: "" },
+    { id: 5, icon: "⭐", name: "圓圈 6", radiusMult: 1.25, baseTickets: 100, bg: "#fed7aa", imageUrl: "" },
+    { id: 6, icon: "🍎", name: "圓圈 7", radiusMult: 1.25, baseTickets: 100, bg: "#fca5a5", imageUrl: "" },
+    { id: 7, icon: "🍀", name: "圓圈 8", radiusMult: 1.25, baseTickets: 100, bg: "#a7f3d0", imageUrl: "" },
+    { id: 8, icon: "🎈", name: "圓圈 9", radiusMult: 1.25, baseTickets: 100, bg: "#ddd6fe", imageUrl: "" }
+  ];
+
+  let CIRCLE_TYPES = DEFAULT_CIRCLE_TYPES.map(x => ({ ...x }));
+  const customCircleImages = {};
+
+  function syncCircleTypeVisuals() {
+    CIRCLE_TYPES.forEach(ct => {
+      if (ct.imageUrl) {
+        if (!customCircleImages[ct.id] || customCircleImages[ct.id].src !== ct.imageUrl) {
+          const img = new Image();
+          img.src = ct.imageUrl;
+          customCircleImages[ct.id] = img;
+        }
+      } else {
+        delete customCircleImages[ct.id];
+      }
+    });
+
+    if (state.canonicalBoard && Array.isArray(state.canonicalBoard.circles)) {
+      state.canonicalBoard.circles.forEach(c => {
+        const ct = CIRCLE_TYPES[c.typeId];
+        if (ct) {
+          c.icon = ct.icon;
+          c.imageUrl = ct.imageUrl || "";
+        }
+      });
+    }
+    computeLayout();
+    renderBingoGrid();
+  }
+
+  async function saveCircleTypesConfig() {
+    safeStorage.set("hk_rainbow_circle_types", JSON.stringify(CIRCLE_TYPES));
+    await idbHelper.set("hk_rainbow_circle_types_full", CIRCLE_TYPES);
+    syncCircleTypeVisuals();
+    if (isCloudOnline && db) {
+      try {
+        await setDoc(doc(db, "system", "circle_types"), { list: CIRCLE_TYPES, updatedAt: Date.now() }, { merge: true });
+      } catch (e) {}
+    }
+  }
+
+  async function loadCircleTypesConfig() {
+    const saved = await idbHelper.get("hk_rainbow_circle_types_full");
+    let rawList = saved;
+    if (!rawList) {
+      try {
+        const s = safeStorage.get("hk_rainbow_circle_types");
+        if (s) rawList = JSON.parse(s);
+      } catch (e) {}
+    }
+    if (Array.isArray(rawList) && rawList.length === 9) {
+      CIRCLE_TYPES = DEFAULT_CIRCLE_TYPES.map((def, idx) => ({
+        ...def,
+        icon: rawList[idx]?.icon || def.icon,
+        imageUrl: rawList[idx]?.imageUrl || ""
+      }));
+    }
+    syncCircleTypeVisuals();
+  }
+
+  function subscribeGlobalCircles() {
+    if (!isCloudOnline || !db) return;
+    if (unsubCircles) unsubCircles();
+    unsubCircles = onSnapshot(doc(db, "system", "circle_types"), (snap) => {
+      if (snap.exists() && Array.isArray(snap.data().list) && snap.data().list.length === 9) {
+        const arr = snap.data().list;
+        CIRCLE_TYPES = DEFAULT_CIRCLE_TYPES.map((def, idx) => ({
+          ...def,
+          icon: arr[idx]?.icon || def.icon,
+          imageUrl: arr[idx]?.imageUrl || ""
+        }));
+        syncCircleTypeVisuals();
+        if (document.getElementById("adminPanelSection").style.display === "block") {
+          renderAdminCircleCustomizer();
+        }
+      }
+    });
+  }
+
+  function renderAdminCircleCustomizer() {
+    const listEl = document.getElementById("adminCircleCustomizerList");
+    if (!listEl) return;
+    listEl.innerHTML = "";
+
+    CIRCLE_TYPES.forEach((ct, idx) => {
+      const row = document.createElement("div");
+      row.className = "circle-custom-row";
+      row.innerHTML = `
+        <div style="display:flex;align-items:center;gap:6px;flex:1;min-width:0;">
+          <span style="font-size:12px;font-weight:800;color:#fde68a;min-width:48px;">#${idx + 1}</span>
+          <input type="text" class="input-field emoji-edit-input" style="width:50px;padding:4px;text-align:center;font-size:15px;" value="${ct.icon}" />
+          <label class="btn btn-blue" style="padding:4px 7px;font-size:10px;cursor:pointer;">
+            🖼️ 上載圖片
+            <input type="file" accept="image/*" class="img-upload-input" style="display:none;" />
+          </label>
+          ${ct.imageUrl ? `<button type="button" class="btn btn-red btn-clear-img" style="padding:4px 6px;font-size:10px;">✕</button>` : ""}
+        </div>
+      `;
+
+      const emojiInput = row.querySelector(".emoji-edit-input");
+      emojiInput.addEventListener("change", async () => {
+        CIRCLE_TYPES[idx].icon = emojiInput.value.trim() || DEFAULT_CIRCLE_TYPES[idx].icon;
+        CIRCLE_TYPES[idx].imageUrl = "";
+        await saveCircleTypesConfig();
+        renderAdminCircleCustomizer();
+        showToast(`✅ 已更新圓圈 #${idx + 1} 圖案為 ${CIRCLE_TYPES[idx].icon}`);
+      });
+
+      const fileInput = row.querySelector(".img-upload-input");
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          CIRCLE_TYPES[idx].imageUrl = reader.result;
+          await saveCircleTypesConfig();
+          renderAdminCircleCustomizer();
+          showToast(`🖼️ 已更新圓圈 #${idx + 1} 自訂圖片`);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      const clearBtn = row.querySelector(".btn-clear-img");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", async () => {
+          CIRCLE_TYPES[idx].imageUrl = "";
+          await saveCircleTypesConfig();
+          renderAdminCircleCustomizer();
+        });
+      }
+
+      listEl.appendChild(row);
+    });
+  }
+
+  document.getElementById("btnResetCircleIcons").addEventListener("click", async () => {
+    CIRCLE_TYPES = DEFAULT_CIRCLE_TYPES.map(x => ({ ...x }));
+    await saveCircleTypesConfig();
+    renderAdminCircleCustomizer();
+    showToast("🔄 已還原所有圓形預設圖案");
+  });
+
+  // =========================================================
+  // 收款碼（僅管理員上載/修改）
+  // =========================================================
+  function generateDefaultAlipayQrSvg() {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="280" viewBox="0 0 240 280">
+      <defs>
+        <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#6366f1"/>
+        </linearGradient>
+      </defs>
+      <rect width="240" height="280" rx="16" fill="url(#bgGrad)"/>
+      <text x="120" y="34" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="22">AlipayHK</text>
+      <rect x="34" y="48" width="172" height="172" rx="14" fill="#ffffff"/>
+      <rect x="46" y="60" width="38" height="38" rx="4" fill="none" stroke="#0f172a" stroke-width="6"/>
+      <rect x="59" y="73" width="12" height="12" fill="#0f172a"/>
+      <rect x="156" y="60" width="38" height="38" rx="4" fill="none" stroke="#0f172a" stroke-width="6"/>
+      <rect x="169" y="73" width="12" height="12" fill="#0f172a"/>
+      <rect x="46" y="170" width="38" height="38" rx="4" fill="none" stroke="#0f172a" stroke-width="6"/>
+      <rect x="59" y="183" width="12" height="12" fill="#0f172a"/>
+      <g fill="#0f172a">
+        <rect x="96" y="62" width="10" height="10"/><rect x="114" y="62" width="10" height="10"/><rect x="134" y="62" width="10" height="10"/>
+        <rect x="96" y="80" width="18" height="10"/><rect x="124" y="80" width="10" height="10"/>
+        <rect x="48" y="110" width="12" height="10"/><rect x="70" y="110" width="10" height="10"/><rect x="92" y="110" width="12" height="10"/><rect x="148" y="110" width="12" height="10"/><rect x="172" y="110" width="16" height="10"/>
+        <rect x="48" y="128" width="18" height="10"/><rect x="76" y="128" width="10" height="10"/><rect x="146" y="128" width="14" height="10"/><rect x="168" y="128" width="18" height="10"/>
+        <rect x="48" y="146" width="10" height="10"/><rect x="68" y="146" width="14" height="10"/><rect x="152" y="146" width="10" height="10"/><rect x="174" y="146" width="14" height="10"/>
+        <rect x="96" y="164" width="12" height="10"/><rect x="118" y="164" width="14" height="10"/><rect x="142" y="164" width="10" height="10"/><rect x="164" y="164" width="18" height="10"/>
+        <rect x="96" y="182" width="18" height="10"/><rect x="126" y="182" width="12" height="10"/><rect x="150" y="182" width="16" height="10"/><rect x="176" y="182" width="12" height="10"/>
+        <rect x="96" y="198" width="10" height="10"/><rect x="116" y="198" width="16" height="10"/><rect x="144" y="198" width="14" height="10"/><rect x="168" y="198" width="18" height="10"/>
+      </g>
+      <circle cx="120" cy="134" r="16" fill="#fde047" stroke="#0284c7" stroke-width="3"/>
+      <text x="120" y="140" text-anchor="middle" fill="#0f172a" font-family="Arial, sans-serif" font-weight="900" font-size="16">$</text>
+      <text x="120" y="242" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="700" font-size="12">開啟 AlipayHK App</text>
+      <text x="120" y="260" text-anchor="middle" fill="#e0f2fe" font-family="sans-serif" font-weight="700" font-size="12">掃描二維碼付款支持</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  const DEFAULT_ALIPAY_QR = generateDefaultAlipayQrSvg();
+
+  const BINGO_LINES = [
+    [0, 1, 2], [3, 4, 5], [6, 7, 8],
+    [0, 3, 6], [1, 4, 7], [2, 5, 8],
+    [0, 4, 8], [2, 4, 6]
+  ];
+
+  const state = {
+    lang: "zh-HK",
+    coinStyle: { ...DEFAULT_COIN_STYLE },
+    colorTickets: { ...DEFAULT_COLOR_TICKETS },
+    alipayUrl: "",
+    alipayQrImage: DEFAULT_ALIPAY_QR,
+    userId: "guest_" + Math.random().toString(36).slice(2, 8),
+    username: "遊客",
+    email: "",
+    photoURL: "",
+    isLoggedIn: false,
+    coins: 30,
+    tickets: 0,
+    bluePlushVouchers: 0,
+    purplePlushVouchers: 0,
+    inventory: [],
+    totalCoinsPlayed: 0,
+    totalWins: 0,
+    totalPrizesCount: 0,
+    totalPrizeValue: 0,
+    leaderboardRecords: {},
+    activeLbTab: "coins",
+    rulesText: "",
+    bgmUrl: "",
+    bgmWantPlay: true,
+    bingoMagnets: Array(9).fill(false),
+    awardedBingoLines: [],
+    roomId: null,
+    boardSeed: 20261206,
+    canonicalBoard: null,
+    gameMode: null,
+    selectedCoinId: null,
+    lastJudgedCoin: null,
+    alarmState: null,
+    boardCoins: [],
+    flyingCoins: [],
+    sweepEffects: [],
+    gifts: [],
+    feedbacks: [],
+    bgmPlaying: false
+  };
+
+  const defaultGifts = [
+    { id: "g_purple_1", emoji: "👑", name: "【PURPLE】紫獎指定限定巨型公仔", type: "purple_exclusive", cost: 1, unlockAt: 0 },
+    { id: "g_blue_1", emoji: "🦄", name: "【CHOICE】藍獎彩虹獨角獸公仔", type: "blue_exclusive", cost: 1, unlockAt: 0 },
+    { id: "g1", emoji: "🍭", name: "經典七彩波板糖", type: "tickets", cost: 20, unlockAt: 0 },
+    { id: "g2", emoji: "🚗", name: "合金回力跑車模型", type: "tickets", cost: 100, unlockAt: 0 },
+    { id: "g3", emoji: "🎧", name: "無線藍牙耳機禮盒", type: "tickets", cost: 500, unlockAt: 0 },
+    { id: "g4", emoji: "🎮", name: "掌上懷舊遊戲機", type: "tickets", cost: 2000, unlockAt: 0 }
+  ];
+
+  const canThrowCoins = () => ["online_player", "solo_hybrid", "solo_ai_staff"].includes(state.gameMode);
+  const canStaffJudge = () => ["online_staff", "solo_staff", "solo_hybrid"].includes(state.gameMode);
+  const isOnlineMode = () => ["online_staff", "online_player"].includes(state.gameMode);
+
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function playTone(freq, type, duration, vol = 0.12) {
+    try {
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+  }
+  const sfxThrow = () => playTone(520, "triangle", 0.12, 0.1);
+  const sfxClink = () => { playTone(1680, "sine", 0.08, 0.14); setTimeout(() => playTone(2240, "sine", 0.07, 0.1), 25); };
+  const sfxGutter = () => playTone(160, "sawtooth", 0.22, 0.12);
+  const sfxSweep = () => playTone(380, "sine", 0.14, 0.12);
+  const sfxTicket = () => { playTone(784, "triangle", 0.12, 0.15); setTimeout(() => playTone(1046, "triangle", 0.2, 0.15), 90); };
+  const sfxMagnet = () => { playTone(980, "sine", 0.1, 0.16); setTimeout(() => playTone(1480, "triangle", 0.18, 0.16), 70); };
+  const sfxAlarm = () => {
+    playTone(880, "square", 0.16, 0.16);
+    setTimeout(() => playTone(660, "square", 0.18, 0.16), 170);
+    setTimeout(() => playTone(880, "square", 0.2, 0.16), 350);
+  };
+
+  function showToast(msg) {
+    const el = document.getElementById("toastBanner");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove("show"), 3000);
+  }
 
   // =========================================================
   // 語言切換與全面套用
@@ -2332,412 +2770,8 @@
   });
 
   // =========================================================
-  // 🌈 管理員可隨時修改：中各顏色有多少票
+  // 🩵 支持我們 — 支付寶香港 (AlipayHK) 系統
   // =========================================================
-  const DEFAULT_COLOR_TICKETS = {
-    purple: 2000,
-    blue: 1500,
-    green: 500,
-    yellow: 100,
-    red: 20
-  };
-
-  function syncColorTicketButtonsUI() {
-    const dict = getLangDict(state.lang);
-    const ct = state.colorTickets;
-
-    document.getElementById("btnPresetPurple").textContent = fmtStr(dict.presetPurpleFmt, { n: ct.purple });
-    document.getElementById("btnPresetBlue").textContent = fmtStr(dict.presetBlueFmt, { n: ct.blue });
-    document.getElementById("btnPresetGreen").textContent = fmtStr(dict.presetGreenFmt, { n: ct.green });
-    document.getElementById("btnPresetYellow").textContent = fmtStr(dict.presetYellowFmt, { n: ct.yellow });
-    document.getElementById("btnPresetRed").textContent = fmtStr(dict.presetRedFmt, { n: ct.red });
-
-    document.getElementById("btnAlarmPurple").textContent = fmtStr(dict.alarmPurpleFmt, { n: ct.purple });
-    document.getElementById("btnAlarmBlue").textContent = fmtStr(dict.alarmBlueFmt, { n: ct.blue });
-    document.getElementById("btnAlarmGreen").textContent = fmtStr(dict.alarmGreenFmt, { n: ct.green });
-    document.getElementById("btnAlarmYellow").textContent = fmtStr(dict.alarmYellowFmt, { n: ct.yellow });
-    document.getElementById("btnAlarmRed").textContent = fmtStr(dict.alarmRedFmt, { n: ct.red });
-
-    document.getElementById("giftBlueNote").textContent = fmtStr(dict.giftBlueNote, {
-      blue: ct.blue,
-      purple: ct.purple
-    });
-
-    const pIn = document.getElementById("cfgTicketPurple");
-    if (pIn) {
-      pIn.value = ct.purple;
-      document.getElementById("cfgTicketBlue").value = ct.blue;
-      document.getElementById("cfgTicketGreen").value = ct.green;
-      document.getElementById("cfgTicketYellow").value = ct.yellow;
-      document.getElementById("cfgTicketRed").value = ct.red;
-    }
-  }
-
-  async function saveColorTicketsConfig(newCfg) {
-    state.colorTickets = {
-      purple: Math.max(0, parseInt(newCfg.purple, 10) || 0),
-      blue: Math.max(0, parseInt(newCfg.blue, 10) || 0),
-      green: Math.max(0, parseInt(newCfg.green, 10) || 0),
-      yellow: Math.max(0, parseInt(newCfg.yellow, 10) || 0),
-      red: Math.max(0, parseInt(newCfg.red, 10) || 0)
-    };
-    safeStorage.set("hk_rainbow_color_tickets", JSON.stringify(state.colorTickets));
-    await idbHelper.set("hk_rainbow_color_tickets_full", state.colorTickets);
-    syncColorTicketButtonsUI();
-    if (state.selectedCoinId) {
-      const selCoin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-      if (selCoin) updateMagnifierDetectedCircle(selCoin);
-    }
-    if (isCloudOnline && db) {
-      try {
-        await setDoc(doc(db, "system", "color_tickets"), { ...state.colorTickets, updatedAt: Date.now() }, { merge: true });
-      } catch (e) {}
-    }
-  }
-
-  async function loadColorTicketsConfig() {
-    const saved = await idbHelper.get("hk_rainbow_color_tickets_full");
-    let raw = saved;
-    if (!raw) {
-      try {
-        const s = safeStorage.get("hk_rainbow_color_tickets");
-        if (s) raw = JSON.parse(s);
-      } catch (e) {}
-    }
-    if (raw && typeof raw === "object") {
-      state.colorTickets = {
-        purple: raw.purple ?? DEFAULT_COLOR_TICKETS.purple,
-        blue: raw.blue ?? DEFAULT_COLOR_TICKETS.blue,
-        green: raw.green ?? DEFAULT_COLOR_TICKETS.green,
-        yellow: raw.yellow ?? DEFAULT_COLOR_TICKETS.yellow,
-        red: raw.red ?? DEFAULT_COLOR_TICKETS.red
-      };
-    }
-    syncColorTicketButtonsUI();
-  }
-
-  function subscribeGlobalColorTickets() {
-    if (!isCloudOnline || !db) return;
-    if (unsubColorTickets) unsubColorTickets();
-    unsubColorTickets = onSnapshot(doc(db, "system", "color_tickets"), (snap) => {
-      if (snap.exists()) {
-        const d = snap.data();
-        state.colorTickets = {
-          purple: d.purple ?? DEFAULT_COLOR_TICKETS.purple,
-          blue: d.blue ?? DEFAULT_COLOR_TICKETS.blue,
-          green: d.green ?? DEFAULT_COLOR_TICKETS.green,
-          yellow: d.yellow ?? DEFAULT_COLOR_TICKETS.yellow,
-          red: d.red ?? DEFAULT_COLOR_TICKETS.red
-        };
-        syncColorTicketButtonsUI();
-      }
-    });
-  }
-
-  document.getElementById("btnSaveColorTickets").addEventListener("click", async () => {
-    await saveColorTicketsConfig({
-      purple: document.getElementById("cfgTicketPurple").value,
-      blue: document.getElementById("cfgTicketBlue").value,
-      green: document.getElementById("cfgTicketGreen").value,
-      yellow: document.getElementById("cfgTicketYellow").value,
-      red: document.getElementById("cfgTicketRed").value
-    });
-    showToast(`🌈 🟣${state.colorTickets.purple} / 🔵${state.colorTickets.blue} / 🟢${state.colorTickets.green} / 🟡${state.colorTickets.yellow} / 🔴${state.colorTickets.red}`);
-  });
-
-  document.getElementById("btnResetColorTickets").addEventListener("click", async () => {
-    await saveColorTicketsConfig(DEFAULT_COLOR_TICKETS);
-    showToast("🔄 2000 / 1500 / 500 / 100 / 20");
-  });
-
-  // =========================================================
-  // 🎨 管理員自訂圓形內圖案
-  // =========================================================
-  const DEFAULT_CIRCLE_TYPES = [
-    { id: 0, icon: "🍄", name: "圓圈 1", radiusMult: 1.25, baseTickets: 100, bg: "#fde047", imageUrl: "" },
-    { id: 1, icon: "🐰", name: "圓圈 2", radiusMult: 1.25, baseTickets: 100, bg: "#86efac", imageUrl: "" },
-    { id: 2, icon: "🦊", name: "圓圈 3", radiusMult: 1.25, baseTickets: 100, bg: "#93c5fd", imageUrl: "" },
-    { id: 3, icon: "🦉", name: "圓圈 4", radiusMult: 1.25, baseTickets: 100, bg: "#f9a8d4", imageUrl: "" },
-    { id: 4, icon: "👑", name: "圓圈 5 (1.175R)", radiusMult: 1.175, baseTickets: 300, bg: "#38bdf8", isSpecial1175: true, imageUrl: "" },
-    { id: 5, icon: "⭐", name: "圓圈 6", radiusMult: 1.25, baseTickets: 100, bg: "#fed7aa", imageUrl: "" },
-    { id: 6, icon: "🍎", name: "圓圈 7", radiusMult: 1.25, baseTickets: 100, bg: "#fca5a5", imageUrl: "" },
-    { id: 7, icon: "🍀", name: "圓圈 8", radiusMult: 1.25, baseTickets: 100, bg: "#a7f3d0", imageUrl: "" },
-    { id: 8, icon: "🎈", name: "圓圈 9", radiusMult: 1.25, baseTickets: 100, bg: "#ddd6fe", imageUrl: "" }
-  ];
-
-  let CIRCLE_TYPES = DEFAULT_CIRCLE_TYPES.map(x => ({ ...x }));
-  const customCircleImages = {};
-
-  function syncCircleTypeVisuals() {
-    CIRCLE_TYPES.forEach(ct => {
-      if (ct.imageUrl) {
-        if (!customCircleImages[ct.id] || customCircleImages[ct.id].src !== ct.imageUrl) {
-          const img = new Image();
-          img.src = ct.imageUrl;
-          customCircleImages[ct.id] = img;
-        }
-      } else {
-        delete customCircleImages[ct.id];
-      }
-    });
-
-    if (state.canonicalBoard && Array.isArray(state.canonicalBoard.circles)) {
-      state.canonicalBoard.circles.forEach(c => {
-        const ct = CIRCLE_TYPES[c.typeId];
-        if (ct) {
-          c.icon = ct.icon;
-          c.imageUrl = ct.imageUrl || "";
-        }
-      });
-    }
-    computeLayout();
-    renderBingoGrid();
-  }
-
-  async function saveCircleTypesConfig() {
-    safeStorage.set("hk_rainbow_circle_types", JSON.stringify(CIRCLE_TYPES));
-    await idbHelper.set("hk_rainbow_circle_types_full", CIRCLE_TYPES);
-    syncCircleTypeVisuals();
-    if (isCloudOnline && db) {
-      try {
-        await setDoc(doc(db, "system", "circle_types"), { list: CIRCLE_TYPES, updatedAt: Date.now() }, { merge: true });
-      } catch (e) {}
-    }
-  }
-
-  async function loadCircleTypesConfig() {
-    const saved = await idbHelper.get("hk_rainbow_circle_types_full");
-    let rawList = saved;
-    if (!rawList) {
-      try {
-        const s = safeStorage.get("hk_rainbow_circle_types");
-        if (s) rawList = JSON.parse(s);
-      } catch (e) {}
-    }
-    if (Array.isArray(rawList) && rawList.length === 9) {
-      CIRCLE_TYPES = DEFAULT_CIRCLE_TYPES.map((def, idx) => ({
-        ...def,
-        icon: rawList[idx]?.icon || def.icon,
-        imageUrl: rawList[idx]?.imageUrl || ""
-      }));
-    }
-    syncCircleTypeVisuals();
-  }
-
-  function subscribeGlobalCircles() {
-    if (!isCloudOnline || !db) return;
-    if (unsubCircles) unsubCircles();
-    unsubCircles = onSnapshot(doc(db, "system", "circle_types"), (snap) => {
-      if (snap.exists() && Array.isArray(snap.data().list) && snap.data().list.length === 9) {
-        const arr = snap.data().list;
-        CIRCLE_TYPES = DEFAULT_CIRCLE_TYPES.map((def, idx) => ({
-          ...def,
-          icon: arr[idx]?.icon || def.icon,
-          imageUrl: arr[idx]?.imageUrl || ""
-        }));
-        syncCircleTypeVisuals();
-        if (document.getElementById("adminPanelSection").style.display === "block") {
-          renderAdminCircleCustomizer();
-        }
-      }
-    });
-  }
-
-  function renderAdminCircleCustomizer() {
-    const listEl = document.getElementById("adminCircleCustomizerList");
-    if (!listEl) return;
-    listEl.innerHTML = "";
-
-    CIRCLE_TYPES.forEach((ct, idx) => {
-      const row = document.createElement("div");
-      row.className = "circle-custom-row";
-      row.innerHTML = `
-        <div style="display:flex;align-items:center;gap:6px;flex:1;min-width:0;">
-          <span style="font-size:12px;font-weight:800;color:#fde68a;min-width:44px;">#${idx + 1}</span>
-          <input type="text" class="input-field emoji-edit-input" style="width:50px;padding:4px;text-align:center;font-size:15px;" value="${ct.icon}" />
-          <label class="btn btn-blue" style="padding:4px 7px;font-size:10px;cursor:pointer;">
-            🖼️
-            <input type="file" accept="image/*" class="img-upload-input" style="display:none;" />
-          </label>
-          ${ct.imageUrl ? `<button type="button" class="btn btn-red btn-clear-img" style="padding:4px 6px;font-size:10px;">✕</button>` : ""}
-        </div>
-      `;
-
-      const emojiInput = row.querySelector(".emoji-edit-input");
-      emojiInput.addEventListener("change", async () => {
-        CIRCLE_TYPES[idx].icon = emojiInput.value.trim() || DEFAULT_CIRCLE_TYPES[idx].icon;
-        CIRCLE_TYPES[idx].imageUrl = "";
-        await saveCircleTypesConfig();
-        renderAdminCircleCustomizer();
-        showToast(`✅ #${idx + 1}: ${CIRCLE_TYPES[idx].icon}`);
-      });
-
-      const fileInput = row.querySelector(".img-upload-input");
-      fileInput.addEventListener("change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = async () => {
-          CIRCLE_TYPES[idx].imageUrl = reader.result;
-          await saveCircleTypesConfig();
-          renderAdminCircleCustomizer();
-          showToast(`🖼️ #${idx + 1}`);
-        };
-        reader.readAsDataURL(file);
-      });
-
-      const clearBtn = row.querySelector(".btn-clear-img");
-      if (clearBtn) {
-        clearBtn.addEventListener("click", async () => {
-          CIRCLE_TYPES[idx].imageUrl = "";
-          await saveCircleTypesConfig();
-          renderAdminCircleCustomizer();
-        });
-      }
-
-      listEl.appendChild(row);
-    });
-  }
-
-  document.getElementById("btnResetCircleIcons").addEventListener("click", async () => {
-    CIRCLE_TYPES = DEFAULT_CIRCLE_TYPES.map(x => ({ ...x }));
-    await saveCircleTypesConfig();
-    renderAdminCircleCustomizer();
-    showToast("🔄 Reset");
-  });
-
-  // =========================================================
-  // 收款碼（僅管理員上載/修改）
-  // =========================================================
-  function generateDefaultAlipayQrSvg() {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="280" viewBox="0 0 240 280">
-      <defs>
-        <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#38bdf8"/>
-          <stop offset="100%" stop-color="#6366f1"/>
-        </linearGradient>
-      </defs>
-      <rect width="240" height="280" rx="16" fill="url(#bgGrad)"/>
-      <text x="120" y="34" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="22">AlipayHK</text>
-      <rect x="34" y="48" width="172" height="172" rx="14" fill="#ffffff"/>
-      <rect x="46" y="60" width="38" height="38" rx="4" fill="none" stroke="#0f172a" stroke-width="6"/>
-      <rect x="59" y="73" width="12" height="12" fill="#0f172a"/>
-      <rect x="156" y="60" width="38" height="38" rx="4" fill="none" stroke="#0f172a" stroke-width="6"/>
-      <rect x="169" y="73" width="12" height="12" fill="#0f172a"/>
-      <rect x="46" y="170" width="38" height="38" rx="4" fill="none" stroke="#0f172a" stroke-width="6"/>
-      <rect x="59" y="183" width="12" height="12" fill="#0f172a"/>
-      <circle cx="120" cy="134" r="16" fill="#fde047" stroke="#0284c7" stroke-width="3"/>
-      <text x="120" y="140" text-anchor="middle" fill="#0f172a" font-family="Arial, sans-serif" font-weight="900" font-size="16">$</text>
-      <text x="120" y="242" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="700" font-size="12">AlipayHK App</text>
-      <text x="120" y="260" text-anchor="middle" fill="#e0f2fe" font-family="sans-serif" font-weight="700" font-size="12">QR Code</text>
-    </svg>`;
-    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-  }
-
-  const DEFAULT_ALIPAY_QR = generateDefaultAlipayQrSvg();
-
-  const BINGO_LINES = [
-    [0, 1, 2], [3, 4, 5], [6, 7, 8],
-    [0, 3, 6], [1, 4, 7], [2, 5, 8],
-    [0, 4, 8], [2, 4, 6]
-  ];
-
-  const state = {
-    lang: "zh-HK",
-    coinStyle: { ...DEFAULT_COIN_STYLE },
-    colorTickets: { ...DEFAULT_COLOR_TICKETS },
-    alipayUrl: "",
-    alipayQrImage: DEFAULT_ALIPAY_QR,
-    userId: "guest_" + Math.random().toString(36).slice(2, 8),
-    username: "遊客",
-    email: "",
-    photoURL: "",
-    isLoggedIn: false,
-    coins: 30,
-    tickets: 0,
-    bluePlushVouchers: 0,
-    purplePlushVouchers: 0,
-    inventory: [],
-    totalCoinsPlayed: 0,
-    totalWins: 0,
-    totalPrizesCount: 0,
-    totalPrizeValue: 0,
-    leaderboardRecords: {},
-    activeLbTab: "coins",
-    rulesText: "",
-    bgmUrl: "",
-    bgmWantPlay: true,
-    bingoMagnets: Array(9).fill(false),
-    awardedBingoLines: [],
-    roomId: null,
-    boardSeed: 20261206,
-    canonicalBoard: null,
-    gameMode: null,
-    selectedCoinId: null,
-    lastJudgedCoin: null,
-    alarmState: null,
-    boardCoins: [],
-    flyingCoins: [],
-    sweepEffects: [],
-    bumperFlash: 0,
-    gifts: [],
-    feedbacks: [],
-    bgmPlaying: false
-  };
-
-  const defaultGifts = [
-    { id: "g_purple_1", emoji: "👑", name: "【PURPLE】紫獎指定限定巨型公仔", type: "purple_exclusive", cost: 1, unlockAt: 0 },
-    { id: "g_blue_1", emoji: "🦄", name: "【CHOICE】藍獎彩虹獨角獸公仔", type: "blue_exclusive", cost: 1, unlockAt: 0 },
-    { id: "g1", emoji: "🍭", name: "經典七彩波板糖", type: "tickets", cost: 20, unlockAt: 0 },
-    { id: "g2", emoji: "🚗", name: "合金回力跑車模型", type: "tickets", cost: 100, unlockAt: 0 },
-    { id: "g3", emoji: "🎧", name: "無線藍牙耳機禮盒", type: "tickets", cost: 500, unlockAt: 0 },
-    { id: "g4", emoji: "🎮", name: "掌上懷舊遊戲機", type: "tickets", cost: 2000, unlockAt: 0 }
-  ];
-
-  const canThrowCoins = () => ["online_player", "solo_hybrid", "solo_ai_staff"].includes(state.gameMode);
-  const canStaffJudge = () => ["online_staff", "solo_staff", "solo_hybrid"].includes(state.gameMode);
-  const isOnlineMode = () => ["online_staff", "online_player"].includes(state.gameMode);
-
-  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  function playTone(freq, type, duration, vol = 0.12) {
-    try {
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
-    } catch (e) {}
-  }
-  const sfxThrow = () => playTone(520, "triangle", 0.12, 0.1);
-  const sfxClink = () => { playTone(1680, "sine", 0.08, 0.14); setTimeout(() => playTone(2240, "sine", 0.07, 0.1), 25); };
-  const sfxBumper = () => {
-    playTone(340, "triangle", 0.09, 0.16);
-    setTimeout(() => playTone(680, "sine", 0.08, 0.13), 22);
-  };
-  const sfxGutter = () => playTone(160, "sawtooth", 0.22, 0.12);
-  const sfxSweep = () => playTone(380, "sine", 0.14, 0.12);
-  const sfxTicket = () => { playTone(784, "triangle", 0.12, 0.15); setTimeout(() => playTone(1046, "triangle", 0.2, 0.15), 90); };
-  const sfxMagnet = () => { playTone(980, "sine", 0.1, 0.16); setTimeout(() => playTone(1480, "triangle", 0.18, 0.16), 70); };
-  const sfxAlarm = () => {
-    playTone(880, "square", 0.16, 0.16);
-    setTimeout(() => playTone(660, "square", 0.18, 0.16), 170);
-    setTimeout(() => playTone(880, "square", 0.2, 0.16), 350);
-  };
-
-  function showToast(msg) {
-    const el = document.getElementById("toastBanner");
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(el._timer);
-    el._timer = setTimeout(() => el.classList.remove("show"), 3000);
-  }
-
   function renderAlipaySupportUI() {
     const linkEl = document.getElementById("alipayLinkDisplay");
     const openBtn = document.getElementById("btnOpenAlipayLink");
@@ -2745,12 +2779,12 @@
     const urlInput = document.getElementById("alipayUrlInput");
 
     if (state.alipayUrl) {
-      linkEl.textContent = `AlipayHK: ${state.alipayUrl}`;
+      linkEl.textContent = `AlipayHK 贊助連結：${state.alipayUrl}`;
       openBtn.href = state.alipayUrl;
       openBtn.style.display = "inline-block";
       if (urlInput && !urlInput.value) urlInput.value = state.alipayUrl;
     } else {
-      linkEl.textContent = "AlipayHK App QR";
+      linkEl.textContent = "AlipayHK 贊助通道：請開啟 AlipayHK App 掃描上方二維碼付款支持";
       openBtn.style.display = "none";
     }
     qrImg.src = state.alipayQrImage || DEFAULT_ALIPAY_QR;
@@ -2792,14 +2826,19 @@
     document.getElementById("supportModal").classList.remove("active");
   });
   document.getElementById("btnCopyAlipayInfo").addEventListener("click", async () => {
-    const textToCopy = state.alipayUrl || "AlipayHK";
+    const textToCopy = state.alipayUrl || "請在遊戲內開啟「🩵 支持(AlipayHK)」掃描管理員收款二維碼付款支持";
     try {
       await navigator.clipboard.writeText(textToCopy);
-      showToast("📋 AlipayHK");
-    } catch (e) {}
+      showToast("📋 已複製支付寶香港 AlipayHK 贊助資訊！");
+    } catch (e) {
+      showToast("ℹ️ 請使用 AlipayHK App 掃描上方二維碼支持");
+    }
   });
   document.getElementById("alipayQrFileInput").addEventListener("change", (e) => {
-    if (document.getElementById("adminPanelSection").style.display !== "block") return;
+    if (document.getElementById("adminPanelSection").style.display !== "block") {
+      showToast("❌ 只有管理員可以上載收款碼！");
+      return;
+    }
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
@@ -2807,12 +2846,15 @@
       state.alipayQrImage = reader.result;
       await idbHelper.set("hk_rainbow_alipay_qr", reader.result);
       renderAlipaySupportUI();
-      showToast("🩵 QR");
+      showToast("🩵 已載入你的 AlipayHK 收款碼，按「儲存收款碼」即可永久保存！");
     };
     reader.readAsDataURL(file);
   });
   document.getElementById("btnSaveAlipayConfig").addEventListener("click", async () => {
-    if (document.getElementById("adminPanelSection").style.display !== "block") return;
+    if (document.getElementById("adminPanelSection").style.display !== "block") {
+      showToast("❌ 只有管理員可以儲存收款碼設定！");
+      return;
+    }
     const url = document.getElementById("alipayUrlInput").value.trim();
     state.alipayUrl = url;
     safeStorage.set("hk_rainbow_alipay_url", url);
@@ -2827,7 +2869,7 @@
       } catch (e) {}
     }
     renderAlipaySupportUI();
-    showToast("🩵 Saved");
+    showToast("🩵 已儲存管理員專屬 AlipayHK 收款碼設定！");
   });
 
   // =========================================================
@@ -2847,7 +2889,8 @@
     if (cached && safeStorage.get("hk_rainbow_rules_custom")) {
       applyRulesText(cached);
     } else {
-      document.getElementById("rulesContentDisplay").textContent = getLangDict(state.lang).rulesBody;
+      state.rulesText = getLangDict(state.lang).rulesBody;
+      document.getElementById("rulesContentDisplay").textContent = state.rulesText;
     }
   }
 
@@ -2922,7 +2965,7 @@
       }
       offset = dataEnd;
     }
-    throw new Error("DOCX parse error");
+    throw new Error("無法解析此 Word 檔案格式，請確認為標準 .docx 檔");
   }
 
   document.getElementById("btnOpenRules").addEventListener("click", () => {
@@ -2930,7 +2973,9 @@
   });
   document.getElementById("btnCloseRules").addEventListener("click", () => {
     document.getElementById("rulesModal").classList.remove("active");
-    document.getElementById("lobbyModal").classList.add("active");
+    if (!state.gameMode) {
+      document.getElementById("lobbyModal").classList.add("active");
+    }
     unlockBgmOnUserInteraction();
   });
 
@@ -2941,21 +2986,29 @@
       const extracted = file.name.toLowerCase().endsWith(".txt")
         ? await file.text()
         : await extractTextFromDocxArrayBuffer(await file.arrayBuffer());
-      if (!extracted) return;
+      if (!extracted) {
+        showToast("⚠️ Word 檔案內沒有讀取到文字內容");
+        return;
+      }
       await saveGlobalRules(extracted);
-      showToast(`📜 ${file.name}`);
-    } catch (err) {}
+      showToast(`📜 已成功從 Word 檔「${file.name}」匯入並永久保存規則！`);
+    } catch (err) {
+      showToast("❌ " + (err.message || "讀取 Word 檔失敗，請改用 .docx 格式"));
+    }
   });
 
   document.getElementById("btnSaveRulesManual").addEventListener("click", async () => {
     const txt = document.getElementById("adminRulesTextarea").value;
-    if (!txt.trim()) return;
+    if (!txt.trim()) {
+      showToast("規則內容不能為空！");
+      return;
+    }
     await saveGlobalRules(txt);
-    showToast("📜 Saved");
+    showToast("📜 遊戲規則已儲存並同步至所有玩家！");
   });
 
   // =========================================================
-  // 背景音樂
+  // 背景音樂（永久保存 + 首次畫面互動自動解鎖播放）
   // =========================================================
   const bgmPlayer = document.getElementById("bgmAudioPlayer");
   const btnToggleBgm = document.getElementById("btnToggleBgm");
@@ -2982,14 +3035,8 @@
     }
   }
 
-  let bgmInteractionUnlocked = false;
-  function handleFirstInteractionUnlock() {
-    if (bgmInteractionUnlocked && audioCtx.state === "running") return;
-    bgmInteractionUnlocked = true;
-    unlockBgmOnUserInteraction();
-  }
-  ["pointerdown", "keydown"].forEach(evtName => {
-    window.addEventListener(evtName, handleFirstInteractionUnlock, { passive: true });
+  ["pointerdown", "touchstart", "click", "keydown"].forEach(evtName => {
+    window.addEventListener(evtName, unlockBgmOnUserInteraction, { passive: true });
   });
 
   async function loadPermanentBgm() {
@@ -3012,16 +3059,23 @@
 
   btnToggleBgm.addEventListener("click", (e) => {
     e.stopPropagation();
-    if (!bgmPlayer.src && !state.bgmUrl) return;
+    if (!bgmPlayer.src && !state.bgmUrl) {
+      showToast("⚠️ 尚未設定背景音樂，請由管理員在後台上載音樂");
+      return;
+    }
     if (bgmPlayer.paused) {
       state.bgmWantPlay = true;
       safeStorage.set("hk_rainbow_bgm_want_play", "1");
-      bgmPlayer.play().then(() => updateBgmButtonUI(true)).catch(() => {});
+      bgmPlayer.play().then(() => {
+        updateBgmButtonUI(true);
+        showToast("🎵 背景音樂已開啟（永久記憶偏好）");
+      }).catch(() => showToast("請再點一下畫面即可開啟音樂"));
     } else {
       state.bgmWantPlay = false;
       safeStorage.set("hk_rainbow_bgm_want_play", "0");
       bgmPlayer.pause();
       updateBgmButtonUI(false);
+      showToast("🔇 背景音樂已暫停");
     }
   });
 
@@ -3107,6 +3161,11 @@
     }
 
     listBox.innerHTML = "";
+    if (records.length === 0) {
+      listBox.innerHTML = `<div style="text-align:center;color:#94a3b8;padding:16px;font-size:12px;">暫無排行榜紀錄</div>`;
+      return;
+    }
+
     records.forEach((rec, idx) => {
       const rank = idx + 1;
       const row = document.createElement("div");
@@ -3121,14 +3180,16 @@
       let mainStatHtml = tab === "coins"
         ? `<span style="color:#facc15;font-size:14px;font-weight:900;">${getCoinBadgeEmoji()} ${coinName}: ${coinsPlayed}</span>`
         : tab === "prizes"
-          ? `<span style="color:#f472b6;font-size:14px;font-weight:900;">🎁 ${prizesCount} (${prizeVal})</span>`
+          ? `<span style="color:#f472b6;font-size:14px;font-weight:900;">🎁 ${prizesCount} 件 (價值 ${prizeVal}分)</span>`
           : `<span style="color:#34d399;font-size:14px;font-weight:900;">🎯 ${ratePct}%</span>`;
 
       row.innerHTML = `
         <div class="lb-rank-badge">${medal}</div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:800;color:#f8fafc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${rec.username || dict.hudGuest}</div>
-          <div style="font-size:10.5px;color:#94a3b8;">${wins}/${coinsPlayed} · 🎁 ${prizesCount}</div>
+          <div style="font-size:13px;font-weight:800;color:#f8fafc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+            ${rec.username || dict.hudGuest} ${rec.uid === state.userId ? '<span style="color:#38bdf8;font-size:10px;">(我)</span>' : ""}
+          </div>
+          <div style="font-size:10.5px;color:#94a3b8;">中獎 ${wins} 次 / 共投 ${coinsPlayed} · 兌換 ${prizesCount} 件</div>
         </div>
         <div style="text-align:right;flex-shrink:0;">${mainStatHtml}</div>
       `;
@@ -3161,6 +3222,7 @@
     CIRCLE_TYPES.forEach((ct, idx) => {
       const cell = document.createElement("div");
       cell.className = "bingo-cell" + (ct.isSpecial1175 ? " special-1175" : "");
+      cell.title = `${ct.name} (${ct.radiusMult}R = ${ct.baseTickets}票)`;
       const visualHtml = ct.imageUrl
         ? `<img src="${ct.imageUrl}" class="cell-custom-img" alt="" />`
         : `<span>${ct.icon}</span>`;
@@ -3185,26 +3247,33 @@
     state.bingoMagnets = Array(9).fill(false);
     state.awardedBingoLines = [];
     renderBingoGrid();
-    showToast("🧲 Reset");
+    showToast("🧲 已重置九宮格磁石板");
   });
 
   function calculateCircleWinResult(circleTypeId) {
     const ct = CIRCLE_TYPES[circleTypeId] || CIRCLE_TYPES[0];
     let totalTickets = ct.baseTickets;
     let lineBonus = 0;
+    let lineDesc = [];
     state.bingoMagnets[ct.id] = true;
 
     BINGO_LINES.forEach((line, lineIdx) => {
       if (state.awardedBingoLines.includes(lineIdx)) return;
       if (line.every(cellIdx => state.bingoMagnets[cellIdx])) {
         state.awardedBingoLines.push(lineIdx);
-        lineBonus += line.includes(4) ? 500 : 200;
+        if (line.includes(4)) {
+          lineBonus += 500;
+          lineDesc.push("含1.175R連線(+500票)");
+        } else {
+          lineBonus += 200;
+          lineDesc.push("純1.25R連線(+200票)");
+        }
       }
     });
 
     totalTickets += lineBonus;
     renderBingoGrid();
-    return { circleType: ct, baseTickets: ct.baseTickets, lineBonus, totalTickets };
+    return { circleType: ct, baseTickets: ct.baseTickets, lineBonus, totalTickets, lineDesc: lineDesc.join("、") };
   }
 
   function evaluateCircleStrict(coinObj) {
@@ -3223,6 +3292,7 @@
     return { status: "outside", circle: null };
   }
 
+  // 全機台精準文字偵測：圓形 + 彩虹五色 + 壓黑線 + 白底空白區
   function evaluateFullBoardDetection(coinObj) {
     if (!coinObj || !layout.canonical) return { category: "white", status: "outside" };
     const { coinNormR, rainbows } = layout.canonical;
@@ -3272,7 +3342,7 @@
   }
 
   // =========================================================
-  // 意見箱系統
+  // 意見箱系統（僅管理員可見 + 強制填寫 Gmail 或 IG 名）
   // =========================================================
   function loadLocalFeedbacks() {
     try {
@@ -3298,9 +3368,9 @@
     const countBadge = document.getElementById("adminFeedbackCountBadge");
     if (!box) return;
     const list = state.feedbacks || [];
-    if (countBadge) countBadge.textContent = `${list.length}`;
+    if (countBadge) countBadge.textContent = `${list.length} 則`;
     if (list.length === 0) {
-      box.innerHTML = `<div style="font-size:11px;color:#94a3b8;text-align:center;padding:8px;">0</div>`;
+      box.innerHTML = `<div style="font-size:11px;color:#94a3b8;text-align:center;padding:8px;">暫無玩家提交意見</div>`;
       return;
     }
     box.innerHTML = "";
@@ -3309,13 +3379,19 @@
       div.className = "feedback-item";
       div.style.flexDirection = "column";
       div.style.alignItems = "stretch";
+      const timeStr = item.createdAt
+        ? new Date(item.createdAt).toLocaleString("zh-HK", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
+        : "";
       div.innerHTML = `
         <div style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#fde68a;font-weight:800;">
-          <span>[${item.category}] ${item.nickname}</span>
-          <button class="btn btn-red btn-del-fb" style="padding:2px 6px;font-size:10px;">✕</button>
+          <span>[${item.category || "意見"}] ${item.nickname || "玩家"}</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="color:#94a3b8;font-weight:400;">${timeStr}</span>
+            <button class="btn btn-red btn-del-fb" style="padding:2px 6px;font-size:10px;">刪除</button>
+          </div>
         </div>
-        <div style="font-size:11px;color:#38bdf8;font-weight:700;margin-top:2px;">${item.contact}</div>
-        <div style="font-size:12px;color:#f1f5f9;margin-top:3px;word-break:break-word;user-select:text;">${item.content}</div>
+        <div style="font-size:11px;color:#38bdf8;font-weight:700;margin-top:2px;">📮 Gmail / IG：${item.contact || "未提供"}</div>
+        <div style="font-size:12px;color:#f1f5f9;margin-top:3px;word-break:break-word;user-select:text;-webkit-user-select:text;">${item.content}</div>
       `;
       div.querySelector(".btn-del-fb").addEventListener("click", async () => {
         state.feedbacks = state.feedbacks.filter(f => f.id !== item.id);
@@ -3324,6 +3400,7 @@
           try { await deleteDoc(doc(db, "feedbacks", item.id)); } catch (e) {}
         }
         renderAdminFeedbackList();
+        showToast("🗑️ 已刪除該則意見");
       });
       box.appendChild(div);
     });
@@ -3348,15 +3425,20 @@
     const contact = document.getElementById("feedbackContact").value.trim();
     const content = document.getElementById("feedbackContent").value.trim();
 
+    if (!contact) {
+      errBox.textContent = "❌ 請務必填寫你的 Gmail 電郵或 Instagram（IG）帳號名！";
+      errBox.classList.add("show");
+      return;
+    }
     const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
     const isIgHandle = /^@?[a-zA-Z0-9._]{2,30}$/.test(contact);
-    if (!contact || (!isEmail && !isIgHandle)) {
-      errBox.textContent = "Gmail / @IG";
+    if (!isEmail && !isIgHandle) {
+      errBox.textContent = "❌ 請輸入正確的 Gmail（如 xxx@gmail.com）或 IG 帳號名（如 @your_ig）！";
       errBox.classList.add("show");
       return;
     }
     if (!content) {
-      errBox.textContent = "Empty";
+      errBox.textContent = "❌ 請輸入意見內容再送出！";
       errBox.classList.add("show");
       return;
     }
@@ -3377,7 +3459,7 @@
     document.getElementById("feedbackContent").value = "";
     document.getElementById("feedbackModal").classList.remove("active");
     sfxTicket();
-    showToast("🔒 Sent");
+    showToast("🔒 意見已私密送出！僅管理員可以在後台查閱");
   });
 
   // =========================================================
@@ -3403,7 +3485,7 @@
         if (u && u.uid) {
           state.isLoggedIn = true;
           state.userId = u.uid;
-          state.username = u.username || "Google";
+          state.username = u.username || "Google玩家";
           state.email = u.email || "";
           state.photoURL = u.photoURL || "";
           const localRaw = safeStorage.get("hk_rainbow_guser_" + u.uid);
@@ -3426,7 +3508,7 @@
     const dot = document.getElementById("connDot");
     const txt = document.getElementById("connStatusText");
     dot.className = "conn-dot";
-    txt.textContent = "Firebase...";
+    txt.textContent = "正在連接 Firebase 雲端...";
 
     try {
       if (!firebaseApp) {
@@ -3440,7 +3522,7 @@
           if (user) {
             state.isLoggedIn = true;
             state.userId = user.uid;
-            state.username = user.displayName || user.email?.split("@")[0] || "Google";
+            state.username = user.displayName || user.email?.split("@")[0] || "Google玩家";
             state.email = user.email || "";
             state.photoURL = user.photoURL || "";
             safeStorage.set("hk_rainbow_auth_cache", JSON.stringify({
@@ -3459,7 +3541,7 @@
       await setDoc(doc(db, "system", "ping"), { updatedAt: Date.now() }, { merge: true });
       isCloudOnline = true;
       dot.className = "conn-dot online";
-      txt.textContent = "Firebase Online";
+      txt.textContent = "已連接 Firebase 雲端 (跨裝置即時同步)";
       if (state.isLoggedIn) await loadGoogleUserProfile(state.userId);
       await syncMyLeaderboardStats();
       subscribeGifts();
@@ -3474,7 +3556,8 @@
     } catch (err) {
       isCloudOnline = false;
       dot.className = "conn-dot fallback";
-      txt.textContent = "Local / Solo";
+      const code = err?.code || err?.message || "連線受限";
+      txt.textContent = `雲端未就緒 (${code}) · 單機與本機永久保存可用`;
       loadLocalGifts();
       loadLocalFeedbacks();
       loadLocalLeaderboard();
@@ -3541,6 +3624,7 @@
   function renderAccountUI() {
     const loginForm = document.getElementById("loginFormArea");
     const loggedInArea = document.getElementById("loggedInArea");
+    const badge = document.getElementById("accountBadge");
     const hudAvatar = document.getElementById("hudAvatar");
     const lobbyAvatar = document.getElementById("lobbyAvatar");
 
@@ -3548,7 +3632,8 @@
       loginForm.style.display = "none";
       loggedInArea.style.display = "flex";
       document.getElementById("loggedUserText").textContent = state.username;
-      document.getElementById("loggedEmailText").textContent = state.email || "";
+      document.getElementById("loggedEmailText").textContent = state.email || "已自動保持登入並保存代幣、彩票與排行榜";
+      badge.textContent = "已自動登入";
       if (state.photoURL) {
         hudAvatar.src = state.photoURL;
         hudAvatar.style.display = "inline-block";
@@ -3561,6 +3646,7 @@
     } else {
       loginForm.style.display = "block";
       loggedInArea.style.display = "none";
+      badge.textContent = "目前：遊客試玩";
       hudAvatar.style.display = "none";
     }
   }
@@ -3568,17 +3654,29 @@
   document.getElementById("btnGoogleLogin").addEventListener("click", async () => {
     const errBox = document.getElementById("googleAuthErrorBox");
     errBox.classList.remove("show");
-    if (!auth) return;
+    if (!auth) {
+      errBox.textContent = "Firebase 尚未初始化，請先按右上角「重試連線」";
+      errBox.classList.add("show");
+      return;
+    }
     const provider = new GoogleAuthProvider();
     try {
       await signInWithPopup(auth, provider);
+      showToast("✅ Google 登入成功！下次無需重複登入");
     } catch (err) {
-      if (err?.code === "auth/popup-blocked") {
+      const code = err?.code || "";
+      if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
         await signInWithRedirect(auth, provider).catch(() => {});
-      } else if (err?.code) {
-        errBox.textContent = err.code;
-        errBox.classList.add("show");
+        return;
       }
+      if (code === "auth/unauthorized-domain") {
+        errBox.textContent = "❌ 網域未授權：請在 Firebase Console → Authentication → Settings → Authorized domains 加入「sites.google.com」與「googleusercontent.com」";
+      } else if (code === "auth/operation-not-allowed") {
+        errBox.textContent = "❌ 未啟用 Google 登入：請在 Firebase Console → Authentication → Sign-in method 啟用「Google」";
+      } else if (code !== "auth/popup-closed-by-user") {
+        errBox.textContent = `❌ Google 登入失敗 (${code || err.message})`;
+      }
+      if (errBox.textContent) errBox.classList.add("show");
     }
   });
 
@@ -3592,6 +3690,7 @@
     if (auth) { try { await signOut(auth); } catch (e) {} }
     renderAccountUI();
     updateHUD();
+    showToast("已登出 Google 帳號");
   });
 
   // =========================================================
@@ -3611,11 +3710,14 @@
   }
 
   async function triggerAlarmDispute() {
-    if (!state.gameMode) return;
+    if (!state.gameMode) {
+      showToast("請先進入遊戲房間或單機模式！");
+      return;
+    }
     if (state.alarmState && state.alarmState.active) return;
     const targetCoin = getTargetCoinForAlarm();
     if (!targetCoin) {
-      showToast(`⚠️ ${getCoinDisplayName()}`);
+      showToast(`⚠️ 目前檯面上沒有可供檢視的爭議${getCoinDisplayName()}！`);
       return;
     }
 
@@ -3654,9 +3756,11 @@
     const dict = getLangDict(state.lang);
     document.getElementById("btnTriggerAlarm").classList.add("pulse");
     document.getElementById("alarmModal").classList.add("active");
+    document.getElementById("alarmSubText").textContent =
+      `「${alarm.byUserName}」已按下報警！機台已全面暫停，必須玩家同意判決才可繼續`;
     document.getElementById("alarmCoinDetail").textContent =
-      `${dict.magOwnerPrefix}${alarm.coin.ownerName || "Player"} (${(alarm.coin.nx * 100).toFixed(1)}%, ${(alarm.coin.ny * 100).toFixed(1)}%)`;
-    document.getElementById("alarmResolutionStatus").textContent = alarm.resolutionText || dict.alarmStatusWaiting;
+      `${dict.magOwnerPrefix}${alarm.coin.ownerName || "玩家"} ｜ 標準座標 (${(alarm.coin.nx * 100).toFixed(1)}%, ${(alarm.coin.ny * 100).toFixed(1)}%)`;
+    document.getElementById("alarmResolutionStatus").textContent = `目前覆核結論：${alarm.resolutionText || dict.alarmStatusWaiting}`;
 
     document.getElementById("alarmStaffResolveBox").style.display =
       (canStaffJudge() || state.gameMode === "solo_ai_staff") ? "block" : "none";
@@ -3694,7 +3798,7 @@
     state.alarmState.resolvedTickets = tickets;
     state.alarmState.circleTypeId = circleTypeId;
     state.alarmState.resolutionText = text;
-    document.getElementById("alarmResolutionStatus").textContent = text;
+    document.getElementById("alarmResolutionStatus").textContent = `目前覆核結論：${text}`;
 
     if (isOnlineMode() && state.roomId) {
       if (isCloudOnline && db) {
@@ -3703,41 +3807,48 @@
       const local = getLocalRooms();
       if (local[state.roomId]) { local[state.roomId].alarmState = state.alarmState; saveLocalRooms(local); }
     }
+    showToast("⚖️ 已更新覆核結果，等待玩家確認同意");
   }
 
   document.getElementById("alarmResolveCircleMatch").addEventListener("click", () => {
     if (!state.alarmState?.coin) return;
     const evalRes = evaluateCircleStrict(state.alarmState.coin);
     if (evalRes.status !== "inside" || !evalRes.circle) {
-      showToast("⚠️");
+      const cName = evalRes.circle ? `「${evalRes.circle.icon}${evalRes.circle.name}」` : "";
+      showToast(`⚠️ 硬幣觸碰${cName}圓形外框或未在圓內，不計算為中！`);
       return;
     }
     const cType = CIRCLE_TYPES[evalRes.circle.typeId];
-    setAlarmResolution("circle_match", cType.baseTickets, `🧲 ${cType.icon} (${cType.baseTickets})`, cType.id);
+    setAlarmResolution(
+      "circle_match",
+      cType.baseTickets,
+      `🧲 改判完全在「${cType.icon}${cType.name}」圓內不觸框（只貼${cType.icon}磁石 + ${cType.baseTickets}票及連線獎）`,
+      cType.id
+    );
   });
   document.getElementById("alarmResolveBluePlush").addEventListener("click", () => {
-    setAlarmResolution("blue_plush", 0, "🧸 CHOICE +1");
+    setAlarmResolution("blue_plush", 0, "🧸 改判藍色 CHOICE：派發藍獎公仔券");
   });
   document.getElementById("alarmResolvePurplePlush").addEventListener("click", () => {
-    setAlarmResolution("purple_plush", 0, "👑 PURPLE +1");
+    setAlarmResolution("purple_plush", 0, "👑 改判紫色 PURPLE：派發紫獎指定公仔券");
   });
   document.getElementById("btnAlarmPurple").addEventListener("click", () => {
-    setAlarmResolution("tickets", state.colorTickets.purple, `🟣 ${state.colorTickets.purple}`);
+    setAlarmResolution("tickets", state.colorTickets.purple, `🟣 改判紫色 PURPLE（派發 ${state.colorTickets.purple} 張彩票）`);
   });
   document.getElementById("btnAlarmBlue").addEventListener("click", () => {
-    setAlarmResolution("tickets", state.colorTickets.blue, `🔵 ${state.colorTickets.blue}`);
+    setAlarmResolution("tickets", state.colorTickets.blue, `🔵 改判藍色 CHOICE（派發 ${state.colorTickets.blue} 張彩票）`);
   });
   document.getElementById("btnAlarmGreen").addEventListener("click", () => {
-    setAlarmResolution("tickets", state.colorTickets.green, `🟢 ${state.colorTickets.green}`);
+    setAlarmResolution("tickets", state.colorTickets.green, `🟢 改判綠色 LARGE（派發 ${state.colorTickets.green} 張彩票）`);
   });
   document.getElementById("btnAlarmYellow").addEventListener("click", () => {
-    setAlarmResolution("tickets", state.colorTickets.yellow, `🟡 ${state.colorTickets.yellow}`);
+    setAlarmResolution("tickets", state.colorTickets.yellow, `🟡 改判黃色 MEDIUM（派發 ${state.colorTickets.yellow} 張彩票）`);
   });
   document.getElementById("btnAlarmRed").addEventListener("click", () => {
-    setAlarmResolution("tickets", state.colorTickets.red, `🔴 ${state.colorTickets.red}`);
+    setAlarmResolution("tickets", state.colorTickets.red, `🔴 改判紅色 SMALL（派發 ${state.colorTickets.red} 張彩票）`);
   });
   document.getElementById("alarmKeepNoPrize").addEventListener("click", () => {
-    setAlarmResolution("no_prize", 0, document.getElementById("alarmKeepNoPrize").textContent);
+    setAlarmResolution("no_prize", 0, "❌ 維持原判（確認觸框/壓線無獎）");
   });
 
   document.getElementById("btnPlayerAgreeContinue").addEventListener("click", async () => {
@@ -3772,10 +3883,11 @@
       const local = getLocalRooms();
       if (local[state.roomId]) { local[state.roomId].alarmState = null; local[state.roomId].inspectCoinId = null; saveLocalRooms(local); }
     }
+    showToast("✅ 玩家已同意判決，警報解除！機台恢復運作");
   });
 
   // =========================================================
-  // 單機模式三大玩法（結合 V2 經典拋幣力道參數）
+  // 單機模式三大玩法
   // =========================================================
   function startSoloMode(mode) {
     cleanupCurrentSession(false);
@@ -3787,13 +3899,20 @@
     state.flyingCoins = [];
     state.selectedCoinId = null;
     state.lastJudgedCoin = null;
-    state.bumperFlash = 0;
     computeLayout();
     closeMagnifier();
     document.getElementById("lobbyModal").classList.remove("active");
     updateHUD();
-    document.getElementById("bottomHint").textContent = fmtStr(getLangDict(state.lang).defaultBottomHintFmt, { coin: getCoinDisplayName() });
-    if (mode === "solo_staff") startAiThrowLoop();
+    const coinName = getCoinDisplayName();
+    document.getElementById("bottomHint").textContent = fmtStr(getLangDict(state.lang).defaultBottomHintFmt, { coin: coinName });
+    if (mode === "solo_staff") {
+      showToast(`🧑‍💼 已進入單機店員模式，AI 玩家開始拋出${coinName}！`);
+      startAiThrowLoop();
+    } else if (mode === "solo_hybrid") {
+      showToast(`🎮 已進入單機模式（可同時拋出${coinName} + 擔任店員判症掃幣）`);
+    } else if (mode === "solo_ai_staff") {
+      showToast("🤖 已進入單機模式（剛體防重疊碰撞 + AI 店員自動掃幣）");
+    }
   }
 
   document.getElementById("btnSoloStaff").addEventListener("click", () => startSoloMode("solo_staff"));
@@ -3812,22 +3931,19 @@
         const { boardX, boardW, boardY, boardH, backGutterH, launchH } = layout;
         const launchY = boardY + boardH + backGutterH;
         const speedFactor = boardH / 470;
-        // 涵蓋前排紅框、中後排彩虹與撞擊前方反彈擋板回彈的全範圍力道
-        const vy = -(7.6 + Math.random() * 10.2) * speedFactor;
-        const vx = (Math.random() - 0.5) * 3.6 * speedFactor;
         sfxThrow();
         state.flyingCoins.push({
           id: "ai_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-          x: boardX + boardW * (0.12 + Math.random() * 0.76),
+          x: boardX + boardW * (0.15 + Math.random() * 0.7),
           y: launchY + launchH * 0.55,
-          vx,
-          vy,
+          vx: (Math.random() - 0.5) * 4.2 * speedFactor,
+          vy: -(9.5 + Math.random() * 11.5) * speedFactor,
           z: 14,
-          vz: 3.4,
+          vz: 3.6,
           angle: Math.random() * Math.PI * 2,
           spin: (Math.random() - 0.5) * 0.3,
           ownerId: "ai_player",
-          ownerName: "AI"
+          ownerName: "AI玩家"
         });
       }
       soloAiThrowTimer = setTimeout(spawnAiCoin, 2200 + Math.random() * 1400);
@@ -3842,16 +3958,16 @@
   function evaluateCoinForAiStaff(settledCoin) {
     const det = evaluateFullBoardDetection(settledCoin);
     if (det.category === "circle" && det.status === "win") {
-      return { type: "circle", circleTypeId: det.circle.typeId };
+      return { type: "circle", circleTypeId: det.circle.typeId, zone: `${det.circle.icon}${det.circle.name}圓形` };
     }
     if (det.category === "rainbow" && det.status === "win") {
-      if (det.band === "purple") return { type: "purple_plush", tickets: state.colorTickets.purple };
-      if (det.band === "blue") return { type: "blue_plush", tickets: state.colorTickets.blue };
-      if (det.band === "green") return { type: "tickets", tickets: state.colorTickets.green };
-      if (det.band === "yellow") return { type: "tickets", tickets: state.colorTickets.yellow };
-      if (det.band === "red") return { type: "tickets", tickets: state.colorTickets.red };
+      if (det.band === "purple") return { type: "purple_plush", tickets: state.colorTickets.purple, zone: "紫色 PURPLE 大獎" };
+      if (det.band === "blue") return { type: "blue_plush", tickets: state.colorTickets.blue, zone: "藍色 CHOICE 大獎" };
+      if (det.band === "green") return { type: "tickets", tickets: state.colorTickets.green, zone: `綠色 LARGE ${state.colorTickets.green}票區` };
+      if (det.band === "yellow") return { type: "tickets", tickets: state.colorTickets.yellow, zone: `黃色 MEDIUM ${state.colorTickets.yellow}票區` };
+      if (det.band === "red") return { type: "tickets", tickets: state.colorTickets.red, zone: `紅色 SMALL ${state.colorTickets.red}票區` };
     }
-    return { type: "lose", tickets: 0 };
+    return { type: "lose", tickets: 0, zone: "壓黑線/白底未中" };
   }
 
   function triggerAiStaffInspection(settledCoin) {
@@ -3872,28 +3988,30 @@
         state.totalWins += 1;
         await saveUserProfile();
         sfxTicket();
-        showToast("👑 PURPLE +1");
+        showToast("👑 AI店員判定「紫色 PURPLE」中獎！獲得 1 張紫獎指定公仔券！");
       } else if (res.type === "blue_plush") {
         state.bluePlushVouchers += 1;
         state.totalWins += 1;
         await saveUserProfile();
         sfxTicket();
-        showToast("🧸 CHOICE +1");
+        showToast("🧸 AI店員判定「藍色 CHOICE」中獎！獲得 1 張藍獎公仔券！");
       } else if (res.type === "circle") {
         const cWin = calculateCircleWinResult(res.circleTypeId);
         state.tickets += cWin.totalTickets;
         state.totalWins += 1;
         await saveUserProfile();
         sfxMagnet();
-        showToast(`🧲 +${cWin.totalTickets}`);
+        const extra = cWin.lineDesc ? ` + ${cWin.lineDesc}` : "";
+        showToast(`🧲 完全在「${res.zone}」內不觸黑線！貼${cWin.circleType.icon}磁石 + ${cWin.totalTickets}票${extra}`);
       } else if (res.type === "tickets" && res.tickets > 0) {
         state.tickets += res.tickets;
         state.totalWins += 1;
         await saveUserProfile();
         sfxTicket();
-        showToast(`🎟️ +${res.tickets}`);
+        showToast(`🤖 AI店員判定「${res.zone}」中獎！派發 ${res.tickets} 張彩票！`);
       } else {
         sfxSweep();
+        showToast(`🤖 AI店員判定「${res.zone}」無獎已掃走（有異議可按 🚨 報警）`);
       }
       await syncRemoveBoardCoin(stillThere.id);
       closeMagnifier();
@@ -3943,7 +4061,9 @@
       alarmState: null
     };
     if (isCloudOnline && db) {
-      try { await setDoc(doc(db, "rooms", roomId), roomData); } catch (e) {}
+      try { await setDoc(doc(db, "rooms", roomId), roomData); } catch (e) {
+        showToast("雲端開房失敗，轉用本機模式開房");
+      }
     }
     const local = getLocalRooms();
     local[roomId] = { ...roomData, coins: {} };
@@ -3955,6 +4075,7 @@
     const errBox = document.getElementById("roomErrorBox");
     errBox.classList.remove("show");
     if (!roomId || roomId.length !== 4) {
+      errBox.textContent = "請輸入正確的 4 位數房號！";
       errBox.classList.add("show");
       return;
     }
@@ -3970,7 +4091,9 @@
       if (local[roomId]) foundRoom = local[roomId];
     }
     if (!foundRoom) {
+      errBox.textContent = `❌ 找不到房間「${roomId}」！請確認房號是否正確或店員是否已開房。`;
       errBox.classList.add("show");
+      showToast("找不到房間！");
       return;
     }
     cleanupCurrentSession(false);
@@ -3992,15 +4115,22 @@
     state.selectedCoinId = null;
     state.lastJudgedCoin = null;
     state.alarmState = null;
-    state.bumperFlash = 0;
     computeLayout();
     closeMagnifier();
     document.getElementById("lobbyModal").classList.remove("active");
     updateHUD();
+
+    if (mode === "online_staff") {
+      document.getElementById("bottomHint").textContent = `房號 #${roomId}（店員）：全房所有裝置彩虹位置 100% 完全一致 · 點幣放大判症`;
+      showToast(`🧑‍💼 已開設房間 #${roomId}（全房所有裝置彩虹位置 100% 同步）`);
+    } else {
+      document.getElementById("bottomHint").textContent = `房號 #${roomId}（玩家）：全房所有裝置彩虹位置 100% 完全一致 · 有異議按 🚨 報警`;
+      showToast(`🎮 已加入房間 #${roomId}（彩虹與圓形位置與店員 100% 一致）`);
+    }
     subscribeRoomSync(roomId);
   }
 
-  async function cleanupCurrentSession(returnToHome = true) {
+  async function cleanupCurrentSession(returnToHome = true, customToast = null) {
     stopAiThrowLoop();
     if (unsubCoins) { unsubCoins(); unsubCoins = null; }
     if (unsubRoom) { unsubRoom(); unsubRoom = null; }
@@ -4015,7 +4145,6 @@
     state.selectedCoinId = null;
     state.lastJudgedCoin = null;
     state.alarmState = null;
-    state.bumperFlash = 0;
     closeMagnifier();
     document.getElementById("alarmModal").classList.remove("active");
     document.getElementById("btnTriggerAlarm").classList.remove("pulse");
@@ -4024,6 +4153,11 @@
     if (returnToHome) {
       document.getElementById("bottomHint").textContent = fmtStr(getLangDict(state.lang).defaultBottomHintFmt, { coin: getCoinDisplayName() });
       document.getElementById("lobbyModal").classList.add("active");
+      if (customToast) {
+        showToast(customToast);
+      } else if (prevMode === "online_staff" && prevRoomId) {
+        showToast(`🚪 店員已退出，房間 #${prevRoomId} 已自動關閉並刪除`);
+      }
     }
   }
 
@@ -4042,13 +4176,13 @@
     if (isCloudOnline && db) {
       unsubRoom = onSnapshot(doc(db, "rooms", roomId), (snap) => {
         if (!snap.exists()) {
-          if (state.roomId === roomId) cleanupCurrentSession(true);
+          if (state.roomId === roomId) cleanupCurrentSession(true, "⚠️ 店員已退出並關閉房間，已自動返回主頁");
           return;
         }
         const data = snap.data();
         if (data.canonicalBoard) {
           state.canonicalBoard = data.canonicalBoard;
-          computeLayout();
+          syncCircleTypeVisuals();
         }
         if (data.alarmState && data.alarmState.active) {
           state.alarmState = data.alarmState;
@@ -4071,23 +4205,24 @@
               state.purplePlushVouchers += 1;
               saveUserProfile();
               sfxTicket();
-              showToast("👑 PURPLE +1");
+              showToast("👑 店員判定紫色 PURPLE 大獎！獲得 1 張紫獎指定公仔券！");
             } else if (data.lastAward.isBluePlush) {
               state.bluePlushVouchers += 1;
               saveUserProfile();
               sfxTicket();
-              showToast("🧸 CHOICE +1");
+              showToast("🧸 店員判定藍色 CHOICE 大獎！獲得 1 張藍獎公仔券！");
             } else if (data.lastAward.circleTypeId !== undefined && data.lastAward.circleTypeId !== null) {
               const cWin = calculateCircleWinResult(data.lastAward.circleTypeId);
               state.tickets += cWin.totalTickets;
               saveUserProfile();
               sfxMagnet();
-              showToast(`🧲 +${cWin.totalTickets}`);
+              const extra = cWin.lineDesc ? ` + ${cWin.lineDesc}` : "";
+              showToast(`🧲 店員判定中「${cWin.circleType.icon}${cWin.circleType.name}」貼${cWin.circleType.icon}磁石！獲得 ${cWin.totalTickets} 票${extra}`);
             } else {
               state.tickets += Number(data.lastAward.tickets || 0);
               saveUserProfile();
               sfxTicket();
-              showToast(`🎟️ +${data.lastAward.tickets}`);
+              showToast(`🎉 店員判定中獎！獲得 ${data.lastAward.tickets} 張彩票！`);
             }
           }
         }
@@ -4095,11 +4230,7 @@
 
       unsubCoins = onSnapshot(collection(db, "rooms", roomId, "coins"), (snap) => {
         const list = [];
-        snap.forEach(d => {
-          const item = { id: d.id, ...d.data() };
-          const localActive = state.boardCoins.find(c => c.id === item.id && (Math.abs(c.vx || 0) > 0.05 || Math.abs(c.vy || 0) > 0.05));
-          list.push(localActive || item);
-        });
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
         state.boardCoins = list;
         if (state.selectedCoinId) {
           const found = list.find(c => c.id === state.selectedCoinId);
@@ -4112,12 +4243,8 @@
         if (!state.roomId || state.roomId === "SOLO") return;
         const local = getLocalRooms();
         const r = local[state.roomId];
-        if (!r) { cleanupCurrentSession(true); return; }
-        const remoteList = Object.values(r.coins || {});
-        state.boardCoins = remoteList.map(item => {
-          const localActive = state.boardCoins.find(c => c.id === item.id && (Math.abs(c.vx || 0) > 0.05 || Math.abs(c.vy || 0) > 0.05));
-          return localActive || item;
-        });
+        if (!r) { cleanupCurrentSession(true, "⚠️ 店員已退出並關閉房間，已自動返回主頁"); return; }
+        state.boardCoins = Object.values(r.coins || {});
         if (r.alarmState && r.alarmState.active) {
           state.alarmState = r.alarmState;
           openAlarmModalUI(r.alarmState);
@@ -4145,11 +4272,8 @@
       updatedAt: Date.now()
     };
     const idx = state.boardCoins.findIndex(c => c.id === coinObj.id);
-    if (idx >= 0) {
-      state.boardCoins[idx] = { ...state.boardCoins[idx], ...payload };
-    } else {
-      state.boardCoins.push({ ...payload, vx: coinObj.vx || 0, vy: coinObj.vy || 0, spin: coinObj.spin || 0 });
-    }
+    if (idx >= 0) state.boardCoins[idx] = payload;
+    else state.boardCoins.push(payload);
 
     if (isOnlineMode() && isCloudOnline && db && state.roomId) {
       try {
@@ -4198,7 +4322,7 @@
     if (!coin) return;
     const evalRes = evaluateCircleStrict(coin);
     if ((evalRes.status !== "inside" || !evalRes.circle) && forcedTypeId === null) {
-      showToast("⚠️");
+      showToast("⚠️ 硬幣未完全在圓形內部，不計算為中！");
       return;
     }
     const typeId = forcedTypeId !== null ? forcedTypeId : evalRes.circle.typeId;
@@ -4218,7 +4342,8 @@
       const local = getLocalRooms();
       if (local[state.roomId]) { local[state.roomId].inspectCoinId = null; local[state.roomId].lastAward = awardPayload; saveLocalRooms(local); }
     }
-    showToast(`🧲 +${cWin.totalTickets}`);
+    const extra = cWin.lineDesc ? ` + ${cWin.lineDesc}` : "";
+    showToast(`🧲 中「${cWin.circleType.icon}${cWin.circleType.name}」貼${cWin.circleType.icon}磁石！派發 ${cWin.totalTickets} 票${extra}`);
     await syncRemoveBoardCoin(coin.id);
     closeMagnifier();
   }
@@ -4240,7 +4365,7 @@
       const local = getLocalRooms();
       if (local[state.roomId]) { local[state.roomId].inspectCoinId = null; local[state.roomId].lastAward = awardPayload; saveLocalRooms(local); }
     }
-    showToast("🧸 CHOICE +1");
+    showToast(`🧸 已派發「藍獎公仔券」給「${coin.ownerName}」並掃走代幣`);
     await syncRemoveBoardCoin(coin.id);
     closeMagnifier();
   }
@@ -4262,7 +4387,7 @@
       const local = getLocalRooms();
       if (local[state.roomId]) { local[state.roomId].inspectCoinId = null; local[state.roomId].lastAward = awardPayload; saveLocalRooms(local); }
     }
-    showToast("👑 PURPLE +1");
+    showToast(`👑 已派發「紫獎指定公仔券」給「${coin.ownerName}」並掃走代幣`);
     await syncRemoveBoardCoin(coin.id);
     closeMagnifier();
   }
@@ -4285,10 +4410,11 @@
         const local = getLocalRooms();
         if (local[state.roomId]) { local[state.roomId].inspectCoinId = null; local[state.roomId].lastAward = awardPayload; saveLocalRooms(local); }
       }
-      showToast(`🎟️ +${ticketsCount}`);
+      showToast(`✅ 已派發 ${ticketsCount} 張彩票給「${coin.ownerName}」並掃走代幣`);
     } else {
       sfxSweep();
       await syncSetInspectCoin(null);
+      showToast(`🧹 已將「${coin.ownerName}」的代幣掃走（無獎）`);
     }
     await syncRemoveBoardCoin(coin.id);
     closeMagnifier();
@@ -4342,10 +4468,10 @@
         <div class="gift-emoji">${g.emoji || "🎁"}</div>
         <div class="gift-name">${g.name}</div>
         <div class="gift-cost ${isPurpleExclusive ? "purple-tag" : isBlueExclusive ? "blue-tag" : ""}">
-          ${isPurpleExclusive ? `👑 × ${g.cost}` : isBlueExclusive ? `🧸 × ${g.cost}` : `🎟️ ${g.cost}`}
+          ${isPurpleExclusive ? `👑 紫獎指定公仔券 × ${g.cost}` : isBlueExclusive ? `🧸 藍獎公仔券 × ${g.cost}` : `🎟️ ${g.cost} 張彩票`}
         </div>
         ${locked
-          ? `<div class="gift-timer">${remainSec}s</div><button class="btn btn-gray" disabled style="width:100%;opacity:0.5;">${dict.giftLockedBtn}</button>`
+          ? `<div class="gift-timer">⏳ 還有 ${remainSec} 秒定時上架</div><button class="btn btn-gray" disabled style="width:100%;opacity:0.5;">${dict.giftLockedBtn}</button>`
           : `<button class="btn ${isPurpleExclusive ? "btn-purple" : isBlueExclusive ? "btn-cyan" : "btn-pink"}" style="width:100%;">${dict.giftRedeemBtn}</button>`
         }
       `;
@@ -4353,15 +4479,24 @@
         card.querySelector("button").addEventListener("click", async () => {
           let prizeScoreValue = 0;
           if (isPurpleExclusive) {
-            if (state.purplePlushVouchers < g.cost) return;
+            if (state.purplePlushVouchers < g.cost) {
+              showToast("❌ 紫獎指定公仔券不足！");
+              return;
+            }
             state.purplePlushVouchers -= g.cost;
             prizeScoreValue = g.cost * state.colorTickets.purple;
           } else if (isBlueExclusive) {
-            if (state.bluePlushVouchers < g.cost) return;
+            if (state.bluePlushVouchers < g.cost) {
+              showToast("❌ 藍獎公仔券不足！");
+              return;
+            }
             state.bluePlushVouchers -= g.cost;
             prizeScoreValue = g.cost * state.colorTickets.blue;
           } else {
-            if (state.tickets < g.cost) return;
+            if (state.tickets < g.cost) {
+              showToast("❌ 彩票不足！快去掟彩虹贏取更多彩票吧");
+              return;
+            }
             state.tickets -= g.cost;
             prizeScoreValue = g.cost;
           }
@@ -4371,6 +4506,7 @@
           await saveUserProfile();
           sfxTicket();
           renderGiftModal();
+          showToast(`🎁 成功兌換「${g.name}」！已計入兌換獎品排行榜`);
         });
       }
       grid.appendChild(card);
@@ -4399,14 +4535,17 @@
 
   async function loadAdminPlayersList() {
     const container = document.getElementById("adminPlayersList");
-    container.innerHTML = "";
+    container.innerHTML = `<div style="font-size:11px;color:#94a3b8;">正在讀取玩家資料...</div>`;
     const players = [{
       id: state.userId,
       isCurrent: true,
-      username: state.username,
+      username: state.username + " (目前裝置)",
       tickets: state.tickets,
       bluePlushVouchers: state.bluePlushVouchers,
-      purplePlushVouchers: state.purplePlushVouchers
+      purplePlushVouchers: state.purplePlushVouchers,
+      inventory: [...state.inventory],
+      totalPrizesCount: state.totalPrizesCount,
+      totalPrizeValue: state.totalPrizeValue
     }];
 
     if (isCloudOnline && db) {
@@ -4421,30 +4560,53 @@
               username: data.username || d.id,
               tickets: data.tickets ?? 0,
               bluePlushVouchers: data.bluePlushVouchers ?? 0,
-              purplePlushVouchers: data.purplePlushVouchers ?? 0
+              purplePlushVouchers: data.purplePlushVouchers ?? 0,
+              inventory: Array.isArray(data.inventory) ? data.inventory : [],
+              totalPrizesCount: data.totalPrizesCount ?? 0,
+              totalPrizeValue: data.totalPrizeValue ?? 0
             });
           }
         });
       } catch (e) {}
     }
 
+    container.innerHTML = "";
     players.forEach(p => {
       const row = document.createElement("div");
       row.className = "admin-list-item";
       row.style.flexDirection = "column";
       row.style.alignItems = "stretch";
+
+      const invTagsHtml = p.inventory.length
+        ? p.inventory.map((item, idx) => `
+            <span style="display:inline-flex;align-items:center;gap:4px;background:#1e293b;border:1px solid #475569;border-radius:6px;padding:2px 6px;font-size:10.5px;margin:2px 3px 2px 0;">
+              ${item}
+              <button data-del-inv="${idx}" style="background:none;border:none;color:#f87171;font-weight:900;cursor:pointer;" title="移除此禮物">✕</button>
+            </span>
+          `).join("")
+        : `<span style="color:#64748b;font-size:10.5px;">暫無已兌換禮物</span>`;
+
       row.innerHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-          <div>
-            <div style="font-weight:800;color:#fbbf24;">${p.username}</div>
-            <div style="font-size:10.5px;color:#cbd5e1;">🎟️ ${p.tickets} · 🧸 ${p.bluePlushVouchers} · 👑 ${p.purplePlushVouchers}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:800;color:#fbbf24;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.username}</div>
+            <div style="font-size:10.5px;color:#cbd5e1;">🎟️ ${p.tickets} 票 ｜ 🧸 藍券: ${p.bluePlushVouchers} ｜ 👑 紫券: ${p.purplePlushVouchers}</div>
           </div>
           <div style="display:flex;gap:4px;align-items:center;">
-            <input type="number" class="input-field ticket-edit-input" style="width:66px;padding:4px 6px;font-size:11px;" value="${p.tickets}" />
-            <button class="btn btn-green btn-save-tickets" style="padding:4px 7px;">OK</button>
+            <input type="number" class="input-field ticket-edit-input" style="width:66px;padding:4px 6px;font-size:11px;" value="${p.tickets}" title="修改彩票數" />
+            <button class="btn btn-green btn-save-tickets" style="padding:4px 7px;">改票</button>
+          </div>
+        </div>
+        <div style="margin-top:4px;padding-top:4px;border-top:1px dashed #334155;">
+          <div style="font-size:10.5px;color:#94a3b8;margin-bottom:3px;">🎒 玩家禮物背包（點 ✕ 可移除）：</div>
+          <div>${invTagsHtml}</div>
+          <div style="display:flex;gap:4px;margin-top:5px;">
+            <input type="text" class="input-field add-gift-input" style="padding:4px 6px;font-size:11px;" placeholder="補發禮物名稱 (如 🧸 彩虹熊)" />
+            <button class="btn btn-pink btn-grant-gift" style="padding:4px 8px;">+派發禮物</button>
           </div>
         </div>
       `;
+
       const ticketInput = row.querySelector(".ticket-edit-input");
       row.querySelector(".btn-save-tickets").addEventListener("click", async () => {
         const newTickets = Math.max(0, parseInt(ticketInput.value, 10) || 0);
@@ -4454,8 +4616,57 @@
         } else if (isCloudOnline && db) {
           try { await updateDoc(doc(db, "google_players", p.id), { tickets: newTickets }); } catch (e) {}
         }
+        showToast(`✅ 已將「${p.username}」的彩票更新為 ${newTickets} 張`);
         loadAdminPlayersList();
       });
+
+      row.querySelectorAll("[data-del-inv]").forEach(delBtn => {
+        delBtn.addEventListener("click", async () => {
+          const removeIdx = parseInt(delBtn.dataset.delInv, 10);
+          const updatedInv = [...p.inventory];
+          const removedName = updatedInv.splice(removeIdx, 1)[0];
+          const updatedCount = Math.max(0, (p.totalPrizesCount || updatedInv.length + 1) - 1);
+          const updatedVal = Math.max(0, (p.totalPrizeValue || 100) - 100);
+
+          if (p.isCurrent) {
+            state.inventory = updatedInv;
+            state.totalPrizesCount = updatedCount;
+            state.totalPrizeValue = updatedVal;
+            await saveUserProfile();
+          } else if (isCloudOnline && db) {
+            try {
+              await updateDoc(doc(db, "google_players", p.id), { inventory: updatedInv, totalPrizesCount: updatedCount, totalPrizeValue: updatedVal });
+              await updateDoc(doc(db, "leaderboard", p.id), { totalPrizesCount: updatedCount, totalPrizeValue: updatedVal });
+            } catch (e) {}
+          }
+          showToast(`🗑️ 已從「${p.username}」背包移除「${removedName}」`);
+          loadAdminPlayersList();
+        });
+      });
+
+      const grantInput = row.querySelector(".add-gift-input");
+      row.querySelector(".btn-grant-gift").addEventListener("click", async () => {
+        const giftLabel = grantInput.value.trim();
+        if (!giftLabel) { showToast("請輸入要派發的禮物名稱！"); return; }
+        const updatedInv = [...p.inventory, giftLabel];
+        const updatedCount = (p.totalPrizesCount || p.inventory.length) + 1;
+        const updatedVal = (p.totalPrizeValue || 0) + 500;
+
+        if (p.isCurrent) {
+          state.inventory = updatedInv;
+          state.totalPrizesCount = updatedCount;
+          state.totalPrizeValue = updatedVal;
+          await saveUserProfile();
+        } else if (isCloudOnline && db) {
+          try {
+            await updateDoc(doc(db, "google_players", p.id), { inventory: updatedInv, totalPrizesCount: updatedCount, totalPrizeValue: updatedVal });
+            await updateDoc(doc(db, "leaderboard", p.id), { totalPrizesCount: updatedCount, totalPrizeValue: updatedVal });
+          } catch (e) {}
+        }
+        showToast(`🎁 已派發「${giftLabel}」給「${p.username}」並永久保存！`);
+        loadAdminPlayersList();
+      });
+
       container.appendChild(row);
     });
   }
@@ -4467,17 +4678,20 @@
     if (!file) return;
     const reader = new FileReader();
     reader.onload = async () => {
+      const dataUrl = reader.result;
       state.bgmWantPlay = true;
       safeStorage.set("hk_rainbow_bgm_want_play", "1");
-      await idbHelper.set("hk_rainbow_bgm_data", reader.result);
-      applyBgmSource(reader.result, true);
+      await idbHelper.set("hk_rainbow_bgm_data", dataUrl);
+      try { safeStorage.set("hk_rainbow_bgm_url", dataUrl); } catch (err) {}
+      applyBgmSource(dataUrl, true);
+      showToast(`🎵 已永久保存並播放背景音樂「${file.name}」！`);
     };
     reader.readAsDataURL(file);
   });
 
   document.getElementById("btnApplyBgmUrl").addEventListener("click", async () => {
     const url = document.getElementById("bgmUrlInput").value.trim();
-    if (!url) return;
+    if (!url) { showToast("請輸入音樂網址或選擇上方本機音訊檔案！"); return; }
     state.bgmWantPlay = true;
     safeStorage.set("hk_rainbow_bgm_want_play", "1");
     safeStorage.set("hk_rainbow_bgm_url", url);
@@ -4486,6 +4700,7 @@
     if (isCloudOnline && db) {
       try { await setDoc(doc(db, "system", "bgm"), { url, updatedAt: Date.now() }, { merge: true }); } catch (e) {}
     }
+    showToast("🎵 背景音樂已永久保存並同步至所有裝置！");
   });
 
   function renderAdminGiftsList() {
@@ -4493,19 +4708,23 @@
     listEl.innerHTML = "";
     const list = state.gifts.length ? state.gifts : defaultGifts;
     list.forEach(g => {
+      const typeLabel = g.type === "purple_exclusive"
+        ? `紫獎券×${g.cost}`
+        : g.type === "blue_exclusive"
+          ? `藍獎券×${g.cost}`
+          : `${g.cost}票`;
       const row = document.createElement("div");
       row.className = "admin-list-item";
       row.innerHTML = `
-        <span>${g.emoji || "🎁"} <strong>${g.name}</strong> (${g.cost})</span>
-        <button class="btn btn-red" style="padding:3px 8px;">✕</button>
+        <span>${g.emoji || "🎁"} <strong>${g.name}</strong> (${typeLabel})</span>
+        <button class="btn btn-red" style="padding:3px 8px;">🗑️ 刪除</button>
       `;
       row.querySelector("button").addEventListener("click", async () => {
         state.gifts = state.gifts.filter(item => item.id !== g.id);
         safeStorage.set("hk_rainbow_gifts", JSON.stringify(state.gifts));
-        if (isCloudOnline && db) {
-          try { await deleteDoc(doc(db, "gifts", g.id)); } catch (e) {}
-        }
+        if (isCloudOnline && db) { try { await deleteDoc(doc(db, "gifts", g.id)); } catch (e) {} }
         renderAdminGiftsList();
+        showToast(`🗑️ 已刪除禮物「${g.name}」`);
       });
       listEl.appendChild(row);
     });
@@ -4517,15 +4736,15 @@
     const type = document.getElementById("newGiftType").value;
     const cost = parseInt(document.getElementById("newGiftCost").value, 10);
     const delaySec = Math.max(0, parseInt(document.getElementById("newGiftDelaySec").value, 10) || 0);
-    if (!name || !cost || cost < 1) return;
+    if (!name || !cost || cost < 1) { showToast("請輸入完整的禮物名稱與所需數量！"); return; }
+
     const newGift = { id: "gift_" + Date.now(), emoji, name, type, cost, unlockAt: Date.now() + delaySec * 1000 };
     state.gifts.push(newGift);
     safeStorage.set("hk_rainbow_gifts", JSON.stringify(state.gifts));
-    if (isCloudOnline && db) {
-      try { await setDoc(doc(db, "gifts", newGift.id), newGift); } catch (e) {}
-    }
+    if (isCloudOnline && db) { try { await setDoc(doc(db, "gifts", newGift.id), newGift); } catch (e) {} }
     document.getElementById("newGiftName").value = "";
     renderAdminGiftsList();
+    showToast(delaySec > 0 ? `⏰ 已排程「${name}」，將於 ${delaySec} 秒後自動上架！` : `✅ 「${name}」已立即上架！`);
   });
 
   setInterval(() => {
@@ -4535,6 +4754,7 @@
   function updateHUD() {
     const dict = getLangDict(state.lang);
     const coinName = getCoinDisplayName();
+    const coinEmoji = getCoinBadgeEmoji();
     const roomEl = document.getElementById("hudRoom");
     const roleEl = document.getElementById("hudRole");
 
@@ -4564,8 +4784,8 @@
       roleEl.className = "badge badge-role-player";
     }
 
-    document.getElementById("hudUser").textContent = state.username || dict.hudGuest;
-    document.getElementById("hudCoins").textContent = `${getCoinBadgeEmoji()} ${coinName}: ${state.coins}`;
+    document.getElementById("hudUser").textContent = state.username;
+    document.getElementById("hudCoins").textContent = `${coinEmoji} ${coinName}: ${state.coins}`;
     document.getElementById("hudTickets").textContent = `🎟️ ${state.tickets}`;
     document.getElementById("hudBlueVouchers").textContent = `${dict.blueVoucherPrefix}:${state.bluePlushVouchers}`;
     document.getElementById("hudPurpleVouchers").textContent = `${dict.purpleVoucherPrefix}:${state.purplePlushVouchers}`;
@@ -4574,7 +4794,7 @@
   document.getElementById("btnAddCoins").addEventListener("click", async () => {
     state.coins += 20;
     await saveUserProfile();
-    showToast(`${getCoinBadgeEmoji()} ${getCoinDisplayName()} +20`);
+    showToast(`${getCoinBadgeEmoji()} 已補充 20 枚${getCoinDisplayName()}！`);
   });
   document.getElementById("btnOpenGifts").addEventListener("click", () => {
     renderGiftModal();
@@ -4602,7 +4822,7 @@
   document.getElementById("btnRetryCloud").addEventListener("click", connectFirebase);
 
   // =========================================================
-  // V2 經典版面佈局與標準化邏輯座標空間（1000 × 650）
+  // 標準化邏輯座標空間（1000 × 650）：確保所有裝置彩虹與圓形位置 100% 完全一致
   // =========================================================
   const CANONICAL_W = 1000;
   const CANONICAL_H = 650;
@@ -4617,12 +4837,11 @@
     w: 800,
     h: 600,
     coinR: 8,
-    bumperH: 14,
     gutterW: 16,
     launchH: 72,
     backGutterH: 18,
     boardX: 16,
-    boardY: 16,
+    boardY: 10,
     boardW: 768,
     boardH: 500,
     scale: 1,
@@ -4690,7 +4909,6 @@
     for (let attempt = 0; attempt < maxAttempts; attempt++) {
       const cType = CIRCLE_TYPES[typeCursor % CIRCLE_TYPES.length];
       const cr = coinR * cType.radiusMult;
-
       const margin = cr + 3;
       const x = margin + rng() * (CANONICAL_W - margin * 2);
       const y = margin + rng() * (CANONICAL_H - margin * 2);
@@ -4700,14 +4918,8 @@
         const dx = x - rb.cx;
         const dy = y - rb.cy;
         const dist = Math.hypot(dx, dy);
-        if (dy <= cr + 3 && dist < rb.rRed + cr + 3) {
-          invalid = true;
-          break;
-        }
-        if (dy > 0 && dy < cr + 4 && Math.abs(dx) < rb.rRed + cr + 2) {
-          invalid = true;
-          break;
-        }
+        if (dy <= cr + 3 && dist < rb.rRed + cr + 3) { invalid = true; break; }
+        if (dy > 0 && dy < cr + 4 && Math.abs(dx) < rb.rRed + cr + 2) { invalid = true; break; }
       }
       if (invalid) continue;
 
@@ -4716,14 +4928,8 @@
         const dy = Math.abs(y - existing.y);
         const dist = Math.hypot(dx, dy);
         const minGap = cr + existing.r + 3.5;
-        if (dist < minGap) {
-          invalid = true;
-          break;
-        }
-        if (dist < minGap * 1.4 && (dx < cr * 0.42 || dy < cr * 0.42)) {
-          invalid = true;
-          break;
-        }
+        if (dist < minGap) { invalid = true; break; }
+        if (dist < minGap * 1.4 && (dx < cr * 0.42 || dy < cr * 0.42)) { invalid = true; break; }
       }
       if (invalid) continue;
 
@@ -4735,20 +4941,13 @@
         icon: cType.icon,
         name: cType.name,
         bg: cType.bg,
-        isSpecial1175: !!cType.isSpecial1175,
-        imageUrl: cType.imageUrl || ""
+        imageUrl: cType.imageUrl || "",
+        isSpecial1175: !!cType.isSpecial1175
       });
       typeCursor++;
     }
 
-    return {
-      w: CANONICAL_W,
-      h: CANONICAL_H,
-      coinR,
-      coinNormR: coinR / CANONICAL_W,
-      rainbows,
-      circles
-    };
+    return { w: CANONICAL_W, h: CANONICAL_H, coinR, coinNormR: coinR / CANONICAL_W, rainbows, circles };
   }
 
   function computeLayout() {
@@ -4760,14 +4959,13 @@
 
     const W = rect.width;
     const H = rect.height;
-
-    const bumperH = Math.max(12, Math.min(18, H * 0.025));
+    const topWallH = 8;
     const minSideGutter = 12;
     const backGutterH = Math.max(16, Math.min(22, H * 0.03));
     const launchH = Math.max(66, Math.min(86, H * 0.135));
 
     const maxAvailW = W - minSideGutter * 2;
-    const maxAvailH = H - bumperH - backGutterH - launchH;
+    const maxAvailH = H - topWallH - backGutterH - launchH;
 
     let boardW = maxAvailW;
     let boardH = boardW / CANONICAL_ASPECT;
@@ -4778,95 +4976,256 @@
 
     const gutterW = (W - boardW) / 2;
     const boardX = gutterW;
-    const boardY = bumperH + (maxAvailH - boardH) / 2;
+    const boardY = topWallH + (maxAvailH - boardH) / 2;
 
-    if (!state.canonicalBoard) {
-      state.canonicalBoard = buildCanonicalBoard(state.boardSeed);
-    }
-
+    if (!state.canonicalBoard) state.canonicalBoard = buildCanonicalBoard(state.boardSeed);
+    const canon = state.canonicalBoard;
     const scale = boardW / CANONICAL_W;
-    const coinR = state.canonicalBoard.coinR * scale;
+    const coinR = canon.coinR * scale;
 
-    const rainbows = state.canonicalBoard.rainbows.map(rb => ({
-      ...rb,
+    const rainbows = canon.rainbows.map(rb => ({
       cx: boardX + rb.cx * scale,
       cy: boardY + rb.cy * scale,
       rBlue: rb.rBlue * scale,
       rGreen: rb.rGreen * scale,
       rYellow: rb.rYellow * scale,
-      rRed: rb.rRed * scale
+      rRed: rb.rRed * scale,
+      isPurple: rb.isPurple,
+      centerLabel: rb.centerLabel,
+      centerColor: rb.centerColor
     }));
 
-    const circles = state.canonicalBoard.circles.map(c => {
+    const circles = canon.circles.map(c => {
       const ct = CIRCLE_TYPES[c.typeId] || c;
       return {
-        ...c,
-        icon: ct.icon,
-        imageUrl: ct.imageUrl || "",
         x: boardX + c.x * scale,
         y: boardY + c.y * scale,
-        r: c.r * scale
+        r: c.r * scale,
+        typeId: c.typeId,
+        icon: ct.icon || c.icon,
+        name: ct.name || c.name,
+        bg: c.bg,
+        imageUrl: ct.imageUrl || c.imageUrl || "",
+        isSpecial1175: c.isSpecial1175
       };
     });
 
-    layout = {
-      w: W,
-      h: H,
-      coinR,
-      bumperH,
-      gutterW,
-      launchH,
-      backGutterH,
-      boardX,
-      boardY,
-      boardW,
-      boardH,
-      scale,
-      canonical: state.canonicalBoard,
-      rainbows,
-      circles
-    };
+    layout = { w: W, h: H, coinR, gutterW, launchH, backGutterH, boardX, boardY, boardW, boardH, scale, canonical: canon, rainbows, circles };
   }
 
   window.addEventListener("resize", computeLayout);
 
-  // =========================================================
-  // 繪圖（V2 經典白底彩虹版面 + 前方反彈擋板 + 圓形圖案 + 自訂代幣外觀）
-  // =========================================================
-  function drawStar(c, cx, cy, spikes, outerR, innerR) {
-    let rot = (Math.PI / 2) * 3;
-    const step = Math.PI / spikes;
-    c.beginPath();
-    c.moveTo(cx, cy - outerR);
-    for (let i = 0; i < spikes; i++) {
-      c.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
-      rot += step;
-      c.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
-      rot += step;
+  function drawCurvedRainbowText(targetCtx, text, cx, cy, radius, fontPx, color = "#090d16") {
+    targetCtx.save();
+    targetCtx.font = `900 ${fontPx}px Arial, sans-serif`;
+    targetCtx.fillStyle = color;
+    targetCtx.textAlign = "center";
+    targetCtx.textBaseline = "middle";
+
+    const chars = text.split("");
+    const charWidths = chars.map(ch => targetCtx.measureText(ch).width);
+    const totalWidth = charWidths.reduce((a, b) => a + b, 0);
+    const maxArcAngle = Math.PI * 0.84;
+    const rawAngle = totalWidth / radius;
+    const scaleFactor = rawAngle > maxArcAngle ? (maxArcAngle / rawAngle) : 1;
+    const totalAngle = rawAngle * scaleFactor;
+    let currentAngle = -Math.PI / 2 - totalAngle / 2;
+
+    for (let i = 0; i < chars.length; i++) {
+      const charAngle = (charWidths[i] / radius) * scaleFactor;
+      const midAngle = currentAngle + charAngle / 2;
+      targetCtx.save();
+      targetCtx.translate(cx + Math.cos(midAngle) * radius, cy + Math.sin(midAngle) * radius);
+      targetCtx.rotate(midAngle + Math.PI / 2);
+      if (scaleFactor < 1) targetCtx.scale(scaleFactor, 1);
+      targetCtx.fillText(chars[i], 0, 0);
+      targetCtx.restore();
+      currentAngle += charAngle;
     }
-    c.closePath();
-    c.fill();
+    targetCtx.restore();
   }
 
-  function drawSingleCoin(c, x, y, r, angle = 0, isSelected = false, scaleZ = 1) {
-    c.save();
-    c.translate(x, y);
-    c.scale(scaleZ, scaleZ);
+  function drawScene(targetCtx, viewTransform = null, flatOrthographic = false) {
+    const { w, h, gutterW, launchH, backGutterH, boardX, boardY, boardW, boardH, rainbows, circles, coinR } = layout;
+    targetCtx.save();
+    if (viewTransform) {
+      targetCtx.translate(viewTransform.tx, viewTransform.ty);
+      targetCtx.scale(viewTransform.scale, viewTransform.scale);
+    }
 
-    if (isSelected) {
+    targetCtx.fillStyle = "#141923";
+    targetCtx.fillRect(0, 0, w, h);
+
+    const topGrad = targetCtx.createLinearGradient(0, 0, 0, boardY);
+    topGrad.addColorStop(0, "#94a3b8");
+    topGrad.addColorStop(0.5, "#e2e8f0");
+    topGrad.addColorStop(1, "#475569");
+    targetCtx.fillStyle = topGrad;
+    targetCtx.fillRect(0, 0, w, boardY);
+
+    targetCtx.fillStyle = "#0b0f17";
+    targetCtx.fillRect(0, boardY, gutterW, boardH + backGutterH);
+    targetCtx.fillRect(w - gutterW, boardY, gutterW, boardH + backGutterH);
+    targetCtx.fillRect(0, boardY + boardH, w, backGutterH);
+
+    targetCtx.fillStyle = "rgba(148, 163, 184, 0.42)";
+    targetCtx.font = "bold 9.5px sans-serif";
+    targetCtx.textAlign = "center";
+    targetCtx.fillText("▼ 落坑回收槽（最輕力或力道不足即直接跌入坑槽） ▼", w / 2, boardY + boardH + backGutterH * 0.68);
+
+    const launchY = boardY + boardH + backGutterH;
+    const feltGrad = targetCtx.createLinearGradient(0, launchY, 0, h);
+    feltGrad.addColorStop(0, "#065f46");
+    feltGrad.addColorStop(1, "#022c22");
+    targetCtx.fillStyle = feltGrad;
+    targetCtx.fillRect(0, launchY, w, launchH);
+
+    targetCtx.fillStyle = "#cbd5e1";
+    targetCtx.fillRect(0, launchY, w, 2.5);
+
+    targetCtx.fillStyle = "#ffffff";
+    targetCtx.fillRect(boardX, boardY, boardW, boardH);
+
+    targetCtx.strokeStyle = "#475569";
+    targetCtx.lineWidth = 2;
+    targetCtx.strokeRect(boardX, boardY, boardW, boardH);
+
+    // 繪製圓形圖案（支援自訂圖片與表情符號）
+    for (const c of circles) {
+      targetCtx.beginPath();
+      targetCtx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+      targetCtx.fillStyle = c.bg;
+      targetCtx.fill();
+      targetCtx.lineWidth = flatOrthographic ? 0.5 : (c.isSpecial1175 ? 1.8 : 1.35);
+      targetCtx.strokeStyle = c.isSpecial1175 ? "#0369a1" : "#090d16";
+      targetCtx.stroke();
+
+      const customImg = customCircleImages[c.typeId];
+      if (customImg && customImg.complete && customImg.naturalWidth > 0) {
+        targetCtx.save();
+        targetCtx.beginPath();
+        targetCtx.arc(c.x, c.y, c.r * 0.84, 0, Math.PI * 2);
+        targetCtx.clip();
+        targetCtx.drawImage(customImg, c.x - c.r * 0.84, c.y - c.r * 0.84, c.r * 1.68, c.r * 1.68);
+        targetCtx.restore();
+      } else {
+        targetCtx.font = `${Math.floor(c.r * 1.18)}px sans-serif`;
+        targetCtx.textAlign = "center";
+        targetCtx.textBaseline = "middle";
+        targetCtx.fillText(c.icon, c.x, c.y + 0.5);
+      }
+    }
+
+    // 繪製彩虹扇形與圓弧字樣
+    for (const rb of rainbows) {
+      const layers = [
+        { r: rb.rRed, color: "#ef4444" },
+        { r: rb.rYellow, color: "#facc15" },
+        { r: rb.rGreen, color: "#22c55e" },
+        { r: rb.rBlue, color: rb.centerColor }
+      ];
+
+      for (const layer of layers) {
+        targetCtx.beginPath();
+        targetCtx.arc(rb.cx, rb.cy, layer.r, Math.PI, 0, false);
+        targetCtx.closePath();
+        targetCtx.fillStyle = layer.color;
+        targetCtx.fill();
+        targetCtx.lineWidth = flatOrthographic ? 0.5 : 1.5;
+        targetCtx.strokeStyle = "#090d16";
+        targetCtx.stroke();
+      }
+
+      if (!flatOrthographic) {
+        const redBandW = rb.rRed - rb.rYellow;
+        const yellowBandW = rb.rYellow - rb.rGreen;
+        const greenBandW = rb.rGreen - rb.rBlue;
+
+        const redTopFont = Math.max(4.6, redBandW * 0.25);
+        const redBotFont = Math.max(4.6, redBandW * 0.26);
+        const yelTopFont = Math.max(4.4, yellowBandW * 0.23);
+        const yelBotFont = Math.max(4.6, yellowBandW * 0.26);
+        const grnBotFont = Math.max(4.8, greenBandW * 0.28);
+        const centerFont = Math.max(5.0, rb.rBlue * 0.26);
+
+        drawCurvedRainbowText(targetCtx, "RAINBOW OF HAPPINESS", rb.cx, rb.cy, rb.rRed - redTopFont * 0.68, redTopFont);
+        drawCurvedRainbowText(targetCtx, "SMALL", rb.cx, rb.cy, rb.rYellow + redBotFont * 0.68, redBotFont);
+        drawCurvedRainbowText(targetCtx, "TOUCH THE BLACK LINE LOSES", rb.cx, rb.cy, rb.rYellow - yelTopFont * 0.68, yelTopFont);
+        drawCurvedRainbowText(targetCtx, "MEDIUM", rb.cx, rb.cy, rb.rGreen + yelBotFont * 0.68, yelBotFont);
+        drawCurvedRainbowText(targetCtx, "LARGE", rb.cx, rb.cy, rb.rBlue + grnBotFont * 0.72, grnBotFont);
+
+        targetCtx.save();
+        targetCtx.fillStyle = "#090d16";
+        targetCtx.textAlign = "center";
+        targetCtx.textBaseline = "bottom";
+        targetCtx.font = `900 ${centerFont}px Arial, sans-serif`;
+        targetCtx.fillText(rb.centerLabel, rb.cx, rb.cy - 2.2);
+        targetCtx.restore();
+      }
+    }
+
+    for (const bc of state.boardCoins) {
+      const px = boardX + bc.nx * boardW;
+      const py = boardY + bc.ny * boardH;
+      drawArcadeToken(targetCtx, px, py, coinR, bc.angle || 0, bc.id === state.selectedCoinId, 0, flatOrthographic);
+    }
+
+    if (flatOrthographic && state.alarmState && state.alarmState.coin) {
+      const ac = state.alarmState.coin;
+      if (!state.boardCoins.find(c => c.id === ac.id)) {
+        drawArcadeToken(targetCtx, boardX + ac.nx * boardW, boardY + ac.ny * boardH, coinR, ac.angle || 0, true, 0, true);
+      }
+    }
+
+    for (const fc of state.flyingCoins) {
+      const scaleZ = 1 + (fc.z || 0) * 0.012;
+      drawArcadeToken(targetCtx, fc.x, fc.y, coinR * scaleZ, fc.angle || 0, false, fc.z || 0, flatOrthographic);
+    }
+
+    if (canThrowCoins() && !dragState.active) {
+      drawArcadeToken(targetCtx, w / 2, launchY + launchH * 0.52, coinR * 1.25, 0, false, 0, flatOrthographic);
+    } else if (canThrowCoins() && dragState.active && dragState.mode === "throw") {
+      drawArcadeToken(targetCtx, dragState.currX, dragState.currY, coinR * 1.25, 0, false, 0, flatOrthographic);
+    }
+
+    for (let i = state.sweepEffects.length - 1; i >= 0; i--) {
+      const ef = state.sweepEffects[i];
+      ef.life -= 0.05;
+      ef.x += ef.vx;
+      ef.y += ef.vy;
+      if (ef.life <= 0) { state.sweepEffects.splice(i, 1); continue; }
+      targetCtx.save();
+      targetCtx.globalAlpha = ef.life;
+      drawArcadeToken(targetCtx, ef.x, ef.y, coinR, ef.life * 8, false, 0, flatOrthographic);
+      targetCtx.restore();
+    }
+
+    targetCtx.restore();
+  }
+
+  // =========================================================
+  // 繪製代幣（支援自訂圖片、星星、皇冠、鑽石、自訂 Emoji）
+  // =========================================================
+  function drawArcadeToken(c, x, y, r, angle = 0, highlighted = false, zHeight = 0, flatOrthographic = false) {
+    c.save();
+    if (!flatOrthographic) {
       c.beginPath();
-      c.arc(0, 0, r * 1.42, 0, Math.PI * 2);
+      c.arc(x + 1.5 + zHeight * 0.25, y + 2 + zHeight * 0.35, r, 0, Math.PI * 2);
+      c.fillStyle = "rgba(0, 0, 0, 0.32)";
+      c.fill();
+    }
+
+    c.translate(x, y);
+    c.rotate(angle);
+
+    if (highlighted) {
+      c.beginPath();
+      c.arc(0, 0, r * 1.38, 0, Math.PI * 2);
       c.strokeStyle = "#f59e0b";
-      c.lineWidth = 2.4;
+      c.lineWidth = flatOrthographic ? 0.6 : 2;
       c.stroke();
     }
 
-    c.beginPath();
-    c.arc(1.2, 2.0, r, 0, Math.PI * 2);
-    c.fillStyle = "rgba(0,0,0,0.32)";
-    c.fill();
-
-    c.rotate(angle);
     const grad = c.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
     grad.addColorStop(0, "#fef08a");
     grad.addColorStop(0.55, "#eab308");
@@ -4875,740 +5234,516 @@
     c.arc(0, 0, r, 0, Math.PI * 2);
     c.fillStyle = grad;
     c.fill();
-    c.lineWidth = 1.3;
+    c.lineWidth = flatOrthographic ? 0.45 : 1;
     c.strokeStyle = "#713f12";
     c.stroke();
 
     c.beginPath();
     c.arc(0, 0, r * 0.76, 0, Math.PI * 2);
-    c.strokeStyle = "rgba(254, 249, 195, 0.7)";
-    c.lineWidth = 1;
+    c.strokeStyle = "rgba(113, 63, 18, 0.65)";
+    c.lineWidth = flatOrthographic ? 0.35 : 0.85;
     c.stroke();
 
-    const style = state.coinStyle || DEFAULT_COIN_STYLE;
-    if (style.imageUrl && customCoinImgObj && customCoinImgObj.complete && customCoinImgObj.naturalWidth > 0) {
+    if (customCoinImgObj && customCoinImgObj.complete && customCoinImgObj.naturalWidth > 0) {
       c.save();
       c.beginPath();
-      c.arc(0, 0, r * 0.72, 0, Math.PI * 2);
+      c.arc(0, 0, r * 0.74, 0, Math.PI * 2);
       c.clip();
-      c.drawImage(customCoinImgObj, -r * 0.72, -r * 0.72, r * 1.44, r * 1.44);
+      c.drawImage(customCoinImgObj, -r * 0.74, -r * 0.74, r * 1.48, r * 1.48);
       c.restore();
-    } else if (style.shape === "emoji") {
-      c.font = `${Math.max(10, Math.floor(r * 1.15))}px sans-serif`;
-      c.textAlign = "center";
-      c.textBaseline = "middle";
-      c.fillText(style.emoji || "⭐", 0, 1);
-    } else if (style.shape === "crown") {
-      c.fillStyle = "#fef9c3";
+      c.restore();
+      return;
+    }
+
+    const shape = state.coinStyle?.shape || "star";
+    c.fillStyle = "#fef9c3";
+
+    if (shape === "diamond") {
       c.beginPath();
-      c.moveTo(-r * 0.48, r * 0.3);
-      c.lineTo(-r * 0.48, -r * 0.18);
-      c.lineTo(-r * 0.22, r * 0.06);
+      c.moveTo(0, -r * 0.52);
+      c.lineTo(r * 0.42, 0);
+      c.lineTo(0, r * 0.52);
+      c.lineTo(-r * 0.42, 0);
+      c.closePath();
+      c.fill();
+    } else if (shape === "crown") {
+      c.beginPath();
+      c.moveTo(-r * 0.44, r * 0.28);
+      c.lineTo(-r * 0.44, -r * 0.18);
+      c.lineTo(-r * 0.18, r * 0.04);
       c.lineTo(0, -r * 0.34);
-      c.lineTo(r * 0.22, r * 0.06);
-      c.lineTo(r * 0.48, -r * 0.18);
-      c.lineTo(r * 0.48, r * 0.3);
+      c.lineTo(r * 0.18, r * 0.04);
+      c.lineTo(r * 0.44, -r * 0.18);
+      c.lineTo(r * 0.44, r * 0.28);
       c.closePath();
       c.fill();
-    } else if (style.shape === "diamond") {
-      c.fillStyle = "#fef9c3";
-      c.beginPath();
-      c.moveTo(0, -r * 0.5);
-      c.lineTo(r * 0.45, 0);
-      c.lineTo(0, r * 0.5);
-      c.lineTo(-r * 0.45, 0);
-      c.closePath();
-      c.fill();
-    } else {
-      c.fillStyle = "#fef9c3";
-      drawStar(c, 0, 0, 5, r * 0.52, r * 0.23);
-    }
-
-    c.restore();
-  }
-
-  function drawCurvedBandText(c, text, cx, cy, radius, fontSize, color = "#111827") {
-    c.save();
-    c.font = `900 ${fontSize}px sans-serif`;
-    c.fillStyle = color;
-    c.textAlign = "center";
-    c.textBaseline = "middle";
-    const totalAngle = Math.min(Math.PI * 0.86, (text.length * fontSize * 0.64) / radius);
-    const startAngle = -Math.PI / 2 - totalAngle / 2;
-    const step = text.length > 1 ? totalAngle / (text.length - 1) : 0;
-    for (let i = 0; i < text.length; i++) {
-      const a = text.length === 1 ? -Math.PI / 2 : startAngle + i * step;
-      c.save();
-      c.translate(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius);
-      c.rotate(a + Math.PI / 2);
-      c.fillText(text[i], 0, 0);
-      c.restore();
-    }
-    c.restore();
-  }
-
-  function drawRainbowUnit(c, rb) {
-    const { cx, cy, rBlue, rGreen, rYellow, rRed, centerLabel, centerColor } = rb;
-    const lineW = Math.max(1.2, layout.scale * 1.4);
-
-    const drawSemi = (r, fill) => {
-      c.beginPath();
-      c.arc(cx, cy, r, Math.PI, 0, false);
-      c.closePath();
-      c.fillStyle = fill;
-      c.fill();
-      c.lineWidth = lineW;
-      c.strokeStyle = "#111827";
-      c.stroke();
-    };
-
-    drawSemi(rRed, "#ef4444");
-    drawSemi(rYellow, "#facc15");
-    drawSemi(rGreen, "#22c55e");
-    drawSemi(rBlue, centerColor);
-
-    const fSmall = Math.max(6, Math.floor((rRed - rYellow) * 0.34));
-    const fMed = Math.max(6, Math.floor((rYellow - rGreen) * 0.32));
-    const fLarge = Math.max(6, Math.floor((rGreen - rBlue) * 0.38));
-
-    drawCurvedBandText(c, "RAINBOW OF HAPPINESS", cx, cy, (rRed + rYellow) / 2, fSmall, "#ffffff");
-    drawCurvedBandText(c, "TOUCH THE BLACK LINE LOSES", cx, cy, (rYellow + rGreen) / 2, fMed, "#111827");
-    drawCurvedBandText(c, "LARGE", cx, cy, (rGreen + rBlue) / 2, fLarge, "#ffffff");
-
-    c.save();
-    c.font = `900 ${Math.max(6, Math.floor(rBlue * 0.28))}px sans-serif`;
-    c.fillStyle = "#ffffff";
-    c.textAlign = "center";
-    c.textBaseline = "middle";
-    c.fillText(centerLabel, cx, cy - rBlue * 0.38);
-    c.restore();
-  }
-
-  function drawCircleItem(c, circ) {
-    const lineW = Math.max(1.25, layout.scale * 1.5);
-    c.save();
-    c.beginPath();
-    c.arc(circ.x, circ.y, circ.r, 0, Math.PI * 2);
-    c.fillStyle = circ.bg || "#fef08a";
-    c.fill();
-    c.lineWidth = circ.isSpecial1175 ? lineW * 1.35 : lineW;
-    c.strokeStyle = "#111827";
-    c.stroke();
-
-    const customImg = customCircleImages[circ.typeId];
-    if (circ.imageUrl && customImg && customImg.complete && customImg.naturalWidth > 0) {
-      c.save();
-      c.beginPath();
-      c.arc(circ.x, circ.y, circ.r * 0.82, 0, Math.PI * 2);
-      c.clip();
-      c.drawImage(customImg, circ.x - circ.r * 0.82, circ.y - circ.r * 0.82, circ.r * 1.64, circ.r * 1.64);
-      c.restore();
-    } else {
-      c.font = `${Math.max(10, Math.floor(circ.r * 1.15))}px sans-serif`;
+    } else if (shape === "emoji") {
+      c.font = `${Math.floor(r * 1.05)}px sans-serif`;
       c.textAlign = "center";
       c.textBaseline = "middle";
-      c.fillText(circ.icon, circ.x, circ.y + 1);
-    }
-    c.restore();
-  }
-
-  function drawScene(c, transform = null, hideFlying = false) {
-    const { w, h, boardX, boardY, boardW, boardH, coinR, rainbows, circles, bumperH } = layout;
-    c.save();
-    if (transform) {
-      c.translate(transform.tx, transform.ty);
-      c.scale(transform.scale, transform.scale);
-    }
-
-    // 1. 機台落坑槽深色底
-    c.fillStyle = "#0b0f17";
-    c.fillRect(0, 0, w, h);
-
-    // 2. 前方緩衝反彈擋板（位於 boardY 遠端前壁，與 V2 經典紅金防撞膠條設計呼應）
-    const flash = Math.max(0, state.bumperFlash || 0);
-    const bumperTop = Math.max(0, boardY - bumperH);
-    const bumperDrawH = boardY - bumperTop;
-    if (bumperDrawH > 2) {
-      const metalGrad = c.createLinearGradient(0, bumperTop, 0, boardY);
-      metalGrad.addColorStop(0, "#475569");
-      metalGrad.addColorStop(0.5, "#1e293b");
-      metalGrad.addColorStop(1, "#0f172a");
-      c.fillStyle = metalGrad;
-      c.fillRect(boardX - 4, bumperTop, boardW + 8, bumperDrawH);
-
-      // 緩衝橡膠反彈膠條
-      const stripH = Math.max(4, bumperDrawH * 0.45);
-      const stripY = boardY - stripH;
-      const rubberGrad = c.createLinearGradient(boardX, stripY, boardX + boardW, stripY);
-      rubberGrad.addColorStop(0, flash > 0 ? "#fde047" : "#b91c1c");
-      rubberGrad.addColorStop(0.5, flash > 0 ? "#ffffff" : "#ef4444");
-      rubberGrad.addColorStop(1, flash > 0 ? "#fde047" : "#b91c1c");
-      c.fillStyle = rubberGrad;
-      c.fillRect(boardX, stripY, boardW, stripH);
-
-      // 兩側金屬固定角碼與反彈標示
-      c.fillStyle = "#cbd5e1";
-      c.fillRect(boardX - 4, bumperTop, 10, bumperDrawH);
-      c.fillRect(boardX + boardW - 6, bumperTop, 10, bumperDrawH);
-
-      c.strokeStyle = flash > 0 ? "#fef08a" : "#f59e0b";
-      c.lineWidth = flash > 0 ? 2.5 : 1.5;
+      c.fillText(state.coinStyle?.emoji || "⭐", 0, 0.5);
+    } else {
       c.beginPath();
-      c.moveTo(boardX, boardY);
-      c.lineTo(boardX + boardW, boardY);
-      c.stroke();
-
-      if (bumperDrawH >= 11) {
-        c.fillStyle = flash > 0 ? "#111827" : "rgba(254, 240, 138, 0.85)";
-        c.font = `900 ${Math.max(7, Math.floor(bumperDrawH * 0.55))}px sans-serif`;
-        c.textAlign = "center";
-        c.textBaseline = "middle";
-        c.fillText("▲ FRONT REBOUND BUMPER · 前方反彈擋板 ▲", boardX + boardW / 2, bumperTop + bumperDrawH * 0.42);
+      for (let i = 0; i < 5; i++) {
+        const a1 = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+        const a2 = a1 + Math.PI / 5;
+        const rOut = r * 0.48;
+        const rIn = r * 0.21;
+        if (i === 0) c.moveTo(Math.cos(a1) * rOut, Math.sin(a1) * rOut);
+        else c.lineTo(Math.cos(a1) * rOut, Math.sin(a1) * rOut);
+        c.lineTo(Math.cos(a2) * rIn, Math.sin(a2) * rIn);
       }
-    }
-
-    // 3. V2 經典白底遊戲台板
-    c.fillStyle = "#f8fafc";
-    c.fillRect(boardX, boardY, boardW, boardH);
-
-    // 4. 繪製全版標準化彩虹半圓
-    for (const rb of rainbows) drawRainbowUnit(c, rb);
-
-    // 5. 繪製全版 9 款圓形獎區
-    for (const circ of circles) drawCircleItem(c, circ);
-
-    // 6. 白板外框與下方拋幣發射區（後方落坑回收線）
-    c.strokeStyle = "#334155";
-    c.lineWidth = 2;
-    c.strokeRect(boardX, boardY, boardW, boardH);
-
-    if (!transform) {
-      const launchY = boardY + boardH + layout.backGutterH;
-      c.fillStyle = "#1e293b";
-      c.fillRect(0, launchY, w, h - launchY);
-      c.strokeStyle = "#f59e0b";
-      c.lineWidth = 2;
-      c.beginPath();
-      c.moveTo(0, launchY);
-      c.lineTo(w, launchY);
-      c.stroke();
-
-      if (canThrowCoins()) {
-        drawSingleCoin(c, w / 2, launchY + layout.launchH * 0.48, coinR * 1.25, 0, false, 1);
-      }
-    }
-
-    // 7. 繪製台面上停定/滑動中代幣
-    for (const bc of state.boardCoins) {
-      const px = boardX + bc.nx * boardW;
-      const py = boardY + bc.ny * boardH;
-      drawSingleCoin(c, px, py, coinR, bc.angle || 0, bc.id === state.selectedCoinId, 1);
-    }
-
-    // 8. 繪製飛行中的拋射代幣
-    if (!hideFlying) {
-      for (const fc of state.flyingCoins) {
-        const scaleZ = 1 + Math.max(0, fc.z) * 0.012;
-        drawSingleCoin(c, fc.x, fc.y - fc.z * 0.5, coinR, fc.angle, false, scaleZ);
-      }
-    }
-
-    // 9. 店員掃走特效
-    for (const se of state.sweepEffects) {
-      c.globalAlpha = Math.max(0, se.life);
-      drawSingleCoin(c, se.x, se.y, coinR, se.life * 8, false, 1);
-      c.globalAlpha = 1;
+      c.closePath();
+      c.fill();
     }
 
     c.restore();
   }
 
   // =========================================================
-  // 4.8x 店員直播判症放大鏡
+  // 4.8x 店員判症放大鏡（支援全部色帶、圓形、壓線文字偵測）
   // =========================================================
   function updateMagnifierDetectedCircle(coin) {
+    const badge = document.getElementById("magDetectedCircleText");
     const dict = getLangDict(state.lang);
-    const badgeEl = document.getElementById("magDetectedCircleText");
-    if (!badgeEl || !coin) return;
+    badge.classList.remove("win", "touching", "neutral");
 
     const det = evaluateFullBoardDetection(coin);
     if (det.category === "circle" && det.status === "win") {
-      const ct = CIRCLE_TYPES[det.circle.typeId] || det.circle;
-      badgeEl.className = "mag-detected-badge win";
-      badgeEl.textContent = fmtStr(dict.detCircleWinFmt, { icon: ct.icon, n: ct.baseTickets });
+      const ct = CIRCLE_TYPES[det.circle.typeId];
+      badge.classList.add("win");
+      badge.textContent = fmtStr(dict.detCircleWinFmt, { icon: ct.icon, n: ct.baseTickets });
     } else if (det.category === "circle" && det.status === "touching") {
-      const ct = CIRCLE_TYPES[det.circle.typeId] || det.circle;
-      badgeEl.className = "mag-detected-badge touching";
-      badgeEl.textContent = fmtStr(dict.detCircleTouchFmt, { icon: ct.icon });
+      const ct = CIRCLE_TYPES[det.circle.typeId];
+      badge.classList.add("touching");
+      badge.textContent = fmtStr(dict.detCircleTouchFmt, { icon: ct.icon });
     } else if (det.category === "rainbow" && det.status === "win") {
-      badgeEl.className = "mag-detected-badge win";
-      if (det.band === "purple") {
-        badgeEl.textContent = fmtStr(dict.detPurpleWinFmt, { n: state.colorTickets.purple });
-      } else if (det.band === "blue") {
-        badgeEl.textContent = fmtStr(dict.detBlueWinFmt, { n: state.colorTickets.blue });
-      } else if (det.band === "green") {
-        badgeEl.textContent = fmtStr(dict.detGreenWinFmt, { n: state.colorTickets.green });
-      } else if (det.band === "yellow") {
-        badgeEl.textContent = fmtStr(dict.detYellowWinFmt, { n: state.colorTickets.yellow });
-      } else {
-        badgeEl.textContent = fmtStr(dict.detRedWinFmt, { n: state.colorTickets.red });
-      }
+      badge.classList.add("win");
+      if (det.band === "purple") badge.textContent = fmtStr(dict.detPurpleWinFmt, { n: state.colorTickets.purple });
+      else if (det.band === "blue") badge.textContent = fmtStr(dict.detBlueWinFmt, { n: state.colorTickets.blue });
+      else if (det.band === "green") badge.textContent = fmtStr(dict.detGreenWinFmt, { n: state.colorTickets.green });
+      else if (det.band === "yellow") badge.textContent = fmtStr(dict.detYellowWinFmt, { n: state.colorTickets.yellow });
+      else if (det.band === "red") badge.textContent = fmtStr(dict.detRedWinFmt, { n: state.colorTickets.red });
     } else if (det.category === "rainbow" && det.status === "touching_line") {
-      badgeEl.className = "mag-detected-badge touching";
-      badgeEl.textContent = dict.detBlackLineFmt;
+      badge.classList.add("touching");
+      badge.textContent = dict.detBlackLineFmt;
     } else {
-      badgeEl.className = "mag-detected-badge neutral";
-      badgeEl.textContent = dict.detWhiteBoardFmt;
+      badge.classList.add("neutral");
+      badge.textContent = dict.detWhiteBoardFmt;
     }
   }
 
   function openMagnifierForCoinId(coinId) {
     const coin = state.boardCoins.find(c => c.id === coinId);
-    if (!coin) { closeMagnifier(); return; }
-    state.selectedCoinId = coinId;
+    if (!coin) return;
     const dict = getLangDict(state.lang);
+    state.selectedCoinId = coinId;
     document.getElementById("magnifierBox").classList.add("active");
-    document.getElementById("magOwnerText").textContent = `${dict.magOwnerPrefix}${coin.ownerName || "Player"}`;
+    document.getElementById("magOwnerText").textContent = `${dict.magOwnerPrefix}${coin.ownerName || "玩家"}`;
     updateMagnifierDetectedCircle(coin);
 
-    const judgeBox = document.getElementById("staffJudgeControls");
-    if (canStaffJudge()) judgeBox.classList.add("active");
-    else judgeBox.classList.remove("active");
+    const staffCtrl = document.getElementById("staffJudgeControls");
+    if (canStaffJudge()) staffCtrl.classList.add("active");
+    else staffCtrl.classList.remove("active");
   }
 
   function closeMagnifier() {
     state.selectedCoinId = null;
     document.getElementById("magnifierBox").classList.remove("active");
-    document.getElementById("staffJudgeControls").classList.remove("active");
   }
 
   function renderMagnifier() {
     if (!state.selectedCoinId) return;
     const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (!coin) { closeMagnifier(); return; }
+    if (!coin) return;
     const px = layout.boardX + coin.nx * layout.boardW;
     const py = layout.boardY + coin.ny * layout.boardH;
     const zoom = 4.8;
+
     magCtx.clearRect(0, 0, 160, 160);
-    drawScene(magCtx, { tx: 80 - px * zoom, ty: 80 - py * zoom, scale: zoom }, true);
+    drawScene(magCtx, { tx: 80 - px * zoom, ty: 80 - py * zoom, scale: zoom }, false);
   }
 
-  document.getElementById("btnCloseMag").addEventListener("click", async () => {
+  document.getElementById("btnCloseMag").addEventListener("click", () => {
     closeMagnifier();
-    if (canStaffJudge()) await syncSetInspectCoin(null);
+    if (canStaffJudge()) syncSetInspectCoin(null);
   });
-
   document.getElementById("btnAwardCircleMatch").addEventListener("click", () => {
-    const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (coin) staffAwardCircleAndSweep(coin);
+    staffAwardCircleAndSweep(state.boardCoins.find(c => c.id === state.selectedCoinId));
   });
   document.getElementById("btnAwardBluePlush").addEventListener("click", () => {
-    const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (coin) staffAwardBluePlushAndSweep(coin);
+    staffAwardBluePlushAndSweep(state.boardCoins.find(c => c.id === state.selectedCoinId));
   });
   document.getElementById("btnAwardPurplePlush").addEventListener("click", () => {
-    const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (coin) staffAwardPurplePlushAndSweep(coin);
+    staffAwardPurplePlushAndSweep(state.boardCoins.find(c => c.id === state.selectedCoinId));
   });
   document.getElementById("btnPresetPurple").addEventListener("click", () => {
-    const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (coin) staffAwardAndSweep(coin, state.colorTickets.purple);
+    staffAwardAndSweep(state.boardCoins.find(c => c.id === state.selectedCoinId), state.colorTickets.purple);
   });
   document.getElementById("btnPresetBlue").addEventListener("click", () => {
-    const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (coin) staffAwardAndSweep(coin, state.colorTickets.blue);
+    staffAwardAndSweep(state.boardCoins.find(c => c.id === state.selectedCoinId), state.colorTickets.blue);
   });
   document.getElementById("btnPresetGreen").addEventListener("click", () => {
-    const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (coin) staffAwardAndSweep(coin, state.colorTickets.green);
+    staffAwardAndSweep(state.boardCoins.find(c => c.id === state.selectedCoinId), state.colorTickets.green);
   });
   document.getElementById("btnPresetYellow").addEventListener("click", () => {
-    const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (coin) staffAwardAndSweep(coin, state.colorTickets.yellow);
+    staffAwardAndSweep(state.boardCoins.find(c => c.id === state.selectedCoinId), state.colorTickets.yellow);
   });
   document.getElementById("btnPresetRed").addEventListener("click", () => {
-    const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (coin) staffAwardAndSweep(coin, state.colorTickets.red);
+    staffAwardAndSweep(state.boardCoins.find(c => c.id === state.selectedCoinId), state.colorTickets.red);
   });
   document.getElementById("btnJudgeLose").addEventListener("click", () => {
-    const coin = state.boardCoins.find(c => c.id === state.selectedCoinId);
-    if (coin) staffAwardAndSweep(coin, 0);
+    staffAwardAndSweep(state.boardCoins.find(c => c.id === state.selectedCoinId), 0);
   });
 
   // =========================================================
-  // 手勢互動：V2 經典拋射彈力 + 點幣放大 + 店員掃幣
+  // 剛體防重疊物理碰撞模擬（絕不互相重疊 + 最輕力直接跌入坑槽）
   // =========================================================
-  let pointerState = { active: false, mode: null, startX: 0, startY: 0, startTime: 0, sweptIds: new Set() };
-
-  function getCanvasPos(e) {
-    const rect = canvas.getBoundingClientRect();
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-  }
-
-  function findBoardCoinAt(x, y) {
-    const { boardX, boardY, boardW, boardH, coinR } = layout;
-    for (let i = state.boardCoins.length - 1; i >= 0; i--) {
-      const bc = state.boardCoins[i];
-      const px = boardX + bc.nx * boardW;
-      const py = boardY + bc.ny * boardH;
-      if (Math.hypot(x - px, y - py) <= coinR * 2.2) return bc;
-    }
-    return null;
-  }
-
-  canvas.addEventListener("pointerdown", (e) => {
-    if (!state.gameMode) return;
-    if (state.alarmState && state.alarmState.active) return;
-    unlockBgmOnUserInteraction();
-    const pos = getCanvasPos(e);
-    const launchY = layout.boardY + layout.boardH + layout.backGutterH;
-    const hitCoin = findBoardCoinAt(pos.x, pos.y);
-
-    if (canThrowCoins() && pos.y >= launchY - 24 && !hitCoin) {
-      pointerState = { active: true, mode: "throw", startX: pos.x, startY: pos.y, startTime: performance.now(), sweptIds: new Set() };
-      return;
-    }
-    if (canStaffJudge()) {
-      pointerState = { active: true, mode: "staff_touch", startX: pos.x, startY: pos.y, startTime: performance.now(), sweptIds: new Set() };
-    }
-  });
-
-  canvas.addEventListener("pointermove", async (e) => {
-    if (!pointerState.active || pointerState.mode !== "staff_touch") return;
-    if (state.alarmState && state.alarmState.active) return;
-    const pos = getCanvasPos(e);
-    if (Math.hypot(pos.x - pointerState.startX, pos.y - pointerState.startY) > 22) {
-      const hit = findBoardCoinAt(pos.x, pos.y);
-      if (hit && !pointerState.sweptIds.has(hit.id)) {
-        pointerState.sweptIds.add(hit.id);
-        sfxSweep();
-        state.sweepEffects.push({ x: pos.x, y: pos.y, vx: 3.5, vy: 5.5, life: 1 });
-        if (state.selectedCoinId === hit.id) { closeMagnifier(); await syncSetInspectCoin(null); }
-        await syncRemoveBoardCoin(hit.id);
-      }
-    }
-  });
-
-  canvas.addEventListener("pointerup", async (e) => {
-    if (!pointerState.active) return;
-    const pos = getCanvasPos(e);
-    const dx = pos.x - pointerState.startX;
-    const dy = pos.y - pointerState.startY;
-    const dist = Math.hypot(dx, dy);
-    const dt = Math.max(16, performance.now() - pointerState.startTime);
-
-    if (pointerState.mode === "throw" && !(state.alarmState && state.alarmState.active)) {
-      if (dy < -18) {
-        const dict = getLangDict(state.lang);
-        const coinName = getCoinDisplayName();
-        if (state.coins <= 0) {
-          showToast(fmtStr(dict.noCoinsToastFmt, { coin: coinName }));
-        } else {
-          state.coins -= 1;
-          state.totalCoinsPlayed += 1;
-          await saveUserProfile();
-          sfxThrow();
-          // V2 經典拋幣速度與力度計算（含可達前方反彈擋板的足夠力道上限）
-          const speedFactor = layout.boardH / 470;
-          const swipeSpeed = Math.min(1800, (Math.abs(dy) / dt) * 1000);
-          const power = Math.min(1, Math.max(0.18, swipeSpeed / 1180));
-          const vy = -(7.0 + power * 12.2) * speedFactor;
-          const vx = (dx / dt) * 10.5 * speedFactor;
-
-          state.flyingCoins.push({
-            id: "c_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-            x: pointerState.startX,
-            y: pointerState.startY,
-            vx,
-            vy,
-            z: 14,
-            vz: 3.0 + power * 2.6,
-            angle: Math.random() * Math.PI * 2,
-            spin: (Math.random() - 0.5) * 0.35,
-            ownerId: state.userId,
-            ownerName: state.username
-          });
-        }
-      }
-    } else if (pointerState.mode === "staff_touch" && !(state.alarmState && state.alarmState.active)) {
-      if (dist < 14 && pointerState.sweptIds.size === 0) {
-        const hit = findBoardCoinAt(pos.x, pos.y);
-        if (hit) {
-          openMagnifierForCoinId(hit.id);
-          await syncSetInspectCoin(hit.id);
-        } else {
-          closeMagnifier();
-          await syncSetInspectCoin(null);
-        }
-      }
-    }
-    pointerState.active = false;
-  });
-
-  // =========================================================
-  // 物理主循環：V2 經典彈力手感 + 前方反彈擋板 + 剛體撞擊把原本的代幣撞開
-  // =========================================================
-  function resolveCoinPairCollisions() {
+  function resolveAllSettledOverlaps() {
     const { boardX, boardY, boardW, boardH, coinR } = layout;
     const minDist = coinR * 2.02;
-    const restitution = 0.88;
+    let movedAny = false;
 
-    for (let i = 0; i < state.boardCoins.length; i++) {
-      for (let j = i + 1; j < state.boardCoins.length; j++) {
-        const a = state.boardCoins[i];
-        const b = state.boardCoins[j];
+    for (let iter = 0; iter < 5; iter++) {
+      for (let i = 0; i < state.boardCoins.length; i++) {
+        for (let j = i + 1; j < state.boardCoins.length; j++) {
+          const a = state.boardCoins[i];
+          const b = state.boardCoins[j];
+          const ax = boardX + a.nx * boardW;
+          const ay = boardY + a.ny * boardH;
+          const bx = boardX + b.nx * boardW;
+          const by = boardY + b.ny * boardH;
+          let dx = bx - ax;
+          let dy = by - ay;
+          let dist = Math.hypot(dx, dy);
 
-        const ax = boardX + a.nx * boardW;
-        const ay = boardY + a.ny * boardH;
-        const bx = boardX + b.nx * boardW;
-        const by = boardY + b.ny * boardH;
-
-        let dx = bx - ax;
-        let dy = by - ay;
-        let dist = Math.hypot(dx, dy);
-
-        if (dist < minDist) {
-          if (dist < 0.001) {
-            dx = (Math.random() - 0.5) * 0.1;
-            dy = -0.1;
-            dist = Math.hypot(dx, dy);
-          }
-
-          const nx = dx / dist;
-          const ny = dy / dist;
-
-          // 剛體分離重疊距離，確保兩枚代幣絕對不會疊在一起
-          const overlap = minDist - dist;
-          const pushX = nx * overlap * 0.52;
-          const pushY = ny * overlap * 0.52;
-
-          a.nx = (ax - pushX - boardX) / boardW;
-          a.ny = (ay - pushY - boardY) / boardH;
-          b.nx = (bx + pushX - boardX) / boardW;
-          b.ny = (by + pushY - boardY) / boardH;
-
-          // 彈性動量傳遞：撞擊中代幣將原本停定的代幣真實撞開滑行
-          const avx = a.vx || 0;
-          const avy = a.vy || 0;
-          const bvx = b.vx || 0;
-          const bvy = b.vy || 0;
-
-          const rvx = bvx - avx;
-          const rvy = bvy - avy;
-          const velAlongNormal = rvx * nx + rvy * ny;
-
-          if (velAlongNormal < 0) {
-            const impulse = -(1 + restitution) * velAlongNormal * 0.52;
-            const impX = impulse * nx;
-            const impY = impulse * ny;
-
-            a.vx = avx - impX;
-            a.vy = avy - impY;
-            b.vx = bvx + impX;
-            b.vy = bvy + impY;
-
-            a.spin = (a.spin || 0) + (Math.random() - 0.5) * 0.08;
-            b.spin = (b.spin || 0) + (Math.random() - 0.5) * 0.08;
-            a._dirtySync = true;
-            b._dirtySync = true;
-
-            if (Math.abs(velAlongNormal) > 0.35) {
-              sfxClink();
+          if (dist < minDist) {
+            movedAny = true;
+            if (dist < 0.001) {
+              dx = 1;
+              dy = 0;
+              dist = 1;
             }
+            const overlap = (minDist - dist) * 0.52;
+            const nx = dx / dist;
+            const ny = dy / dist;
+
+            a.nx = (ax - nx * overlap - boardX) / boardW;
+            a.ny = (ay - ny * overlap - boardY) / boardH;
+            b.nx = (bx + nx * overlap - boardX) / boardW;
+            b.ny = (by + ny * overlap - boardY) / boardH;
           }
         }
       }
     }
+
+    for (let k = state.boardCoins.length - 1; k >= 0; k--) {
+      const bc = state.boardCoins[k];
+      const bx = boardX + bc.nx * boardW;
+      const by = boardY + bc.ny * boardH;
+
+      if (by - coinR < boardY) {
+        bc.ny = coinR / boardH;
+        movedAny = true;
+      }
+
+      if (bx < boardX || bx > boardX + boardW || by > boardY + boardH) {
+        sfxGutter();
+        state.sweepEffects.push({
+          x: bx,
+          y: by,
+          vx: bx < boardX ? -2 : bx > boardX + boardW ? 2 : 0,
+          vy: 4.5,
+          life: 1
+        });
+        syncRemoveBoardCoin(bc.id);
+        showToast("💥 碰撞連鎖！有代幣被推入坑槽回收！");
+      }
+    }
+
+    return movedAny;
   }
 
-  function stepPhysics() {
+  function updatePhysics() {
+    if (state.alarmState && state.alarmState.active) return;
+
     const { boardX, boardY, boardW, boardH, coinR } = layout;
-    const dict = getLangDict(state.lang);
-    const coinName = getCoinDisplayName();
 
-    if (state.bumperFlash > 0) {
-      state.bumperFlash = Math.max(0, state.bumperFlash - 0.08);
-    }
-
-    if (state.alarmState && state.alarmState.active) {
-      for (let i = state.sweepEffects.length - 1; i >= 0; i--) {
-        const se = state.sweepEffects[i];
-        se.x += se.vx; se.y += se.vy; se.life -= 0.04;
-        if (se.life <= 0) state.sweepEffects.splice(i, 1);
-      }
-      return;
-    }
-
-    // 1. 飛行階段（空中拋射 + V2 經典落地反彈手感 + 前方反彈擋板空中碰撞）
     for (let i = state.flyingCoins.length - 1; i >= 0; i--) {
       const fc = state.flyingCoins[i];
       fc.x += fc.vx;
       fc.y += fc.vy;
-      fc.z += fc.vz;
-      fc.vz -= 0.44;
       fc.angle += fc.spin;
 
-      // 空中飛行時若撞擊機台前方反彈擋板（boardY），立即反彈回場內
-      if (fc.y - coinR <= boardY && fc.vy < 0) {
-        fc.y = boardY + coinR + 0.5;
-        fc.vy = Math.abs(fc.vy) * 0.74;
-        fc.vx *= 0.92;
-        fc.spin = -fc.spin * 0.85;
-        state.bumperFlash = 1.0;
-        sfxBumper();
-      }
-
-      if (fc.z <= 0) {
-        fc.z = 0;
-        if (Math.abs(fc.vz) > 1.35) {
-          // V2 經典落地彈跳與滑動減速係數
-          fc.vz = -fc.vz * 0.32;
-          fc.vx *= 0.65;
-          fc.vy *= 0.65;
+      if (fc.z > 0 || fc.vz > 0) {
+        fc.z += fc.vz;
+        fc.vz -= 0.42;
+        if (fc.z <= 0) {
+          fc.z = 0;
+          fc.vz = 0;
           sfxClink();
-        } else {
-          // 落定台面：先檢查左、右、後方機台邊界是否落坑（前方 boardY 設有反彈擋板）
-          if (fc.x - coinR < boardX || fc.x + coinR > boardX + boardW || fc.y + coinR > boardY + boardH) {
-            sfxGutter();
-            if (fc.ownerId === state.userId) showToast(fmtStr(dict.gutterToastFmt, { coin: coinName }));
-          } else {
-            // 若在 boardY 附近落定，確保位於前方反彈擋板內側
-            if (fc.y - coinR < boardY) {
-              fc.y = boardY + coinR;
-              fc.vy = Math.abs(fc.vy) * 0.74;
-            }
-            const settled = {
-              id: fc.id,
-              nx: (fc.x - boardX) / boardW,
-              ny: (fc.y - boardY) / boardH,
-              vx: fc.vx * 0.68,
-              vy: fc.vy * 0.68,
-              spin: fc.spin * 0.45,
-              ownerId: fc.ownerId,
-              ownerName: fc.ownerName,
-              angle: fc.angle,
-              _dirtySync: true
-            };
-            state.boardCoins.push(settled);
-          }
-          state.flyingCoins.splice(i, 1);
         }
       }
-    }
 
-    // 2. 台面滑動與前方反彈擋板回彈（V2 經典低滑行摩擦係數 0.86）
-    const slideFriction = 0.86;
-    const bumperRestitution = 0.76;
-    for (const bc of state.boardCoins) {
-      const vx = bc.vx || 0;
-      const vy = bc.vy || 0;
-      if (Math.abs(vx) > 0.015 || Math.abs(vy) > 0.015) {
-        let px = boardX + bc.nx * boardW + vx;
-        let py = boardY + bc.ny * boardH + vy;
-        let nextVx = vx * slideFriction;
-        let nextVy = vy * slideFriction;
-
-        // 撞擊前方反彈擋板（boardY 遠端前壁）：反彈回台板內
-        if (py - coinR <= boardY && nextVy < 0) {
-          py = boardY + coinR + 0.5;
-          nextVy = Math.abs(nextVy) * bumperRestitution;
-          nextVx *= 0.92;
-          bc.spin = -(bc.spin || 0) * 0.8;
-          state.bumperFlash = 1.0;
-          sfxBumper();
-        }
-
-        bc.nx = (px - boardX) / boardW;
-        bc.ny = (py - boardY) / boardH;
-        bc.vx = nextVx;
-        bc.vy = nextVy;
-        bc.angle = (bc.angle || 0) + (bc.spin || 0);
-        bc.spin = (bc.spin || 0) * 0.85;
-        bc._dirtySync = true;
+      if (fc.z === 0) {
+        fc.vx *= 0.90;
+        fc.vy *= 0.90;
       } else {
-        bc.vx = 0;
-        bc.vy = 0;
-        bc.spin = 0;
+        fc.vx *= 0.985;
+        fc.vy *= 0.985;
+      }
+
+      if (fc.y - coinR < boardY) {
+        fc.y = boardY + coinR;
+        fc.vy = Math.abs(fc.vy) * 0.55;
+        sfxClink();
+      }
+
+      if (fc.z <= 2) {
+        for (let j = state.boardCoins.length - 1; j >= 0; j--) {
+          const bc = state.boardCoins[j];
+          const bx = boardX + bc.nx * boardW;
+          const by = boardY + bc.ny * boardH;
+          let dx = bx - fc.x;
+          let dy = by - fc.y;
+          let dist = Math.hypot(dx, dy);
+          const minDist = coinR * 2.02;
+
+          if (dist < minDist) {
+            sfxClink();
+            if (dist < 0.001) { dx = 0; dy = -1; dist = 1; }
+            const nx = dx / dist;
+            const ny = dy / dist;
+            const overlap = minDist - dist;
+
+            fc.x -= nx * overlap * 0.35;
+            fc.y -= ny * overlap * 0.35;
+            const pushedX = bx + nx * overlap * 0.8 + fc.vx * 0.88;
+            const pushedY = by + ny * overlap * 0.8 + fc.vy * 0.88;
+
+            fc.vx = fc.vx * 0.35 - nx * 1.4;
+            fc.vy = fc.vy * 0.35 - ny * 1.4;
+
+            if (pushedX < boardX || pushedX > boardX + boardW || pushedY > boardY + boardH) {
+              sfxGutter();
+              state.sweepEffects.push({ x: pushedX, y: pushedY, vx: nx * 3, vy: 4.5, life: 1 });
+              syncRemoveBoardCoin(bc.id);
+              showToast(`💥 碰撞推落！將「${bc.ownerName}」的代幣推入坑槽！`);
+            } else {
+              const clampedY = Math.max(boardY + coinR, pushedY);
+              bc.nx = (pushedX - boardX) / boardW;
+              bc.ny = (clampedY - boardY) / boardH;
+              syncAddOrUpdateBoardCoin(bc);
+            }
+          }
+        }
+      }
+
+      const speed = Math.hypot(fc.vx, fc.vy);
+      if (fc.z === 0 && speed < 0.38) {
+        state.flyingCoins.splice(i, 1);
+
+        if (fc.x < boardX || fc.x > boardX + boardW || fc.y > boardY + boardH) {
+          sfxGutter();
+          state.sweepEffects.push({ x: fc.x, y: fc.y, vx: fc.vx * 0.4, vy: 4.5, life: 1 });
+          if (fc.ownerId === state.userId) {
+            showToast(fmtStr(getLangDict(state.lang).gutterToastFmt, { coin: getCoinDisplayName() }));
+          }
+        } else {
+          const settledCoin = {
+            id: fc.id,
+            nx: (fc.x - boardX) / boardW,
+            ny: (fc.y - boardY) / boardH,
+            ownerId: fc.ownerId,
+            ownerName: fc.ownerName,
+            angle: fc.angle
+          };
+          state.boardCoins.push(settledCoin);
+          resolveAllSettledOverlaps();
+          syncAddOrUpdateBoardCoin(settledCoin);
+
+          if (state.gameMode === "solo_ai_staff" && fc.ownerId === state.userId) {
+            triggerAiStaffInspection(settledCoin);
+          }
+        }
       }
     }
 
-    // 3. 兩次剛體彈性碰撞迭代：撞擊力將原本停定的代幣真實撞開、推擠甚至推出邊界
-    resolveCoinPairCollisions();
-    resolveCoinPairCollisions();
+    if (state.boardCoins.length > 1) {
+      resolveAllSettledOverlaps();
+    }
+  }
 
-    // 4. 檢查台面上所有代幣（前方反彈擋板防掉出 + 左右與後方落坑回收 + 停定同步 / AI判症）
+  // =========================================================
+  // 觸控與滑鼠互動（最輕力滑動亦允許拋出並直接跌入坑槽）
+  // =========================================================
+  let dragState = {
+    active: false,
+    mode: null,
+    startX: 0,
+    startY: 0,
+    currX: 0,
+    currY: 0,
+    startTime: 0,
+    moved: false,
+    targetCoin: null
+  };
+
+  function getPointerPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return { x: t.clientX - rect.left, y: t.clientY - rect.top };
+  }
+
+  function onPointerDown(e) {
+    if (!state.gameMode) return;
+    if (state.alarmState && state.alarmState.active) {
+      showToast("🚨 機台目前因報警爭議凍結中，請先在彈窗內處理！");
+      return;
+    }
+    if (e.cancelable) e.preventDefault();
+    const pos = getPointerPos(e);
+    const { boardY, boardH, backGutterH, boardX, boardW, coinR } = layout;
+    const launchY = boardY + boardH + backGutterH;
+
+    let hitCoin = null;
     for (let i = state.boardCoins.length - 1; i >= 0; i--) {
       const bc = state.boardCoins[i];
-      let px = boardX + bc.nx * boardW;
-      let py = boardY + bc.ny * boardH;
-
-      // 若被其他代幣連鎖撞擊推向前方反彈擋板，同樣從前方擋板彈回場內
-      if (py - coinR <= boardY) {
-        py = boardY + coinR + 0.5;
-        bc.ny = (py - boardY) / boardH;
-        if ((bc.vy || 0) <= 0) {
-          bc.vy = Math.max(1.2, Math.abs(bc.vy || 1.2) * bumperRestitution);
-        }
-        bc._dirtySync = true;
-        state.bumperFlash = 0.85;
-        sfxBumper();
-      }
-
-      // 跌出左、右、後方三側坑槽（或被其他代幣撞出這三側邊界）-> 落坑回收
-      if (px - coinR < boardX || px + coinR > boardX + boardW || py + coinR > boardY + boardH) {
-        sfxGutter();
-        if (bc.ownerId === state.userId) {
-          showToast(fmtStr(dict.gutterToastFmt, { coin: coinName }));
-        }
-        if (state.selectedCoinId === bc.id) {
-          closeMagnifier();
-          syncSetInspectCoin(null);
-        }
-        syncRemoveBoardCoin(bc.id);
-        continue;
-      }
-
-      const isStopped = Math.abs(bc.vx || 0) < 0.02 && Math.abs(bc.vy || 0) < 0.02;
-      if (isStopped && bc._dirtySync) {
-        bc._dirtySync = false;
-        syncAddOrUpdateBoardCoin(bc);
-
-        if (state.selectedCoinId === bc.id) {
-          updateMagnifierDetectedCircle(bc);
-        }
-        if (state.gameMode === "solo_ai_staff" && !bc._aiJudged) {
-          bc._aiJudged = true;
-          triggerAiStaffInspection(bc);
-        }
+      const px = boardX + bc.nx * boardW;
+      const py = boardY + bc.ny * boardH;
+      if (Math.hypot(pos.x - px, pos.y - py) <= coinR * 2.2) {
+        hitCoin = bc;
+        break;
       }
     }
 
-    for (let i = state.sweepEffects.length - 1; i >= 0; i--) {
-      const se = state.sweepEffects[i];
-      se.x += se.vx; se.y += se.vy; se.life -= 0.04;
-      if (se.life <= 0) state.sweepEffects.splice(i, 1);
+    if (canStaffJudge() && hitCoin) {
+      dragState = {
+        active: true,
+        mode: "staff_coin",
+        startX: pos.x,
+        startY: pos.y,
+        currX: pos.x,
+        currY: pos.y,
+        startTime: performance.now(),
+        moved: false,
+        targetCoin: hitCoin
+      };
+      return;
+    }
+
+    if (canThrowCoins() && pos.y >= launchY - 26) {
+      dragState = {
+        active: true,
+        mode: "throw",
+        startX: pos.x,
+        startY: pos.y,
+        currX: pos.x,
+        currY: pos.y,
+        startTime: performance.now(),
+        moved: false,
+        targetCoin: null
+      };
     }
   }
 
-  function loop() {
-    stepPhysics();
-    drawScene(ctx);
+  function onPointerMove(e) {
+    if (!dragState.active) return;
+    if (e.cancelable) e.preventDefault();
+    const pos = getPointerPos(e);
+    dragState.currX = pos.x;
+    dragState.currY = pos.y;
+    if (Math.hypot(pos.x - dragState.startX, pos.y - dragState.startY) > 10) {
+      dragState.moved = true;
+    }
+  }
+
+  async function onPointerUp(e) {
+    if (!dragState.active) return;
+    if (e.cancelable) e.preventDefault();
+    const { mode, startX, startY, currX, currY, startTime, moved, targetCoin } = dragState;
+    dragState.active = false;
+
+    if (mode === "staff_coin" && targetCoin) {
+      if (!moved) {
+        openMagnifierForCoinId(targetCoin.id);
+        await syncSetInspectCoin(targetCoin.id);
+      } else {
+        const px = layout.boardX + targetCoin.nx * layout.boardW;
+        const py = layout.boardY + targetCoin.ny * layout.boardH;
+        const dx = currX - startX;
+        const dy = currY - startY;
+        const len = Math.max(1, Math.hypot(dx, dy));
+        state.sweepEffects.push({ x: px, y: py, vx: (dx / len) * 6, vy: (dy / len) * 6, life: 1 });
+        await staffAwardAndSweep(targetCoin, 0);
+      }
+      return;
+    }
+
+    if (mode === "throw" && canThrowCoins()) {
+      const dy = startY - currY;
+      const dx = currX - startX;
+      if (dy < 6) return;
+
+      if (state.coins <= 0) {
+        showToast(fmtStr(getLangDict(state.lang).noCoinsToastFmt, { coin: getCoinDisplayName() }));
+        return;
+      }
+
+      const dt = Math.max(45, Math.min(480, performance.now() - startTime));
+      const swipeRatio = Math.min(1.45, Math.max(0.04, dy / Math.max(120, layout.boardH * 0.42)));
+      const speedFactor = layout.boardH / 470;
+      const vy = -(1.5 + swipeRatio * 20.5) * speedFactor;
+      const vx = Math.max(-7.5, Math.min(7.5, (dx / dt) * 14));
+
+      state.coins -= 1;
+      state.totalCoinsPlayed += 1;
+      await saveUserProfile();
+      sfxThrow();
+
+      state.flyingCoins.push({
+        id: "coin_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        x: currX,
+        y: currY,
+        vx,
+        vy,
+        z: 10 + swipeRatio * 10,
+        vz: 2.0 + swipeRatio * 2.4,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.28,
+        ownerId: state.userId,
+        ownerName: state.username
+      });
+    }
+  }
+
+  canvas.addEventListener("mousedown", onPointerDown);
+  window.addEventListener("mousemove", onPointerMove);
+  window.addEventListener("mouseup", onPointerUp);
+  canvas.addEventListener("touchstart", onPointerDown, { passive: false });
+  window.addEventListener("touchmove", onPointerMove, { passive: false });
+  window.addEventListener("touchend", onPointerUp, { passive: false });
+
+  // =========================================================
+  // 主動畫迴圈與啟動流程
+  // =========================================================
+  function mainLoop() {
+    updatePhysics();
+    drawScene(ctx, null, false);
     renderMagnifier();
-    if (state.alarmState && state.alarmState.active) renderVerticalAlarmView();
-    requestAnimationFrame(loop);
+    if (state.alarmState && state.alarmState.active) {
+      renderVerticalAlarmView();
+    }
+    requestAnimationFrame(mainLoop);
   }
 
-  // 啟動初始化
   (async function initApp() {
     const savedLang = safeStorage.get("hk_rainbow_lang") || "zh-HK";
-    state.lang = I18N[savedLang] ? savedLang : "zh-HK";
     buildWorldLanguagePicker();
-    applyLanguage(state.lang);
-
     await loadCoinStyleConfig();
     await loadColorTicketsConfig();
     await loadCircleTypesConfig();
-    renderBingoGrid();
+    applyLanguage(savedLang);
     restoreCachedIdentity();
     loadLocalGifts();
     loadLocalFeedbacks();
@@ -5616,9 +5751,10 @@
     await loadAlipayConfig();
     await loadSavedRules();
     await loadPermanentBgm();
+    renderBingoGrid();
     computeLayout();
-    loop();
     connectFirebase();
+    requestAnimationFrame(mainLoop);
   })();
 </script>
 </body>
